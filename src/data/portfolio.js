@@ -1,287 +1,212 @@
-// Single source of truth for every piece of content on the site.
-// Edit here — components only render what they receive.
+// All site content lives here. Components only render it.
+// Anything marked "EDIT" is a business detail worth double-checking before you share the site.
 
 export const profile = {
   name: "Abdul Hadi",
-  role: "MERN Stack Developer & AI Engineer",
-  location: "DHA Multan, Pakistan",
+  title: "Full-stack & AI developer",
+  location: "Multan, Pakistan",
+  timeZone: "Asia/Karachi",
   email: "abdulhadi86411@gmail.com",
   phone: "+92 312 652 6771",
   phoneHref: "tel:+923126526771",
+  whatsapp: "https://wa.me/923126526771?text=Hi%20Abdul%2C%20I%20have%20a%20project%20in%20mind.",
   github: "https://github.com/Abdulhaadi123",
   linkedin: "https://www.linkedin.com/in/abdul-hadi-6b2162247/",
   cv: "/Abdul-Hadi-CV.pdf",
-  education: {
-    degree: "BS Computer Science",
-    school: "PMAS Arid University, Rawalpindi",
-  },
+  replyTime: "within 24 hours",
 };
 
 export const navLinks = [
+  { label: "Services", href: "#services" },
+  { label: "Work", href: "#work" },
+  { label: "Process", href: "#process" },
   { label: "About", href: "#about" },
-  { label: "Capabilities", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Apps", href: "#apps" },
+  { label: "FAQ", href: "#faq" },
 ];
 
-export const heroStats = [
-  { value: "3+", label: "Years shipping" },
-  { value: "20+", label: "Projects delivered" },
-  { value: "10", label: "Apps in the stores" },
-];
+// Products I've built, shown as plain wordmarks under the hero.
+export const proof = ["Cordial Health", "Woodward Strategies", "Precision Grading", "Grace AI", "Sparkix"];
 
-// The six layers of the stack. While the visitor scrolls the hero, the voxel sculpture
-// morphs into `model` for each layer; `color` is the accent used for that layer in the UI.
-export const layers = [
+export const services = [
   {
-    id: "frontend",
-    model: "Interface",
-    color: "#3ba3e0",
-    title: "Frontend",
-    heading: "Interfaces that feel instant",
-    description:
-      "Responsive, accessible UIs in React and Next.js — typed, component-driven and tuned for speed on every screen.",
-    chips: ["React.js", "Next.js", "TypeScript", "Tailwind CSS", "Redux", "React Query"],
-    shipped: ["WoodWard", "Precision Grading"],
+    title: "SaaS & web apps",
+    pitch: "From a Figma file, or a rough idea, to a product people can sign up for and pay for.",
+    gets: ["Next.js / React front end", "Node.js API and database", "Logins, roles and admin dashboards", "Stripe subscriptions and billing"],
+    seen: ["WoodWard", "Precision Grading"],
   },
   {
-    id: "backend",
-    model: "Server stack",
-    color: "#73c94a",
-    title: "Backend & APIs",
-    heading: "APIs built to carry load",
-    description:
-      "Secure RESTful services in Node.js and Express — authentication, real-time events, push notifications and scheduled jobs.",
-    chips: ["Node.js", "Express.js", "REST APIs", "Socket.io", "JWT · OAuth", "Cron jobs"],
-    shipped: ["Companion", "World Link"],
+    title: "AI features that hold up",
+    pitch: "AI that does a real job inside your product, not a demo that falls over in week two.",
+    gets: ["Chat and search over your own documents (RAG)", "AI agents that call your APIs", "Voice agents over the phone", "Speech-to-text and summaries"],
+    seen: ["Cordial-AI", "AI Voice Outreach"],
   },
   {
-    id: "data",
-    model: "Data store",
-    color: "#8a97d6",
-    title: "Databases",
-    heading: "Data that stays consistent",
-    description:
-      "Schema design and optimised queries across document, relational and vector stores.",
-    chips: ["MongoDB", "PostgreSQL", "MySQL", "Supabase", "Qdrant"],
-    shipped: ["Precision Grading", "Companion"],
+    title: "APIs & mobile backends",
+    pitch: "The server side a mobile app needs to launch and keep working at 2 a.m.",
+    gets: ["REST APIs with clean docs", "Email OTP, Google and Apple sign-in", "Push notifications (FCM)", "Real-time updates and scheduled jobs"],
+    seen: ["Companion", "10 store apps"],
   },
   {
-    id: "ai",
-    model: "Neural core",
-    color: "#ff6b45",
-    title: "Generative AI",
-    heading: "AI that works in production",
-    description:
-      "RAG pipelines, AI agents and real-time speech AI, wired into deterministic business logic instead of bolted on.",
-    chips: ["OpenAI", "LangChain", "RAG pipelines", "Vector databases", "AI agents", "Deepgram"],
-    shipped: ["Cordial-AI", "AI Voice Outreach"],
-  },
-  {
-    id: "mobile",
-    model: "Mobile device",
-    color: "#2cc7bd",
-    title: "Mobile",
-    heading: "Apps people download",
-    description:
-      "Ten production apps live on the App Store and Google Play, backed by APIs, push notifications and real-time sync.",
-    chips: ["App Store", "Google Play", "Firebase FCM", "OTP · Social auth", "Real-time sync"],
-    shipped: ["Ask Mama AI", "Eval Pro AI"],
-  },
-  {
-    id: "cloud",
-    model: "Integration hub",
-    color: "#f0b43c",
-    title: "Integrations",
-    heading: "Integrations, end to end",
-    description:
-      "Payments, voice, messaging and notifications connected cleanly — Stripe billing, Twilio media streams and WebSockets.",
-    chips: ["Stripe", "Twilio", "OpenAI Realtime", "WebSockets", "Firebase"],
-    shipped: ["WoodWard", "AI Voice Outreach"],
+    title: "Rescue & scale",
+    pitch: "Inherited a codebase that is slow, fragile or stuck? I'll get it moving again.",
+    gets: ["Performance and query tuning", "Refactors without a rewrite", "New features on an existing MERN or Next.js app", "Bugs fixed, tests where they matter"],
+    seen: ["Sparkix", "ClickTake"],
   },
 ];
 
-export const skillGroups = [
+export const caseStudies = [
   {
-    title: "Frontend",
-    color: "#1f86c3",
-    skills: [
-      { name: "JavaScript", level: 93 },
-      { name: "React.js", level: 92 },
-      { name: "Tailwind CSS", level: 92 },
-      { name: "Next.js", level: 90 },
-      { name: "TypeScript", level: 85 },
-      { name: "Redux", level: 82 },
-    ],
-  },
-  {
-    title: "Backend & Database",
-    color: "#5fb33a",
-    skills: [
-      { name: "Node.js", level: 90 },
-      { name: "Express.js", level: 88 },
-      { name: "MongoDB", level: 88 },
-      { name: "Socket.io", level: 85 },
-      { name: "MySQL", level: 80 },
-      { name: "PostgreSQL", level: 78 },
-    ],
-  },
-  {
-    title: "Generative AI",
-    color: "#d9482b",
-    skills: [
-      { name: "LLM Integration", level: 88 },
-      { name: "Prompt Engineering", level: 87 },
-      { name: "RAG Pipelines", level: 85 },
-      { name: "Firebase FCM", level: 85 },
-      { name: "Vector Databases", level: 82 },
-      { name: "AI Agents", level: 80 },
-    ],
-  },
-];
-
-export const competencies = [
-  "RAG Pipelines", "Vector Databases", "AI Agents", "Speech AI Integration",
-  "Prompt Engineering", "JWT Authentication", "Stripe Integration", "Firebase FCM",
-  "Socket.io Real-time", "RESTful API Design", "SaaS Platforms", "Twilio Media Streams",
-  "OpenAI API", "LangChain", "Cron Job Automation", "OAuth 2.0",
-];
-
-export const experiences = [
-  {
-    title: "MERN Stack Developer",
-    company: "Sparkix Technologies",
-    location: "Pakistan",
-    period: "Sep 2025 – Present",
-    current: true,
-    points: [
-      "Develop and maintain scalable full-stack applications with MongoDB, Express.js, React.js and Node.js.",
-      "Build responsive UIs with React and Tailwind CSS and design secure RESTful APIs for seamless integration.",
-      "Ship real-time features with Socket.io and Firebase Cloud Messaging; automate tasks with cron jobs.",
-      "Optimise performance and keep the codebase clean while shipping with cross-functional teams.",
-    ],
-  },
-  {
-    title: "Full Stack Developer",
-    company: "ClickTake Technologies",
-    location: "Pakistan",
-    period: "Jul 2025 – Aug 2025",
-    points: [
-      "Designed and maintained scalable web apps across a React.js front end and a Node.js / Express.js back end.",
-      "Ensured seamless integration between user interfaces and server-side logic.",
-      "Managed relational databases and wrote optimised SQL for retrieval, storage and performance tuning.",
-      "Delivered secure, high-quality solutions aligned with business goals.",
-    ],
-  },
-  {
-    title: "Software Developer",
-    company: "Softwise Solution",
-    location: "Pakistan",
-    period: "Jan 2024 – Dec 2024",
-    points: [
-      "Designed and optimised interactive UI components with React, HTML and CSS for responsive experiences.",
-      "Built backends with MongoDB, Express.js and Node.js, integrating APIs and managing data efficiently.",
-    ],
-  },
-];
-
-export const projects = [
-  {
+    id: "cordial",
     title: "Cordial-AI",
-    category: "AI Platform",
-    layer: "ai",
-    description:
-      "Clinical AI documentation & compliance platform automating transcription, CPT/ICD-10 code recommendation and CMS compliance auditing with Deepgram, OpenAI GPT and a LangChain-Qdrant RAG pipeline.",
-    technologies: ["React", "Python Flask", "Deepgram", "OpenAI GPT", "LangChain", "Qdrant"],
+    client: "Cordial Health",
+    sector: "Psychiatric care",
+    headline: "Clinical notes that write themselves, with billing codes and compliance checks attached.",
+    did: [
+      "Turned recorded sessions into structured clinical notes with Deepgram speech-to-text.",
+      "Suggested CPT and ICD-10 codes from a LangChain + Qdrant retrieval pipeline over the coding guidelines.",
+      "Audited every note against CMS documentation rules before sign-off.",
+    ],
+    stack: ["React", "Flask", "Deepgram", "OpenAI", "LangChain", "Qdrant"],
+    image: "/work/cordial-ai.webp",
+    w: 1568,
+    h: 773,
     link: "https://www.app.cordialhealthpc.com/",
   },
   {
+    id: "woodward",
     title: "WoodWard",
-    category: "AI SaaS",
-    layer: "frontend",
-    description:
-      "AI sales-coaching SaaS with multi-role dashboards for admins, coaches and reps — AI call simulation, playbooks, Stripe billing and performance analytics.",
-    technologies: ["Next.js", "React", "TypeScript", "Stripe", "React Query", "Tailwind CSS"],
+    client: "Woodward Strategies",
+    sector: "Sales training SaaS",
+    headline: "An AI sales coach: reps practise real conversations by voice and get feedback straight away.",
+    did: [
+      "Built the product in Next.js and TypeScript with separate dashboards for admins, coaches and reps.",
+      "AI role-play calls, playbooks and custom scripts based on the Woodward method.",
+      "Stripe subscriptions with a free trial, plus performance analytics for coaches.",
+    ],
+    stack: ["Next.js", "TypeScript", "React Query", "Stripe", "Tailwind"],
+    image: "/work/woodward.webp",
+    w: 1548,
+    h: 773,
     link: "https://www.outboundprospecting.ai/",
   },
   {
-    title: "AI Voice Outreach & Screening",
-    category: "AI System",
-    layer: "cloud",
-    description:
-      "Multi-tenant platform streaming low-latency AI phone calls between Twilio Media Streams and the OpenAI Realtime API over WebSockets, with scheduling and post-call AI analysis.",
-    technologies: ["React", "TypeScript", "Node.js", "FastAPI", "Twilio", "OpenAI", "Supabase"],
+    id: "voice",
+    title: "AI Voice Outreach",
+    client: "AI Call System",
+    sector: "Outbound calling",
+    headline: "Upload a list, set a script, and an AI voice makes the calls and reports back.",
+    did: [
+      "Streamed live audio between Twilio Media Streams and the OpenAI Realtime API over WebSockets.",
+      "Campaign scheduling with real-time call status and lead outcomes.",
+      "Multi-tenant setup, with an AI write-up of every call afterwards.",
+    ],
+    stack: ["React", "TypeScript", "Node.js", "FastAPI", "Twilio", "OpenAI Realtime", "Supabase"],
+    image: "/work/ai-voice.webp",
+    w: 1264,
+    h: 631,
     link: "https://ai-call-system.netlify.app/",
   },
   {
+    id: "precision",
     title: "Precision Grading",
-    category: "Web Application",
-    layer: "data",
-    description:
-      "Professional grading and assessment platform with a high-performance UI and secure backend APIs for grading workflows and data management.",
-    technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "REST API", "Tailwind CSS"],
-    link: "https://precisiongrading.co.uk/",
+    client: "Precision Grading",
+    sector: "Collectibles, UK",
+    headline: "AI-assisted grading for collectible cards, from submission to certified result.",
+    did: [
+      "Fast React front end for the submission flow, pricing and population report.",
+      "Secure Express API and MongoDB data model behind the grading workflow.",
+    ],
+    stack: ["React", "Node.js", "Express", "MongoDB", "REST"],
+    image: "/work/precision-grading.webp",
+    w: 1548,
+    h: 773,
+    link: "https://www.precisiongrading.co.uk/",
   },
-  {
-    title: "Grace AI",
-    category: "AI Platform",
-    layer: "ai",
-    description:
-      "AI platform delivering intelligent automation and conversational AI on a modern full-stack architecture built for scale.",
-    technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "AI Integration", "Tailwind CSS"],
-    link: "https://www.graceai.com.au/",
-  },
-  {
-    title: "World Link",
-    category: "Web Application",
-    layer: "backend",
-    description:
-      "Full-stack platform built at Sparkix Technologies with real-time connectivity, a scalable backend and a modern responsive UI on the MERN stack and Socket.io.",
-    technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "Socket.io", "Tailwind CSS"],
-    link: "https://world-link.sparkixtech.com/",
-  },
-  {
-    title: "Companion",
-    category: "Backend API",
-    layer: "backend",
-    description:
-      "REST API for an AI-powered mobile app — JWT auth, OTP email verification, Google/Apple OAuth, task management, AI chat sessions and FCM push notifications.",
-    technologies: ["Node.js", "TypeScript", "Express.js", "MongoDB", "Firebase FCM", "JWT"],
-    link: "https://github.com/Abdulhaadi123/companion-backend",
-  },
+];
+
+export const moreWork = [
+  { title: "Grace AI", note: "Conversational AI and automation, Australia", stack: "MERN · LLMs", link: "https://www.graceai.com.au/" },
+  { title: "World Link", note: "Real-time platform built at Sparkix", stack: "MERN · Socket.io", link: "https://world-link.sparkixtech.com/" },
+  { title: "Companion", note: "Open-source API for an AI companion app", stack: "Node · TypeScript · FCM", link: "https://github.com/Abdulhaadi123/companion-backend" },
 ];
 
 export const apps = [
-  { title: "Ask Mama AI", tagline: "Your baby care app", image: "/projects/askmama.webp", w: 333, h: 720,
-    appStore: "https://apps.apple.com/us/app/askmama-ai/id6450673344",
-    playStore: "https://play.google.com/store/apps/details?id=com.renesis.mommy.ai" },
-  { title: "Eval Pro AI", tagline: "AI-powered HR chatbot", image: "/projects/evalpro.webp", w: 324, h: 720,
-    appStore: "https://apps.apple.com/pk/app/evalpro-ai/id6469349191" },
-  { title: "Story Mii", tagline: "AI-generated stories", image: "/projects/storymii.webp", w: 324, h: 720,
-    playStore: "https://play.google.com/store/apps/details?id=com.storymii&pcampaignid=web_share" },
-  { title: "Beast Mode Soccer+", tagline: "Sports and soccer", image: "/projects/beastmode.webp", w: 720, h: 1280,
-    appStore: "https://apps.apple.com/us/app/beast-mode-soccer/id1398275434",
-    playStore: "https://play.google.com/store/apps/details?id=com.akkastech.bmsu.bmsu&hl=en&gl=US" },
-  { title: "BZNS", tagline: "UAE business app", image: "/projects/bzns.webp", w: 540, h: 720,
-    playStore: "https://play.google.com/store/apps/details?id=com.bzns.app" },
-  { title: "Azmi", tagline: "UAE business app", image: "/projects/azmi.webp", w: 344, h: 720,
-    playStore: "https://play.google.com/store/apps/details?id=com.azmi.app&hl=en&gl=US" },
-  { title: "Confidentials Predrinks", tagline: "Buy and redeem vouchers", image: "/projects/predrinks.webp", w: 414, h: 736,
-    appStore: "https://apps.apple.com/pk/app/confidentials/id1230985375",
-    playStore: "https://play.google.com/store/apps/details?id=com.predrinks.app&hl=en&gl=US" },
-  { title: "PreDrinks Scanner", tagline: "Voucher redemption scanner", image: "/projects/predrinks-scanner.webp", w: 414, h: 736,
-    appStore: "https://apps.apple.com/gb/app/confidentials-scanner/id1234556922",
-    playStore: "https://play.google.com/store/apps/details?id=com.predrinks.scannerapp&hl=en_US&gl=US" },
-  { title: "My Nikah Now", tagline: "Nikah and marriage", image: "/projects/mynikahnow.webp", w: 324, h: 720,
-    appStore: "https://apps.apple.com/us/app/mynikahnow/id6451043940",
-    playStore: "https://play.google.com/store/apps/details?id=com.renesistech.my_nikah" },
-  { title: "ERP Pack", tagline: "Attendance system", image: "/projects/erp-pack.webp", w: 375, h: 812,
-    playStore: "https://play.google.com/store/apps/details?id=com.codility.erp_pack" },
-  { title: "Employee Evaluation", tagline: "Employee evaluation", image: "/projects/employee-evaluation.png", w: 548, h: 1094 },
+  { title: "Ask Mama AI", note: "Baby care", image: "/projects/askmama.webp", w: 333, h: 720, platforms: "iOS · Android",
+    href: "https://apps.apple.com/us/app/askmama-ai/id6450673344" },
+  { title: "Eval Pro AI", note: "HR assistant", image: "/projects/evalpro.webp", w: 324, h: 720, platforms: "iOS",
+    href: "https://apps.apple.com/pk/app/evalpro-ai/id6469349191" },
+  { title: "Story Mii", note: "AI stories", image: "/projects/storymii.webp", w: 324, h: 720, platforms: "Android",
+    href: "https://play.google.com/store/apps/details?id=com.storymii&pcampaignid=web_share" },
+  { title: "My Nikah Now", note: "Matrimonial", image: "/projects/mynikahnow.webp", w: 324, h: 720, platforms: "iOS · Android",
+    href: "https://apps.apple.com/us/app/mynikahnow/id6451043940" },
+  { title: "Beast Mode Soccer+", note: "Training", image: "/projects/beastmode.webp", w: 720, h: 1280, platforms: "iOS · Android",
+    href: "https://apps.apple.com/us/app/beast-mode-soccer/id1398275434" },
+  { title: "Confidentials", note: "Vouchers", image: "/projects/predrinks.webp", w: 414, h: 736, platforms: "iOS · Android",
+    href: "https://apps.apple.com/pk/app/confidentials/id1230985375" },
+  { title: "Confidentials Scanner", note: "Redemption", image: "/projects/predrinks-scanner.webp", w: 414, h: 736, platforms: "iOS · Android",
+    href: "https://apps.apple.com/gb/app/confidentials-scanner/id1234556922" },
+  { title: "BZNS", note: "Business, UAE", image: "/projects/bzns.webp", w: 540, h: 720, platforms: "Android",
+    href: "https://play.google.com/store/apps/details?id=com.bzns.app" },
+  { title: "Azmi", note: "Business, UAE", image: "/projects/azmi.webp", w: 344, h: 720, platforms: "Android",
+    href: "https://play.google.com/store/apps/details?id=com.azmi.app&hl=en&gl=US" },
+  { title: "ERP Pack", note: "Attendance", image: "/projects/erp-pack.webp", w: 375, h: 812, platforms: "Android",
+    href: "https://play.google.com/store/apps/details?id=com.codility.erp_pack" },
 ];
 
-export const techStrip = [
-  "React", "Next.js", "Node.js", "Express", "MongoDB", "PostgreSQL", "TypeScript", "Tailwind CSS",
-  "OpenAI", "LangChain", "Qdrant", "Deepgram", "Twilio", "Stripe", "Socket.io", "Firebase", "Supabase",
+// EDIT: these describe how you like to work. Adjust to match your real process.
+export const process = [
+  { title: "Intro call", time: "30 min, free", text: "We talk through the idea, who it's for and the deadline. You get honest advice even if we don't end up working together." },
+  { title: "Scope & quote", time: "A few days", text: "A written plan with milestones, what's in and what's out, and a clear price. No surprises later." },
+  { title: "Build in the open", time: "Weekly", text: "A demo every week on a staging link. The code lives in your repository from the first commit." },
+  { title: "Launch & support", time: "After go-live", text: "Deployment, a short handover doc, and I stay around to fix anything that shows up after launch." },
 ];
+
+export const experience = [
+  { period: "2025 – now", company: "Sparkix Technologies", role: "MERN Stack Developer" },
+  { period: "2025", company: "ClickTake Technologies", role: "Full Stack Developer" },
+  { period: "2024", company: "Softwise Solution", role: "Software Developer" },
+];
+
+export const facts = [
+  { term: "Based in", value: "Multan, Pakistan · PKT (UTC+5)" },
+  { term: "Education", value: "BS Computer Science, PMAS Arid University" },
+  { term: "Experience", value: "3+ years, 20+ projects" },
+  { term: "Works with", value: "Founders, agencies and product teams" },
+];
+
+export const toolbox = [
+  "React", "Next.js", "TypeScript", "Node.js", "Express", "MongoDB", "PostgreSQL", "MySQL", "Supabase",
+  "Socket.io", "OpenAI", "LangChain", "Qdrant", "Deepgram", "Twilio", "Stripe", "Firebase", "Tailwind CSS",
+];
+
+// EDIT: answers describe your terms. Change anything that doesn't match how you work.
+export const faqs = [
+  {
+    q: "Do you work with clients outside Pakistan?",
+    a: "Yes. A lot of my work has been for teams in the UK, Australia and the UAE. I'm on PKT (UTC+5), which overlaps with UK and Gulf working hours, and I make time for calls with US clients.",
+  },
+  {
+    q: "Fixed price or hourly?",
+    a: "Whatever suits the project. A clear scope usually gets a fixed quote per milestone. Open-ended or ongoing work is simpler to bill weekly.",
+  },
+  {
+    q: "Can you take over an existing codebase?",
+    a: "Yes. I'll spend the first days reading the code and listing what's risky, then we agree on what to fix first. No rewrite unless it's genuinely the cheaper option.",
+  },
+  {
+    q: "Who owns the code?",
+    a: "You do. Everything lives in your repository and your accounts from day one.",
+  },
+  {
+    q: "I don't have designs yet. Is that a problem?",
+    a: "No. I build from Figma files when you have them. If you don't, I'll put together a clean interface on a proven component system so you can launch and refine later.",
+  },
+  {
+    q: "How quickly will I hear back?",
+    a: "Within 24 hours on working days, usually much sooner. WhatsApp is the fastest way to reach me.",
+  },
+];
+
+export const projectTypes = ["Web app / SaaS", "AI feature", "API / mobile backend", "Fix or scale an existing app", "Something else"];
+export const budgets = ["Under $1,000", "$1,000 – $3,000", "$3,000 – $7,000", "$7,000+", "Not sure yet"];
+export const timelines = ["As soon as possible", "Within a month", "1 – 3 months", "Just exploring"];

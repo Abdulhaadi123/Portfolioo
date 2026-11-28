@@ -1,85 +1,68 @@
-import { ArrowUpRight, GraduationCap, MapPin, Sparkles } from "lucide-react";
-import { profile } from "@/data/portfolio";
-
-const pillars = [
-  {
-    no: "01",
-    title: "Full-stack web",
-    text: "React, Next.js and Node.js products with clean APIs, real-time features and solid data models.",
-  },
-  {
-    no: "02",
-    title: "Generative AI",
-    text: "RAG pipelines, vector search, AI agents and speech AI that hold up in production.",
-  },
-  {
-    no: "03",
-    title: "Mobile backends",
-    text: "Auth, push notifications and sync for apps live on the App Store and Google Play.",
-  },
-];
+import { experience, facts, profile, toolbox } from "@/data/portfolio";
 
 export default function About() {
   return (
-    <section id="about" className="relative bg-surface py-24 sm:py-32">
-      <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
-        <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
-          <div className="reveal lg:col-span-5">
-            <p className="eyebrow">About</p>
-            <h2 className="mt-5 text-balance text-[2.1rem] font-semibold leading-[1.05] tracking-[-0.03em] text-ink sm:text-5xl">
-              An engineer who owns the whole stack.
-            </h2>
-            <div className="mt-8 flex flex-wrap gap-2">
-              <span className="chip gap-2">
-                <MapPin size={14} className="text-green-deep" /> {profile.location}
-              </span>
-              <span className="chip gap-2">
-                <span className="size-2 rounded-full bg-green" /> Open to work
-              </span>
-            </div>
-          </div>
-
-          <div className="reveal space-y-6 text-lg leading-relaxed text-muted lg:col-span-6 lg:col-start-7">
-            <p>
-              I&apos;m a MERN Stack Developer &amp; AI Engineer with{" "}
-              <strong className="font-semibold text-ink">3+ years</strong> of hands-on experience building scalable,
-              high-performance web applications with React, Next.js, Node.js, Express.js, MongoDB and TypeScript.
-            </p>
-            <p>
-              I also build production-level Generative AI systems — RAG pipelines, vector databases, AI agents and
-              speech AI integrations — bridging the gap between LLMs and deterministic business logic. I&apos;ve delivered
-              SaaS platforms, RESTful backends and AI-powered tools across healthcare, sales, HR and consumer apps.
-            </p>
-            <div className="card flex items-center gap-4 p-5">
-              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-navy text-white">
-                <GraduationCap size={20} />
-              </span>
-              <div>
-                <p className="text-base font-semibold text-ink">{profile.education.degree}</p>
-                <p className="text-sm text-muted">{profile.education.school}</p>
-              </div>
-            </div>
-          </div>
+    <section id="about" className="bg-paper-2/60 py-20 sm:py-28">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+        <div className="opener text-rule">
+          <span className="meta text-muted">05</span>
+          <span className="meta text-ink">About</span>
+          <span className="meta hidden text-muted sm:inline">Who you&apos;ll work with</span>
         </div>
 
-        <div className="mt-20 grid gap-px overflow-hidden rounded-[1.25rem] border border-line bg-line md:grid-cols-3">
-          {pillars.map((p) => (
-            <div key={p.no} className="reveal spot group relative bg-white p-8 transition-colors hover:bg-surface-alt sm:p-10">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-sm text-muted">{p.no}</span>
-                <ArrowUpRight
-                  size={20}
-                  className="text-line-strong transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-green-deep"
-                />
-              </div>
-              <h3 className="mt-10 flex items-center gap-2 text-2xl font-semibold tracking-[-0.02em] text-ink">
-                {p.title}
-                {p.no === "02" && <Sparkles size={18} className="text-green-deep" />}
-              </h3>
-              <p className="mt-3 leading-relaxed text-muted">{p.text}</p>
-              <span className="absolute bottom-0 left-0 h-[3px] w-0 bg-green transition-all duration-500 group-hover:w-full" />
+        <div className="mt-12 grid gap-14 lg:mt-16 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-7">
+            <h2 className="reveal text-balance text-[2.5rem] font-semibold leading-[0.98] tracking-[-0.04em] sm:text-6xl">
+              One developer, from the database to the AI.
+            </h2>
+            <div className="reveal mt-10 max-w-2xl space-y-5 text-lg leading-relaxed text-ink-2 sm:text-xl">
+              <p>
+                I&apos;m Abdul Hadi, a full-stack developer from Multan with three years of shipping real products. I
+                like owning a feature end to end: the screen, the API behind it, the data model, and the AI call that
+                makes it clever.
+              </p>
+              <p>
+                Working with one person who sees the whole stack means fewer hand-offs, fewer &ldquo;that&apos;s the
+                other team&rdquo; moments, and decisions that make sense across the product. I write plain updates, I
+                say when something is a bad idea, and I care about the boring parts (auth, queues, cron jobs) as much as
+                the demo.
+              </p>
             </div>
-          ))}
+            <a href={profile.cv} download className="link reveal mt-8 inline-block text-lg font-medium">
+              Download my CV (PDF)
+            </a>
+          </div>
+
+          <div className="space-y-12 lg:col-span-4 lg:col-start-9">
+            <dl className="reveal border-t border-ink">
+              {facts.map((f) => (
+                <div key={f.term} className="grid grid-cols-[7.5rem_1fr] gap-4 border-b border-rule py-4">
+                  <dt className="meta pt-1 text-muted">{f.term}</dt>
+                  <dd className="text-ink">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="reveal">
+              <p className="meta text-muted">Experience</p>
+              <ul className="mt-3 border-t border-ink">
+                {experience.map((e) => (
+                  <li key={e.company} className="grid grid-cols-[7.5rem_1fr] gap-4 border-b border-rule py-4">
+                    <span className="font-mono text-[13px] text-muted">{e.period}</span>
+                    <span>
+                      <span className="block font-medium">{e.company}</span>
+                      <span className="text-sm text-muted">{e.role}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="reveal">
+              <p className="meta text-muted">Toolbox</p>
+              <p className="mt-3 leading-relaxed text-ink-2">{toolbox.join(", ")}.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>

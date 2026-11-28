@@ -1,20 +1,21 @@
-# Abdul Hadi — Portfolio
+# Abdul Hadi — portfolio
 
-Personal portfolio of Abdul Hadi, MERN Stack Developer & AI Engineer.
+A lead-generation portfolio for an independent full-stack & AI developer.
 
-**Sections:** 3D hero · About · At a glance · Capabilities · Experience · Projects · Published Mobile Apps · Contact
+**Page flow:** hero (offer + 3D keypad) → services → case studies with real screenshots → mobile apps →
+process → about → FAQ → qualifying contact form (project type, budget, timeline) + WhatsApp.
 
-The hero is a scroll-driven **Voxel Morph**: ~400 cubes rebuild themselves from an *AH* monogram into a
-browser, server stack, database, neural core, phone and integration hub — one sculpture per layer of the
-stack. It is plain WebGL2 (`src/lib/voxel-engine.js`, no three.js), renders only while on screen, caps the
-pixel ratio, respects `prefers-reduced-motion` and falls back to a static layout when WebGL is unavailable.
+The hero object is a small mechanical macropad rendered in plain WebGL2 (`src/lib/keypad-engine.js`, no
+three.js). Keys react to the pointer and to the visitor's real keyboard (try A or H), and the green
+"hire ↵" key scrolls to the contact form. It only draws frames while something moves, and a pre-rendered
+poster (`public/keypad-poster.webp`) is shown instantly and used as the fallback when WebGL is missing.
 
-Palette: navy `#22425f` / `#1d3a54`, green `#73c94a`, ink `#191716`, soft grey `#f3f6f4`.
+Palette: navy `#22425f`, green `#73c94a`, ink `#191716`, paper `#f3f6f4`. Type: Archivo, Inter, JetBrains Mono.
 
 ## Tech stack
 
 - [Next.js](https://nextjs.org) 16 (App Router) + React 19
-- Tailwind CSS 4, lucide-react icons, sonner toasts
+- Tailwind CSS 4, sonner toasts
 - Contact form delivered through [Web3Forms](https://web3forms.com)
 - Vercel Analytics
 
@@ -27,22 +28,10 @@ npm run build    # production build
 npm start        # serve the production build
 ```
 
-## Project structure
-
-```
-src/
-  app/                    layout, page, global styles (design tokens), generated OG image
-  components/             one file per page section (HeroScene = 3D hero)
-  components/ui/          shared UI (SectionHeading, toaster)
-  data/portfolio.js       all site content
-  lib/voxel-engine.js     dependency-free WebGL2 voxel renderer
-public/
-  projects/               mobile-app screenshots used in the Apps section
-  Abdul-Hadi-CV.pdf       downloadable CV
-```
-
 ## Editing content
 
-All copy lives in **`src/data/portfolio.js`** — profile & contact details, the six stack layers shown in the
-hero, skills, experience, projects, mobile apps (add the screenshot to `public/projects/` with its pixel size)
-and the technology strip. Components only render that data.
+All copy lives in **`src/data/portfolio.js`**: profile and contact links, services, case studies,
+more work, apps, process, experience, toolbox, FAQ and the form's options. Entries marked `EDIT`
+describe business terms (process, FAQ answers) — make sure they match how you work.
+
+Case-study screenshots live in `public/work/`, app screenshots in `public/projects/`.

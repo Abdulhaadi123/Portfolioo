@@ -1,33 +1,31 @@
 import Header from "@/components/Header";
-import HeroScene from "@/components/HeroScene";
-import Spotlight from "@/components/Spotlight";
-import TechMarquee from "@/components/TechMarquee";
+import Hero from "@/components/Hero";
+import Services from "@/components/Services";
+import Work from "@/components/Work";
+import Apps from "@/components/Apps";
+import Process from "@/components/Process";
 import About from "@/components/About";
-import Stats from "@/components/Stats";
-import Skills from "@/components/Skills";
-import Experience from "@/components/Experience";
-import Projects from "@/components/Projects";
-import MobileApps from "@/components/MobileApps";
+import Faq from "@/components/Faq";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import MobileCta from "@/components/MobileCta";
 
 export default function Home() {
   return (
     <>
       <Header />
       <main id="main">
-        <HeroScene />
-        <TechMarquee />
+        <Hero />
+        <Services />
+        <Work />
+        <Apps />
+        <Process />
         <About />
-        <Stats />
-        <Skills />
-        <Experience />
-        <Projects />
-        <MobileApps />
+        <Faq />
         <Contact />
       </main>
       <Footer />
-      <Spotlight />
+      <MobileCta />
     </>
   );
 }
