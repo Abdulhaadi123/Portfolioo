@@ -1,4 +1,5 @@
-import { faqs } from "@/data/portfolio";
+import { ChevronDown, Mail, MessageCircle } from "lucide-react";
+import { faqs, profile } from "@/data/portfolio";
 
 export default function Faq() {
   const jsonLd = {
@@ -7,32 +8,46 @@ export default function Faq() {
     mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
   return (
-    <section id="faq" className="py-20 sm:py-28">
+    <section id="faq" className="section bg-mist">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-        <div className="opener text-rule">
-          <span className="meta text-muted">06</span>
-          <span className="meta text-ink">FAQ</span>
-          <span className="meta hidden text-muted sm:inline">Common questions</span>
+      <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-28">
+            <p className="eyebrow">FAQ</p>
+            <h2 className="h2 mt-4">Frequently asked questions.</h2>
+            <p className="lead mt-5">Answers to what clients usually ask before we start.</p>
+
+            <div className="card mt-8 p-6">
+              <p className="font-semibold">Still have a question?</p>
+              <p className="mt-1 text-sm text-muted">I reply {profile.replyTime} on working days.</p>
+              <div className="mt-5 flex flex-col gap-2.5">
+                <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-dark">
+                  <MessageCircle size={17} /> Ask on WhatsApp
+                </a>
+                <a href={`mailto:${profile.email}`} className="btn btn-outline">
+                  <Mail size={17} /> Send an email
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-10">
-          <h2 className="reveal text-balance text-[2.5rem] font-semibold leading-[0.98] tracking-[-0.04em] sm:text-6xl lg:col-span-4">
-            Frequently asked questions.
-          </h2>
-          <div className="border-t border-ink lg:col-span-7 lg:col-start-6">
-            {faqs.map((f, i) => (
-              <details key={f.q} className="group border-b border-rule" open={i === 0}>
-                <summary className="flex cursor-pointer items-start justify-between gap-6 py-6 text-xl font-medium tracking-[-0.01em] transition-colors hover:text-navy sm:text-2xl">
-                  {f.q}
-                  <span aria-hidden className="mt-1 grid size-7 shrink-0 place-items-center border border-ink text-lg leading-none">
-                    <span className="faq-icon block transition-transform duration-300">+</span>
-                  </span>
-                </summary>
-                <p className="max-w-2xl pb-7 text-lg leading-relaxed text-ink-2">{f.a}</p>
-              </details>
-            ))}
-          </div>
+        <div className="space-y-3 lg:col-span-8">
+          {faqs.map((f, i) => (
+            <details
+              key={f.q}
+              open={i === 0}
+              className="group rounded-2xl bg-white shadow-[inset_0_0_0_1px_var(--color-rule)] transition-shadow open:shadow-[inset_0_0_0_1px_var(--color-rule-2),var(--shadow-soft)]"
+            >
+              <summary className="flex cursor-pointer items-center justify-between gap-6 px-6 py-5 sm:px-7">
+                <span className="text-[17px] font-semibold sm:text-lg">{f.q}</span>
+                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-mist text-ink-2 transition-colors group-hover:bg-navy group-hover:text-white group-open:bg-navy group-open:text-white">
+                  <ChevronDown size={18} className="chev transition-transform duration-300" />
+                </span>
+              </summary>
+              <p className="max-w-3xl px-6 pb-6 leading-relaxed text-muted sm:px-7">{f.a}</p>
+            </details>
+          ))}
         </div>
       </div>
     </section>

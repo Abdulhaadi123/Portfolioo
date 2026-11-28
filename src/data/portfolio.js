@@ -17,15 +17,25 @@ export const profile = {
 };
 
 export const navLinks = [
+  { label: "Expertise", href: "#stack" },
   { label: "Services", href: "#services" },
   { label: "Work", href: "#work" },
-  { label: "Process", href: "#process" },
   { label: "About", href: "#about" },
   { label: "FAQ", href: "#faq" },
 ];
 
 // Products I've built, shown as plain wordmarks under the hero.
 export const proof = ["Cordial Health", "Woodward Strategies", "Precision Grading", "Black Pearls MEP", "Grace AI"];
+
+// The six layers of the 3D "product stack" model (top to bottom).
+export const stackLayers = [
+  { kind: "interface", color: "#1f86c3", title: "Interface", text: "Dashboards, client portals and marketing sites in React and Next.js. Fast, accessible and responsive.", tools: ["React", "Next.js", "TypeScript", "Tailwind CSS"] },
+  { kind: "api", color: "#5fb33a", title: "API", text: "Secure REST APIs with authentication, roles, payments and clear documentation.", tools: ["Node.js", "Express", "JWT · OAuth", "Stripe"] },
+  { kind: "ai", color: "#d9482b", title: "AI", text: "Retrieval over your own data, AI agents, voice and speech features built into real workflows.", tools: ["OpenAI", "LangChain", "Qdrant", "Deepgram"] },
+  { kind: "realtime", color: "#19a39c", title: "Real-time", text: "Live updates, push notifications and scheduled jobs that keep every user in sync.", tools: ["Socket.io", "Firebase FCM", "Twilio", "Cron"] },
+  { kind: "data", color: "#4d5a8f", title: "Data", text: "Schemas, queries and indexes designed around how your product is actually used.", tools: ["MongoDB", "PostgreSQL", "MySQL", "Supabase"] },
+  { kind: "cloud", color: "#22425f", title: "Cloud", text: "Deployment with separate staging and production environments, so every release is routine.", tools: ["Vercel", "Netlify", "Supabase"] },
+];
 
 export const services = [
   {
@@ -53,20 +63,20 @@ export const services = [
 export const caseStudies = [
   {
     id: "cordial",
-    title: "Cordial-AI",
+    title: "Cordial Health",
     client: "Cordial Health",
     sector: "Psychiatric care",
-    headline: "AI clinical documentation with automated coding suggestions and compliance checks.",
+    headline: "Website and AI clinical platform for a psychiatric care provider serving nursing homes, assisted living and hospitals.",
     did: [
-      "Turned recorded sessions into structured clinical notes with Deepgram speech-to-text.",
-      "Suggested CPT and ICD-10 codes from a LangChain + Qdrant retrieval pipeline over the coding guidelines.",
-      "Audited every note against CMS documentation rules before sign-off.",
+      "AI clinical documentation: recorded sessions become structured notes through Deepgram speech-to-text.",
+      "CPT and ICD-10 code suggestions from a LangChain + Qdrant retrieval pipeline over the coding guidelines.",
+      "Automatic audit of every note against CMS documentation rules before sign-off.",
     ],
     stack: ["React", "Flask", "Deepgram", "OpenAI", "LangChain", "Qdrant"],
-    image: "/work/cordial-ai.webp",
-    w: 1568,
-    h: 773,
-    link: "https://www.app.cordialhealthpc.com/",
+    image: "/work/cordial-health.webp",
+    w: 1264,
+    h: 631,
+    link: "https://cordialhealthpc.com/",
   },
   {
     id: "woodward",

@@ -1,48 +1,144 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { apps } from "@/data/portfolio";
+import SectionHeader from "@/components/ui/SectionHeader";
+
+const INTERVAL = 3200;
 
 export default function Apps() {
+  const trackRef = useRef(null);
+  const paused = useRef(false);
+  const [index, setIndex] = useState(0);
+  const [edges, setEdges] = useState({ start: true, end: false });
+
+  const step = useCallback((dir) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const card = track.querySelector("li");
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 24;
+    const w = card ? card.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
+    const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
+    const atStart = track.scrollLeft <= 8;
+    if (dir > 0 && atEnd) track.scrollTo({ left: 0, behavior: "smooth" });
+    else if (dir < 0 && atStart) track.scrollTo({ left: track.scrollWidth, behavior: "smooth" });
+    else track.scrollBy({ left: dir * w, behavior: "smooth" });
+  }, []);
+
+  // position + button state
+  useEffect(() => {
+    const track = trackRef.current;
+    let frame = 0;
+    const sync = () => {
+      frame = 0;
+      const items = [...track.children];
+      const left = track.scrollLeft;
+      let best = 0, bestD = Infinity;
+      items.forEach((el, i) => {
+        const d = Math.abs(el.offsetLeft - items[0].offsetLeft - left);
+        if (d < bestD) {
+          bestD = d;
+          best = i;
+        }
+      });
+      const end = left + track.clientWidth >= track.scrollWidth - 8;
+      setIndex(end ? items.length - 1 : best);
+      setEdges({ start: left <= 8, end });
+    };
+    const onScroll = () => !frame && (frame = requestAnimationFrame(sync));
+    sync();
+    track.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      track.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  // autoplay: only on screen, pauses on hover / focus / touch, off for reduced motion
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const track = trackRef.current;
+    let visible = false;
+    let resumeAt = 0;
+    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.4 });
+    io.observe(track);
+    const pause = () => (paused.current = true);
+    const resume = () => (paused.current = false);
+    const nudge = () => (resumeAt = Date.now() + 6000); // user scrolled by hand: wait before continuing
+    track.addEventListener("pointerenter", pause);
+    track.addEventListener("pointerleave", resume);
+    track.addEventListener("focusin", pause);
+    track.addEventListener("focusout", resume);
+    track.addEventListener("touchstart", nudge, { passive: true });
+    track.addEventListener("wheel", nudge, { passive: true });
+    const id = setInterval(() => {
+      if (visible && !paused.current && !document.hidden && Date.now() > resumeAt) step(1);
+    }, INTERVAL);
+    return () => {
+      clearInterval(id);
+      io.disconnect();
+      track.removeEventListener("pointerenter", pause);
+      track.removeEventListener("pointerleave", resume);
+      track.removeEventListener("focusin", pause);
+      track.removeEventListener("focusout", resume);
+      track.removeEventListener("touchstart", nudge);
+      track.removeEventListener("wheel", nudge);
+    };
+  }, [step]);
+
   return (
-    <section id="apps" className="overflow-hidden bg-white py-20 sm:py-28">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-        <div className="opener text-rule">
-          <span className="meta text-muted">03</span>
-          <span className="meta text-ink">Mobile</span>
-          <span className="meta hidden text-muted sm:inline">App Store · Google Play</span>
-        </div>
-        <div className="mt-12 grid gap-6 lg:mt-16 lg:grid-cols-12 lg:items-end">
-          <h2 className="reveal text-balance text-[2.5rem] font-semibold leading-[0.98] tracking-[-0.04em] sm:text-6xl lg:col-span-7">
-            Ten mobile apps live on the App Store and Google Play.
-          </h2>
-          <p className="reveal max-w-md text-lg leading-relaxed text-ink-2 lg:col-span-4 lg:col-start-9">
-            Consumer, HR and business applications, including products built for the UAE market.
-          </p>
-        </div>
+    <section id="apps" className="section overflow-hidden">
+      <div className="container-x">
+        <SectionHeader
+          eyebrow="Mobile"
+          title="Ten mobile apps live on the App Store and Google Play."
+          intro="Consumer, HR and business applications, including products built for the UAE market."
+          action={
+            <div className="flex items-center gap-4">
+              <span className="text-sm tabular-nums text-muted" aria-live="polite">
+                <span className="font-semibold text-ink">{String(index + 1).padStart(2, "0")}</span> / {String(apps.length).padStart(2, "0")}
+              </span>
+              <button type="button" className="icon-btn" onClick={() => step(-1)} aria-label="Previous app">
+                <ArrowLeft size={18} />
+              </button>
+              <button type="button" className="icon-btn" onClick={() => step(1)} aria-label="Next app">
+                <ArrowRight size={18} />
+              </button>
+            </div>
+          }
+        />
       </div>
 
       <ul
-        className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-4 sm:mt-16 sm:gap-8 sm:px-8 lg:px-[max(2.5rem,calc((100vw_-_1440px)/2_+_2.5rem))]"
+        ref={trackRef}
+        className="track no-scrollbar mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-6 lg:mt-14"
         aria-label="Mobile apps"
+        data-edges={`${edges.start}-${edges.end}`}
       >
         {apps.map((a) => (
-          <li key={a.title} className="shrink-0 snap-start">
-            <a href={a.href} target="_blank" rel="noopener noreferrer" className="group block">
-              <div className="flex h-[380px] items-end justify-center bg-paper px-7 pt-8 sm:h-[440px] sm:px-9">
+          <li key={a.title} className="w-[260px] shrink-0 snap-start sm:w-[280px]">
+            <a href={a.href} target="_blank" rel="noopener noreferrer" className="card card-hover group block overflow-hidden">
+              <div className="flex h-[360px] items-end justify-center bg-mist px-8 pt-8">
                 <Image
                   src={a.image}
                   alt={`${a.title} app screenshot`}
                   width={a.w}
                   height={a.h}
                   sizes="220px"
-                  loading="lazy"
-                  className="h-[340px] w-auto rounded-t-[22px] border-[6px] border-b-0 border-ink object-cover object-top transition-transform duration-500 ease-out group-hover:-translate-y-2 sm:h-[400px]"
+                  className="h-[330px] w-auto rounded-t-[24px] border-[6px] border-b-0 border-ink object-cover object-top transition-transform duration-500 ease-out group-hover:-translate-y-1.5"
                 />
               </div>
-              <div className="mt-4 flex items-baseline justify-between gap-6">
-                <span className="font-display text-lg font-semibold tracking-[-0.02em]">{a.title}</span>
-                <span className="meta text-muted">{a.platforms}</span>
+              <div className="flex items-start justify-between gap-4 p-5">
+                <div>
+                  <p className="font-semibold">{a.title}</p>
+                  <p className="mt-0.5 text-sm text-muted">{a.note}</p>
+                </div>
+                <span className="mt-0.5 shrink-0 text-xs font-medium text-faint">{a.platforms}</span>
               </div>
-              <span className="text-sm text-muted">{a.note}</span>
             </a>
           </li>
         ))}

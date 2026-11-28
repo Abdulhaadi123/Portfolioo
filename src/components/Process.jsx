@@ -1,31 +1,26 @@
 import { process } from "@/data/portfolio";
-
-const pad = (n) => String(n).padStart(2, "0");
+import SectionHeader from "@/components/ui/SectionHeader";
 
 export default function Process() {
   return (
-    <section id="process" className="py-20 sm:py-28">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-        <div className="opener text-rule">
-          <span className="meta text-muted">04</span>
-          <span className="meta text-ink">Process</span>
-          <span className="meta hidden text-muted sm:inline">How we work together</span>
-        </div>
-
-        <h2 className="reveal mt-12 max-w-3xl text-balance text-[2.5rem] font-semibold leading-[0.98] tracking-[-0.04em] sm:text-6xl lg:mt-16">
-          A clear process from first call to launch.
-        </h2>
-
-        <ol className="mt-14 grid border-t border-ink sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
+    <section id="process" className="section bg-navy text-white">
+      <div className="container-x">
+        <SectionHeader
+          dark
+          eyebrow="Process"
+          title="A clear process from first call to launch."
+          intro="You always know what's being built, what it costs and when it ships."
+        />
+        <ol className="relative mt-14 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+          <span aria-hidden className="absolute left-0 right-0 top-[38px] hidden h-px bg-white/15 lg:block" />
           {process.map((p, i) => (
-            <li
-              key={p.title}
-              className="reveal relative border-b border-rule py-8 sm:pr-8 lg:border-b-0 lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0"
-            >
-              <span className="font-display text-7xl font-light tracking-[-0.06em] text-navy sm:text-8xl">{pad(i + 1)}</span>
-              <h3 className="mt-6 text-2xl font-semibold tracking-[-0.02em]">{p.title}</h3>
-              <p className="meta mt-1 text-green-ink">{p.time}</p>
-              <p className="mt-4 leading-relaxed text-ink-2">{p.text}</p>
+            <li key={p.title} className="reveal relative rounded-2xl bg-white/[0.06] p-7 ring-1 ring-white/10">
+              <span className="relative grid size-11 place-items-center rounded-full bg-green font-display text-[15px] font-bold text-ink">
+                {i + 1}
+              </span>
+              <p className="mt-6 text-xs font-semibold uppercase tracking-[0.1em] text-green-3">{p.time}</p>
+              <h3 className="mt-2 text-xl font-semibold">{p.title}</h3>
+              <p className="mt-3 leading-relaxed text-white/70">{p.text}</p>
             </li>
           ))}
         </ol>

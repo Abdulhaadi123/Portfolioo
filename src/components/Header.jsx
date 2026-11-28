@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
 import { navLinks, profile } from "@/data/portfolio";
-import LocalTime from "@/components/LocalTime";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -28,31 +28,32 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300 ${
-        scrolled || open ? "border-b border-rule bg-paper/92 backdrop-blur-md" : "border-b border-transparent"
+      className={`fixed inset-x-0 top-0 z-50 bg-white/90 backdrop-blur-md transition-shadow duration-300 ${
+        scrolled || open ? "shadow-[0_1px_0_var(--color-rule)]" : ""
       }`}
     >
-      <nav aria-label="Primary" className="mx-auto flex h-16 max-w-[1440px] items-center gap-8 px-5 sm:px-8 lg:px-10">
-        <a href="#top" className="mr-auto flex items-baseline gap-3 leading-none">
-          <span className="font-display text-[19px] font-bold tracking-[-0.03em]">Abdul Hadi</span>
-          <span className="hidden text-[13px] text-muted md:inline">{profile.title}</span>
+      <nav aria-label="Primary" className="container-x flex h-[72px] items-center gap-10">
+        <a href="#top" className="mr-auto flex items-center gap-3">
+          <span className="grid size-9 place-items-center rounded-[10px] bg-navy font-display text-[13px] font-bold text-white">
+            AH
+          </span>
+          <span className="leading-tight">
+            <span className="block font-display text-[17px] font-semibold tracking-[-0.02em]">Abdul Hadi</span>
+            <span className="block text-[12px] text-muted">{profile.title}</span>
+          </span>
         </a>
 
-        <ul className="hidden items-center gap-7 lg:flex">
+        <ul className="hidden items-center gap-8 lg:flex">
           {navLinks.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="text-[15px] text-ink-2 transition-colors hover:text-ink">
+              <a href={l.href} className="text-[15px] font-medium text-ink-2 transition-colors hover:text-navy">
                 {l.label}
               </a>
             </li>
           ))}
         </ul>
 
-        <span className="meta hidden text-muted xl:inline">
-          Multan <LocalTime /> PKT
-        </span>
-
-        <a href="#contact" className="btn hidden !h-10 !px-4 text-[15px] sm:inline-flex">
+        <a href="#contact" className="btn hidden !h-11 sm:inline-flex">
           Start a project
         </a>
 
@@ -61,39 +62,35 @@ export default function Header() {
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
           aria-controls="menu"
-          className="meta -mr-2 p-2 text-ink lg:hidden"
+          aria-label={open ? "Close menu" : "Open menu"}
+          className="icon-btn lg:hidden"
         >
-          {open ? "Close" : "Menu"}
+          {open ? <X size={18} /> : <Menu size={18} />}
         </button>
       </nav>
 
       <div
         id="menu"
         inert={!open}
-        className={`fixed inset-x-0 bottom-0 top-16 bg-paper transition-opacity duration-300 lg:hidden ${
+        className={`fixed inset-x-0 bottom-0 top-[72px] bg-white transition-opacity duration-300 lg:hidden ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
-        <ul className="px-5 pt-6 sm:px-8">
-          {[...navLinks, { label: "Contact", href: "#contact" }].map((l, i) => (
+        <ul className="container-x pt-4">
+          {[...navLinks, { label: "Contact", href: "#contact" }].map((l) => (
             <li key={l.href} className="border-b border-rule">
-              <a
-                href={l.href}
-                onClick={() => setOpen(false)}
-                className="flex items-baseline justify-between py-4 font-display text-4xl font-semibold tracking-[-0.03em]"
-              >
+              <a href={l.href} onClick={() => setOpen(false)} className="block py-4 font-display text-2xl font-semibold tracking-[-0.02em]">
                 {l.label}
-                <span className="meta text-faint">{String(i + 1).padStart(2, "0")}</span>
               </a>
             </li>
           ))}
         </ul>
-        <div className="flex flex-col gap-3 px-5 pt-8 sm:px-8">
-          <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" className="btn justify-between">
-            WhatsApp me <span aria-hidden>↗</span>
+        <div className="container-x flex flex-col gap-3 pt-8">
+          <a href="#contact" onClick={() => setOpen(false)} className="btn">
+            Start a project
           </a>
-          <a href={`mailto:${profile.email}`} className="link self-start text-lg">
-            {profile.email}
+          <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+            WhatsApp
           </a>
         </div>
       </div>

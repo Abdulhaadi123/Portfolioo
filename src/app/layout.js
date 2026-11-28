@@ -10,7 +10,7 @@ const description =
   "Abdul Hadi is a full-stack & AI developer who builds web apps, APIs and AI features for startups and agencies. React, Next.js, Node.js and OpenAI, from first call to launch.";
 
 export const viewport = {
-  themeColor: "#f3f6f4",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };

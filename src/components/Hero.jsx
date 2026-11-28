@@ -1,76 +1,63 @@
+import { Check } from "lucide-react";
 import { profile, proof } from "@/data/portfolio";
-import Keypad from "@/components/Keypad";
+import ModelCanvas from "@/components/ModelCanvas";
 
-const lines = ["I build web apps", "and AI features for", "startups that need"];
+const assurances = ["Reply within 24 hours", "Fixed-price milestones", "You own the code"];
 
 export default function Hero() {
   return (
-    <section id="top" className="relative pt-16">
-      <div className="mx-auto grid max-w-[1440px] lg:min-h-[max(640px,calc(100svh_-_150px))] lg:grid-cols-12">
-        {/* ---------------- copy ---------------- */}
-        <div className="flex flex-col px-5 pb-10 pt-10 sm:px-8 lg:col-span-7 lg:px-10 lg:pb-12 lg:pt-14">
-          <div className="meta fade-in flex flex-wrap gap-x-8 gap-y-2 text-muted">
-            <span>Freelance · Remote</span>
-            <span>{profile.location}</span>
-            <span className="flex items-center gap-2 text-ink">
-              <span className="size-2 rounded-full bg-green" />
-              Available for new projects
+    <section id="top" className="pt-[72px]">
+      <div className="container-x grid items-center gap-10 py-12 lg:min-h-[calc(100svh-160px)] lg:grid-cols-12 lg:gap-12 lg:py-10">
+        <div className="rise lg:col-span-6">
+          <p className="inline-flex items-center gap-2.5 rounded-full bg-mist py-1.5 pl-2.5 pr-4 text-[13px] font-medium text-ink-2">
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-green opacity-60 motion-reduce:hidden" />
+              <span className="relative inline-flex size-2 rounded-full bg-green" />
             </span>
-          </div>
+            Available for new projects · {profile.location}
+          </p>
 
-          <h1 className="mt-10 font-display text-[clamp(2.6rem,6.4vw,6.2rem)] font-semibold leading-[0.94] tracking-[-0.045em] lg:mt-auto">
-            {lines.map((l, i) => (
-              <span key={l} className="line-in">
-                <span style={{ animationDelay: `${120 + i * 90}ms` }}>{l}</span>
-              </span>
-            ))}
-            <span className="line-in">
-              <span style={{ animationDelay: "390ms" }}>
-                to{" "}
-                <span className="relative inline-block">
-                  ship.
-                  <span aria-hidden className="absolute -bottom-[0.02em] left-0 -z-10 h-[0.32em] w-full bg-green" />
-                </span>
-              </span>
-            </span>
+          <h1 className="mt-7 text-[clamp(2.5rem,5vw,4.25rem)] font-semibold leading-[1.03] tracking-[-0.035em]">
+            Web apps and AI features, built to launch.
           </h1>
 
-          <div className="fade-in mt-8 grid gap-8 sm:mt-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-end" style={{ animationDelay: "550ms" }}>
-            <p className="max-w-[34rem] text-lg leading-relaxed text-ink-2 sm:text-xl">
-              I&apos;m Abdul Hadi, a full-stack developer partnering with founders and agencies in the UK, Saudi
-              Arabia, the UAE and Australia. I plan, build and launch products with React, Next.js, Node.js and OpenAI.
-            </p>
-            <div className="flex flex-col items-start gap-3">
-              <a href="#contact" className="btn">
-                Start a project <span aria-hidden>→</span>
-              </a>
-              <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" className="link text-[15px] font-medium">
-                or message me on WhatsApp
-              </a>
-            </div>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
+            I&apos;m Abdul Hadi, a full-stack developer partnering with founders and agencies in the UK, Saudi Arabia,
+            the UAE and Australia. I plan, build and launch products with React, Next.js, Node.js and OpenAI.
+          </p>
+
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a href="#contact" className="btn">
+              Start a project
+            </a>
+            <a href="#work" className="btn btn-outline">
+              View case studies
+            </a>
           </div>
+
+          <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-ink-2">
+            {assurances.map((a) => (
+              <li key={a} className="flex items-center gap-2">
+                <Check size={16} strokeWidth={2.5} className="text-green-2" />
+                {a}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* ---------------- the object ---------------- */}
-        <figure className="backdrop relative min-h-[100vw] overflow-hidden sm:min-h-[520px] lg:col-span-5 lg:min-h-0">
-          <Keypad />
-          <figcaption className="meta pointer-events-none absolute inset-x-5 bottom-5 flex flex-col gap-1 text-ink-2 sm:inset-x-8 sm:flex-row sm:justify-between sm:gap-6 lg:inset-x-10 lg:bottom-8">
-            <span>Interactive</span>
-            <span className="normal-case tracking-normal sm:text-right">
-              <span className="pointer-coarse:hidden">Press A or H on your keyboard, or select the green key to get in touch.</span>
-              <span className="hidden pointer-coarse:inline">Tap the green key to get in touch.</span>
-            </span>
-          </figcaption>
-        </figure>
+        <div className="rise lg:col-span-6" style={{ animationDelay: "120ms" }}>
+          <div className="studio relative aspect-[6/5] overflow-hidden rounded-[28px] shadow-[inset_0_0_0_1px_var(--color-rule)]">
+            <ModelCanvas />
+          </div>
+        </div>
       </div>
 
-      {/* ---------------- proof ---------------- */}
-      <div className="border-y border-rule">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-5 py-6 sm:px-8 md:flex-row md:items-center md:gap-10 lg:px-10">
-          <p className="meta shrink-0 text-muted">Selected clients</p>
+      <div className="border-y border-rule bg-mist">
+        <div className="container-x flex flex-col gap-4 py-6 md:flex-row md:items-center md:gap-12">
+          <p className="label shrink-0">Selected clients</p>
           <ul className="flex flex-wrap items-center gap-x-10 gap-y-3">
             {proof.map((p) => (
-              <li key={p} className="font-display text-xl font-semibold tracking-[-0.02em] text-ink-2 sm:text-[1.4rem]">
+              <li key={p} className="font-display text-lg font-semibold tracking-[-0.01em] text-ink-2/80 sm:text-xl">
                 {p}
               </li>
             ))}

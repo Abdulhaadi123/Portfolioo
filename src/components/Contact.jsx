@@ -1,42 +1,24 @@
 "use client";
 
 import { useState } from "react";
+import { Check, Copy, Github, Linkedin, Mail, MessageCircle, Phone } from "lucide-react";
 import { toast } from "sonner";
 import { budgets, profile, projectTypes, timelines } from "@/data/portfolio";
 
 const WEB3FORMS_KEY = "cfb81423-c073-45c2-96ec-e864c3a4a493";
 
-function Choices({ name, label, options }) {
-  return (
-    <fieldset>
-      <legend className="meta mb-3 text-muted">{label}</legend>
-      <div className="flex flex-wrap gap-2">
-        {options.map((o) => (
-          <label key={o} className="choice relative">
-            <input type="radio" name={name} value={o} />
-            <span>{o}</span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
-  );
-}
-
 function Select({ name, label, options }) {
   return (
-    <label className="relative block">
-      <span className="sr-only">{label}</span>
-      <select name={name} defaultValue="" className="field cursor-pointer appearance-none pr-8">
-        <option value="">{label}</option>
+    <label className="block">
+      <span className="field-label">{label}</span>
+      <select name={name} defaultValue="" className="field">
+        <option value="">Select…</option>
         {options.map((o) => (
           <option key={o} value={o}>
             {o}
           </option>
         ))}
       </select>
-      <span aria-hidden className="pointer-events-none absolute right-1 top-1/2 -translate-y-1/2 text-muted">
-        ▾
-      </span>
     </label>
   );
 }
@@ -88,112 +70,116 @@ export default function Contact() {
     }
   };
 
+  const channels = [
+    { Icon: MessageCircle, label: "WhatsApp", value: "Fastest response", href: profile.whatsapp },
+    { Icon: Mail, label: "Email", value: profile.email, href: `mailto:${profile.email}` },
+    { Icon: Phone, label: "Phone", value: profile.phone, href: profile.phoneHref },
+    { Icon: Linkedin, label: "LinkedIn", value: "Abdul Hadi", href: profile.linkedin },
+    { Icon: Github, label: "GitHub", value: "Abdulhaadi123", href: profile.github },
+  ];
+
   return (
-    <section id="contact" className="bg-green py-20 text-ink sm:py-28">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-        <div className="opener text-ink/30">
-          <span className="meta text-ink/70">07</span>
-          <span className="meta text-ink">Contact</span>
-          <span className="meta hidden text-ink/70 sm:inline">Reply {profile.replyTime}</span>
+    <section id="contact" className="section bg-navy-2 text-white">
+      <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-5">
+          <p className="eyebrow eyebrow-dark">Contact</p>
+          <h2 className="h2 mt-4">Let&apos;s talk about your project.</h2>
+          <p className="lead mt-5 max-w-md !text-white/70">
+            Share a few details and I&apos;ll respond {profile.replyTime} with initial questions, a proposed approach and
+            next steps.
+          </p>
+
+          <ul className="mt-10 divide-y divide-white/10 border-y border-white/10">
+            {channels.map(({ Icon, label, value, href }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target={href.startsWith("http") ? "_blank" : undefined}
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-4 py-4"
+                >
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white/[0.08] text-white transition-colors group-hover:bg-green group-hover:text-ink">
+                    <Icon size={17} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-xs font-semibold uppercase tracking-[0.1em] text-white/50">{label}</span>
+                    <span className="block truncate text-[15px] text-white">{value}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <button type="button" onClick={copyEmail} className="mt-5 inline-flex items-center gap-2 text-sm text-white/70 hover:text-white" aria-live="polite">
+            {copied ? <Check size={15} /> : <Copy size={15} />}
+            {copied ? "Email copied" : "Copy email address"}
+          </button>
         </div>
 
-        <div className="mt-12 grid gap-14 lg:mt-16 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-5">
-            <h2 className="text-balance text-[2.9rem] font-semibold leading-[0.95] tracking-[-0.045em] sm:text-7xl">
-              Let&apos;s talk about your project.
-            </h2>
-            <p className="mt-6 max-w-md text-lg leading-relaxed sm:text-xl">
-              Share a few details and I&apos;ll respond {profile.replyTime} with initial questions, a proposed
-              approach and next steps.
-            </p>
-
-            <div className="mt-10 flex flex-col items-start gap-6">
-              <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-dark">
-                Message me on WhatsApp <span aria-hidden>↗</span>
-              </a>
-              <div>
-                <p className="meta text-ink/60">Email</p>
-                <div className="mt-1 flex flex-wrap items-baseline gap-x-4">
-                  <a href={`mailto:${profile.email}`} className="text-xl font-medium underline decoration-2 underline-offset-[6px] sm:text-2xl">
-                    {profile.email}
-                  </a>
-                  <button type="button" onClick={copyEmail} className="meta text-ink/70 hover:text-ink" aria-live="polite">
-                    {copied ? "Copied" : "Copy email"}
-                  </button>
-                </div>
-              </div>
-              <div className="flex flex-wrap gap-x-8 gap-y-2 text-lg">
-                <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
-                  LinkedIn
-                </a>
-                <a href={profile.github} target="_blank" rel="noopener noreferrer" className="underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
-                  GitHub
-                </a>
-                <a href={profile.phoneHref} className="underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
-                  {profile.phone}
-                </a>
-              </div>
+        <div className="lg:col-span-7">
+          {status === "sent" ? (
+            <div className="rounded-3xl bg-white p-8 text-ink sm:p-12" role="status">
+              <span className="grid size-12 place-items-center rounded-full bg-green">
+                <Check size={22} strokeWidth={2.5} />
+              </span>
+              <p className="mt-6 font-display text-3xl font-semibold tracking-[-0.025em]">Thank you. Your message has been received.</p>
+              <p className="mt-3 max-w-md text-lg leading-relaxed text-muted">
+                I&apos;ll respond {profile.replyTime}. For anything urgent, please reach me on WhatsApp.
+              </p>
+              <button type="button" onClick={() => setStatus("idle")} className="link mt-8">
+                Send another message
+              </button>
             </div>
-          </div>
+          ) : (
+            <form onSubmit={onSubmit} className="rounded-3xl bg-white p-6 text-ink shadow-2xl shadow-black/20 sm:p-10" aria-label="Project enquiry">
+              <p className="text-xl font-semibold">Project enquiry</p>
+              <p className="mt-1 text-sm text-muted">Fields marked * are required.</p>
+              <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
-          <div className="lg:col-span-7">
-            {status === "sent" ? (
-              <div className="bg-paper p-8 sm:p-12" role="status">
-                <p className="meta text-green-ink">Received</p>
-                <p className="mt-4 font-display text-4xl font-semibold tracking-[-0.035em]">Thank you. Your message has been received.</p>
-                <p className="mt-4 max-w-md text-lg leading-relaxed text-ink-2">
-                  I&apos;ll respond {profile.replyTime}. For anything urgent, please reach me on WhatsApp.
-                </p>
-                <button type="button" onClick={() => setStatus("idle")} className="link mt-8 font-medium">
-                  Send another message
+              <div className="mt-7 grid gap-5 sm:grid-cols-2">
+                <label className="block">
+                  <span className="field-label">Name *</span>
+                  <input id="name" name="name" required autoComplete="name" className="field" placeholder="Jane Smith" />
+                </label>
+                <label className="block">
+                  <span className="field-label">Email *</span>
+                  <input name="email" type="email" required autoComplete="email" className="field" placeholder="jane@company.com" />
+                </label>
+                <label className="block sm:col-span-2">
+                  <span className="field-label">Company or website</span>
+                  <input name="company" autoComplete="organization" className="field" placeholder="company.com" />
+                </label>
+              </div>
+
+              <fieldset className="mt-6">
+                <legend className="field-label">What do you need?</legend>
+                <div className="mt-1 flex flex-wrap gap-2">
+                  {projectTypes.map((o) => (
+                    <label key={o} className="choice relative">
+                      <input type="radio" name="type" value={o} />
+                      <span>{o}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
+              <div className="mt-6 grid gap-5 sm:grid-cols-2">
+                <Select name="budget" label="Budget" options={budgets} />
+                <Select name="timeline" label="Timeline" options={timelines} />
+              </div>
+
+              <label className="mt-6 block">
+                <span className="field-label">Project details *</span>
+                <textarea name="message" required rows={5} className="field resize-y" placeholder="What are you building, and where do you need help?" />
+              </label>
+
+              <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-sm text-muted">Your details are used only to respond to your enquiry.</p>
+                <button type="submit" disabled={status === "sending"} className="btn shrink-0 disabled:opacity-60">
+                  {status === "sending" ? "Sending…" : "Send enquiry"}
                 </button>
               </div>
-            ) : (
-              <form onSubmit={onSubmit} className="bg-paper p-6 sm:p-10" aria-label="Project enquiry">
-                <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
-                <div className="grid gap-x-8 gap-y-2 sm:grid-cols-2">
-                  <label className="block">
-                    <span className="sr-only">Your name</span>
-                    <input id="name" name="name" required autoComplete="name" placeholder="Your name *" className="field" />
-                  </label>
-                  <label className="block">
-                    <span className="sr-only">Email</span>
-                    <input name="email" type="email" required autoComplete="email" placeholder="Email *" className="field" />
-                  </label>
-                  <label className="block sm:col-span-2">
-                    <span className="sr-only">Company or website</span>
-                    <input name="company" autoComplete="organization" placeholder="Company or website (optional)" className="field" />
-                  </label>
-                </div>
-
-                <div className="mt-9">
-                  <Choices name="type" label="What do you need?" options={projectTypes} />
-                </div>
-                <div className="mt-6 grid gap-x-8 gap-y-2 sm:grid-cols-2">
-                  <Select name="budget" label="Budget" options={budgets} />
-                  <Select name="timeline" label="Timeline" options={timelines} />
-                </div>
-
-                <label className="mt-8 block">
-                  <span className="sr-only">Project details</span>
-                  <textarea
-                    name="message"
-                    required
-                    rows={4}
-                    placeholder="Project details *"
-                    className="field resize-y"
-                  />
-                </label>
-
-                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                  <button type="submit" disabled={status === "sending"} className="btn btn-dark disabled:opacity-60">
-                    {status === "sending" ? "Sending…" : "Send project details"} <span aria-hidden>→</span>
-                  </button>
-                  <span className="text-sm text-muted">Your details are used only to respond to your enquiry.</span>
-                </div>
-              </form>
-            )}
-          </div>
+            </form>
+          )}
         </div>
       </div>
     </section>

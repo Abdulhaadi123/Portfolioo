@@ -2,15 +2,16 @@
 
 A lead-generation portfolio for an independent full-stack & AI developer.
 
-**Page flow:** hero (offer + 3D keypad) → services → case studies with real screenshots → mobile apps →
-process → about → FAQ → qualifying contact form (project type, budget, timeline) + WhatsApp.
+**Page flow:** hero → 3D "product stack" (scroll story) → services → case studies with live screenshots →
+mobile apps (auto-scrolling carousel) → process → about → FAQ → qualifying contact form + WhatsApp.
 
-The hero object is a small mechanical macropad rendered in plain WebGL2 (`src/lib/keypad-engine.js`, no
-three.js). Keys react to the pointer and to the visitor's real keyboard (try A or H), and the green
-"hire ↵" key scrolls to the contact form. It only draws frames while something moves, and a pre-rendered
-poster (`public/keypad-poster.webp`) is shown instantly and used as the fallback when WebGL is missing.
+The 3D model (`src/lib/stack-model.js`, plain WebGL2, no three.js) is an exploded architectural view of a
+product in six glass layers: interface, API, AI, real-time, data and cloud. In the hero it turns slowly; in
+the "Expertise" section it opens layer by layer as you scroll, with numbered callouts. It renders only while
+on screen, caps the pixel ratio, respects reduced motion, and `public/stack-poster.webp` is shown instantly
+and used as the fallback when WebGL is unavailable.
 
-Palette: navy `#22425f`, green `#73c94a`, ink `#191716`, paper `#f3f6f4`. Type: Archivo, Inter, JetBrains Mono.
+Palette: navy `#22425f`, green `#73c94a`, ink `#191716`, mist `#f3f6f4`. Type: Archivo.
 
 ## Tech stack
 
@@ -30,7 +31,7 @@ npm start        # serve the production build
 
 ## Editing content
 
-All copy lives in **`src/data/portfolio.js`**: profile and contact links, services, case studies,
+All copy lives in **`src/data/portfolio.js`**: profile and contact links, the 3D stack layers, services, case studies,
 more work, apps, process, experience, toolbox, FAQ and the form's options. Entries marked `EDIT`
 describe business terms (process, FAQ answers); make sure they match how you work.
 
