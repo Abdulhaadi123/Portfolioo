@@ -49,7 +49,7 @@ export default function Header() {
         </ul>
 
         <span className="meta hidden text-muted xl:inline">
-          <LocalTime /> in Multan
+          Multan <LocalTime /> PKT
         </span>
 
         <a href="#contact" className="btn hidden !h-10 !px-4 text-[15px] sm:inline-flex">

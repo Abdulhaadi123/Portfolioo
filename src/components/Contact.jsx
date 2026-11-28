@@ -68,7 +68,7 @@ export default function Contact() {
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
           subject: `New project enquiry from ${data.name}${data.company ? ` (${data.company})` : ""}`,
-          from_name: "Abdul Hadi — portfolio",
+          from_name: "Abdul Hadi — Website enquiry",
           name: data.name,
           email: data.email,
           company: data.company || "—",
@@ -84,7 +84,7 @@ export default function Contact() {
       form.reset();
     } catch (err) {
       setStatus("idle");
-      toast.error("That didn't go through.", { description: `${err.message} You can also email ${profile.email}.` });
+      toast.error("Your message could not be sent.", { description: `${err.message} Please email ${profile.email} instead.` });
     }
   };
 
@@ -100,11 +100,11 @@ export default function Contact() {
         <div className="mt-12 grid gap-14 lg:mt-16 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <h2 className="text-balance text-[2.9rem] font-semibold leading-[0.95] tracking-[-0.045em] sm:text-7xl">
-              Tell me what you&apos;re building.
+              Let&apos;s talk about your project.
             </h2>
             <p className="mt-6 max-w-md text-lg leading-relaxed sm:text-xl">
-              A few lines is enough. I&apos;ll reply {profile.replyTime} with questions, a rough plan, or an honest
-              &ldquo;I&apos;m not the right fit&rdquo;.
+              Share a few details and I&apos;ll respond {profile.replyTime} with initial questions, a proposed
+              approach and next steps.
             </p>
 
             <div className="mt-10 flex flex-col items-start gap-6">
@@ -118,7 +118,7 @@ export default function Contact() {
                     {profile.email}
                   </a>
                   <button type="button" onClick={copyEmail} className="meta text-ink/70 hover:text-ink" aria-live="polite">
-                    {copied ? "Copied ✓" : "Copy"}
+                    {copied ? "Copied" : "Copy email"}
                   </button>
                 </div>
               </div>
@@ -140,9 +140,9 @@ export default function Contact() {
             {status === "sent" ? (
               <div className="bg-paper p-8 sm:p-12" role="status">
                 <p className="meta text-green-ink">Received</p>
-                <p className="mt-4 font-display text-4xl font-semibold tracking-[-0.035em]">Thanks. It&apos;s in my inbox.</p>
+                <p className="mt-4 font-display text-4xl font-semibold tracking-[-0.035em]">Thank you. Your message has been received.</p>
                 <p className="mt-4 max-w-md text-lg leading-relaxed text-ink-2">
-                  I&apos;ll get back to you {profile.replyTime}. If it&apos;s urgent, WhatsApp is the quickest way to reach me.
+                  I&apos;ll respond {profile.replyTime}. For anything urgent, please reach me on WhatsApp.
                 </p>
                 <button type="button" onClick={() => setStatus("idle")} className="link mt-8 font-medium">
                   Send another message
@@ -180,7 +180,7 @@ export default function Contact() {
                     name="message"
                     required
                     rows={4}
-                    placeholder="A few lines about the project *"
+                    placeholder="Project details *"
                     className="field resize-y"
                   />
                 </label>
@@ -189,7 +189,7 @@ export default function Contact() {
                   <button type="submit" disabled={status === "sending"} className="btn btn-dark disabled:opacity-60">
                     {status === "sending" ? "Sending…" : "Send project details"} <span aria-hidden>→</span>
                   </button>
-                  <span className="text-sm text-muted">Goes straight to my inbox. No newsletter, ever.</span>
+                  <span className="text-sm text-muted">Your details are used only to respond to your enquiry.</span>
                 </div>
               </form>
             )}

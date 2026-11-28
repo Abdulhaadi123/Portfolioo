@@ -12,10 +12,10 @@ export default function Apps() {
         </div>
         <div className="mt-12 grid gap-6 lg:mt-16 lg:grid-cols-12 lg:items-end">
           <h2 className="reveal text-balance text-[2.5rem] font-semibold leading-[0.98] tracking-[-0.04em] sm:text-6xl lg:col-span-7">
-            Ten apps in the stores, and the backends behind them.
+            Ten mobile apps live on the App Store and Google Play.
           </h2>
           <p className="reveal max-w-md text-lg leading-relaxed text-ink-2 lg:col-span-4 lg:col-start-9">
-            Consumer apps, HR tools and business apps for the UAE market. Scroll sideways to see them all.
+            Consumer, HR and business applications, including products built for the UAE market.
           </p>
         </div>
       </div>

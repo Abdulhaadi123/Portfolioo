@@ -32,6 +32,6 @@ npm start        # serve the production build
 
 All copy lives in **`src/data/portfolio.js`**: profile and contact links, services, case studies,
 more work, apps, process, experience, toolbox, FAQ and the form's options. Entries marked `EDIT`
-describe business terms (process, FAQ answers) — make sure they match how you work.
+describe business terms (process, FAQ answers); make sure they match how you work.
 
 Case-study screenshots live in `public/work/`, app screenshots in `public/projects/`.

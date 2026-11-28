@@ -30,23 +30,23 @@ export const proof = ["Cordial Health", "Woodward Strategies", "Precision Gradin
 export const services = [
   {
     title: "SaaS & web apps",
-    pitch: "From a Figma file, or a rough idea, to a product people can sign up for and pay for.",
+    pitch: "From a Figma file or a written brief to a production-ready product your customers can sign up for and pay for.",
     gets: ["Next.js / React front end", "Node.js API and database", "Logins, roles and admin dashboards", "Stripe subscriptions and billing"],
   },
   {
-    title: "AI features that hold up",
-    pitch: "AI that does a real job inside your product, not a demo that falls over in week two.",
-    gets: ["Chat and search over your own documents (RAG)", "AI agents that call your APIs", "Voice agents over the phone", "Speech-to-text and summaries"],
+    title: "AI integration",
+    pitch: "Practical AI built into your product and workflows, engineered to be reliable in production.",
+    gets: ["Search and chat over your own data (RAG)", "AI agents connected to your APIs", "Voice agents for inbound and outbound calls", "Speech-to-text, summaries and extraction"],
   },
   {
     title: "APIs & mobile backends",
-    pitch: "The server side a mobile app needs to launch and keep working at 2 a.m.",
-    gets: ["REST APIs with clean docs", "Email OTP, Google and Apple sign-in", "Push notifications (FCM)", "Real-time updates and scheduled jobs"],
+    pitch: "Secure, well-documented backends that let your mobile app launch and scale with confidence.",
+    gets: ["Documented REST APIs", "Email OTP, Google and Apple sign-in", "Push notifications (FCM)", "Real-time updates and scheduled jobs"],
   },
   {
-    title: "Rescue & scale",
-    pitch: "Inherited a codebase that is slow, fragile or stuck? I'll get it moving again.",
-    gets: ["Performance and query tuning", "Refactors without a rewrite", "New features on an existing MERN or Next.js app", "Bugs fixed, tests where they matter"],
+    title: "Optimisation & scaling",
+    pitch: "An existing codebase that is slow or hard to change, made fast, stable and maintainable.",
+    gets: ["Performance and database query tuning", "Incremental refactoring instead of costly rewrites", "New features on existing MERN and Next.js apps", "Bug fixing and targeted test coverage"],
   },
 ];
 
@@ -56,7 +56,7 @@ export const caseStudies = [
     title: "Cordial-AI",
     client: "Cordial Health",
     sector: "Psychiatric care",
-    headline: "Clinical notes that write themselves, with billing codes and compliance checks attached.",
+    headline: "AI clinical documentation with automated coding suggestions and compliance checks.",
     did: [
       "Turned recorded sessions into structured clinical notes with Deepgram speech-to-text.",
       "Suggested CPT and ICD-10 codes from a LangChain + Qdrant retrieval pipeline over the coding guidelines.",
@@ -70,10 +70,10 @@ export const caseStudies = [
   },
   {
     id: "woodward",
-    title: "WoodWard",
+    title: "Woodward",
     client: "Woodward Strategies",
     sector: "Sales training SaaS",
-    headline: "An AI sales coach: reps practise real conversations by voice and get feedback straight away.",
+    headline: "An AI sales coaching platform where reps rehearse live voice conversations and receive instant feedback.",
     did: [
       "Built the product in Next.js and TypeScript with separate dashboards for admins, coaches and reps.",
       "AI role-play calls, playbooks and custom scripts based on the Woodward method.",
@@ -90,11 +90,11 @@ export const caseStudies = [
     title: "AI Voice Outreach",
     client: "AI Call System",
     sector: "Outbound calling",
-    headline: "Upload a list, set a script, and an AI voice makes the calls and reports back.",
+    headline: "Automated outbound calling: upload contacts, define the script, and an AI voice agent runs the campaign.",
     did: [
       "Streamed live audio between Twilio Media Streams and the OpenAI Realtime API over WebSockets.",
       "Campaign scheduling with real-time call status and lead outcomes.",
-      "Multi-tenant setup, with an AI write-up of every call afterwards.",
+      "Multi-tenant architecture, with an AI-generated summary of every call.",
     ],
     stack: ["React", "TypeScript", "Node.js", "FastAPI", "Twilio", "OpenAI Realtime", "Supabase"],
     image: "/work/ai-voice.webp",
@@ -109,7 +109,7 @@ export const caseStudies = [
     sector: "Collectibles, UK",
     headline: "AI-assisted grading for collectible cards, from submission to certified result.",
     did: [
-      "Fast React front end for the submission flow, pricing and population report.",
+      "React front end for the card submission flow, pricing and population report.",
       "Secure Express API and MongoDB data model behind the grading workflow.",
     ],
     stack: ["React", "Node.js", "Express", "MongoDB", "REST"],
@@ -127,7 +127,7 @@ export const caseStudies = [
     did: [
       "English and Arabic versions with full right-to-left layout.",
       "A scroll-driven 3D model where each floor reveals a trade: HVAC, plumbing, electrical and more.",
-      "Service, project and industry pages built to turn visitors into enquiries.",
+      "Service, project and industry pages structured to convert visitors into enquiries.",
     ],
     stack: ["Next.js", "Tailwind CSS", "WebGL", "i18n (EN / AR)"],
     image: "/work/black-pearls.webp",
@@ -138,8 +138,8 @@ export const caseStudies = [
 ];
 
 export const moreWork = [
-  { title: "Grace AI", note: "Conversational AI and automation, Australia", stack: "MERN · LLMs", link: "https://www.graceai.com.au/" },
-  { title: "Companion", note: "Open-source API for an AI companion app", stack: "Node · TypeScript · FCM", link: "https://github.com/Abdulhaadi123/companion-backend" },
+  { title: "Grace AI", note: "Conversational AI and automation platform, Australia", stack: "MERN · LLMs", link: "https://www.graceai.com.au/" },
+  { title: "Companion", note: "Open-source backend for an AI companion app", stack: "Node · TypeScript · FCM", link: "https://github.com/Abdulhaadi123/companion-backend" },
 ];
 
 export const apps = [
@@ -167,10 +167,10 @@ export const apps = [
 
 // EDIT: these describe how you like to work. Adjust to match your real process.
 export const process = [
-  { title: "Intro call", time: "30 min, free", text: "We talk through the idea, who it's for and the deadline. You get honest advice even if we don't end up working together." },
-  { title: "Scope & quote", time: "A few days", text: "A written plan with milestones, what's in and what's out, and a clear price. No surprises later." },
-  { title: "Build in the open", time: "Weekly", text: "A demo every week on a staging link. The code lives in your repository from the first commit." },
-  { title: "Launch & support", time: "After go-live", text: "Deployment, a short handover doc, and I stay around to fix anything that shows up after launch." },
+  { title: "Discovery call", time: "30 minutes, free", text: "We discuss your goals, users and timeline. You leave with clear, practical recommendations." },
+  { title: "Proposal", time: "Within a few days", text: "A written proposal covering scope, milestones, deliverables and pricing." },
+  { title: "Build & review", time: "Weekly", text: "Weekly progress demos on a staging environment, with the code in your repository from day one." },
+  { title: "Launch & support", time: "After go-live", text: "Production deployment, handover documentation and post-launch support." },
 ];
 
 export const experience = [
@@ -194,30 +194,30 @@ export const toolbox = [
 export const faqs = [
   {
     q: "Do you work with clients outside Pakistan?",
-    a: "Yes. A lot of my work has been for teams in the UK, Saudi Arabia, the UAE and Australia. I'm on PKT (UTC+5), which overlaps with Gulf and UK working hours, and I make time for calls with US clients.",
+    a: "Yes. Much of my work has been for clients in the UK, Saudi Arabia, the UAE and Australia. I work on Pakistan Standard Time (UTC+5), which overlaps with Gulf and UK business hours, and I schedule calls to suit clients in the US.",
   },
   {
     q: "Fixed price or hourly?",
-    a: "Whatever suits the project. A clear scope usually gets a fixed quote per milestone. Open-ended or ongoing work is simpler to bill weekly.",
+    a: "Both are available. Well-defined projects are quoted at a fixed price per milestone; ongoing or open-ended work is billed weekly.",
   },
   {
     q: "Can you take over an existing codebase?",
-    a: "Yes. I'll spend the first days reading the code and listing what's risky, then we agree on what to fix first. No rewrite unless it's genuinely the cheaper option.",
+    a: "Yes. I begin with a short code review to identify risks and priorities, then we agree on a plan. A rewrite is recommended only when it is genuinely the more cost-effective option.",
   },
   {
     q: "Who owns the code?",
-    a: "You do. Everything lives in your repository and your accounts from day one.",
+    a: "You do. All code, accounts and infrastructure belong to you from day one.",
   },
   {
-    q: "I don't have designs yet. Is that a problem?",
-    a: "No. I build from Figma files when you have them. If you don't, I'll put together a clean interface on a proven component system so you can launch and refine later.",
+    q: "Can you start without finished designs?",
+    a: "Yes. I work from Figma designs when they are available; otherwise I build a clean, accessible interface on an established component system that can be refined later.",
   },
   {
-    q: "How quickly will I hear back?",
-    a: "Within 24 hours on working days, usually much sooner. WhatsApp is the fastest way to reach me.",
+    q: "How quickly do you respond?",
+    a: "Within 24 hours on working days. WhatsApp is the fastest way to reach me.",
   },
 ];
 
-export const projectTypes = ["Web app / SaaS", "AI feature", "API / mobile backend", "Fix or scale an existing app", "Something else"];
+export const projectTypes = ["Web app / SaaS", "AI integration", "API / mobile backend", "Improve an existing app", "Other"];
 export const budgets = ["Under $1,000", "$1,000 – $3,000", "$3,000 – $7,000", "$7,000+", "Not sure yet"];
-export const timelines = ["As soon as possible", "Within a month", "1 – 3 months", "Just exploring"];
+export const timelines = ["As soon as possible", "Within a month", "1 – 3 months", "Exploring options"];

@@ -54,11 +54,11 @@ export default function Work() {
         <div className="opener text-rule">
           <span className="meta text-muted">02</span>
           <span className="meta text-ink">Selected work</span>
-          <span className="meta hidden text-muted sm:inline">Live products, real clients</span>
+          <span className="meta hidden text-muted sm:inline">Case studies</span>
         </div>
 
         <h2 className="reveal mt-12 max-w-4xl text-balance text-[2.5rem] font-semibold leading-[0.98] tracking-[-0.04em] sm:text-6xl lg:mt-16">
-          Things I&apos;ve built that people use today.
+          Products in production, built for real clients.
         </h2>
 
         {/* two featured case studies, large */}
@@ -115,7 +115,7 @@ export default function Work() {
         </div>
 
         <div className="mt-24 grid gap-6 sm:mt-28 lg:grid-cols-12 lg:gap-10">
-          <p className="meta text-muted lg:col-span-4">Also shipped</p>
+          <p className="meta text-muted lg:col-span-4">Additional projects</p>
           <ul className="border-t border-ink lg:col-span-8">
             {moreWork.map((m) => (
               <li key={m.title} className="border-b border-rule">

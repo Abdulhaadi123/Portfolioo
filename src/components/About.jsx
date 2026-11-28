@@ -17,23 +17,23 @@ export default function About() {
             </h2>
             <div className="reveal mt-10 max-w-2xl space-y-5 text-lg leading-relaxed text-ink-2 sm:text-xl">
               <p>
-                I&apos;m Abdul Hadi, a full-stack developer from Multan with three years of shipping real products. I
-                like owning a feature end to end: the screen, the API behind it, the data model, and the AI call that
-                makes it clever.
+                I&apos;m Abdul Hadi, a full-stack developer based in Multan, Pakistan, with more than three years of
+                experience delivering production software. I take ownership of features end to end: the interface, the
+                API, the data model and the AI integration.
               </p>
               <p>
-                Working with one person who sees the whole stack means fewer hand-offs, fewer &ldquo;that&apos;s the
-                other team&rdquo; moments, and decisions that make sense across the product. I write plain updates, I
-                say when something is a bad idea, and I care about the boring parts (auth, queues, cron jobs) as much as
-                the demo.
+                Working with one engineer across the whole stack means fewer hand-offs, faster decisions and a product
+                that stays consistent as it grows. You can expect clear written updates, candid technical advice, and
+                the same care for authentication, background jobs and infrastructure as for the features your users
+                see.
               </p>
             </div>
             <p className="reveal mt-8 max-w-2xl text-[15px] leading-relaxed text-muted">
-              <span className="meta mr-3 text-ink">Toolbox</span>
+              <span className="meta mr-3 text-ink">Technologies</span>
               {toolbox.join(" · ")}
             </p>
             <a href={profile.cv} download className="link reveal mt-8 inline-block text-lg font-medium">
-              Download my CV (PDF)
+              Download CV (PDF)
             </a>
           </div>
 

@@ -9,11 +9,11 @@ export default function Process() {
         <div className="opener text-rule">
           <span className="meta text-muted">04</span>
           <span className="meta text-ink">Process</span>
-          <span className="meta hidden text-muted sm:inline">No black boxes</span>
+          <span className="meta hidden text-muted sm:inline">How we work together</span>
         </div>
 
         <h2 className="reveal mt-12 max-w-3xl text-balance text-[2.5rem] font-semibold leading-[0.98] tracking-[-0.04em] sm:text-6xl lg:mt-16">
-          How a project with me runs.
+          A clear process from first call to launch.
         </h2>
 
         <ol className="mt-14 grid border-t border-ink sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">

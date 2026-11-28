@@ -18,10 +18,11 @@ export default function Services() {
               Four ways I can help your product.
             </h2>
             <p className="reveal mt-6 max-w-sm text-lg leading-relaxed text-white/70">
-              Most projects mix a few of these. Tell me where you are and I&apos;ll tell you, honestly, what it takes.
+              Most engagements combine several of these. Share where your product stands today and I&apos;ll recommend
+              the most direct path to launch.
             </p>
             <a href="#contact" className="link reveal mt-8 inline-block text-lg font-medium text-white">
-              Not sure which? Ask me
+              Discuss your project
             </a>
           </div>
 

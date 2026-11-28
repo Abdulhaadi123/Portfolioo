@@ -10,11 +10,11 @@ export default function Hero() {
         {/* ---------------- copy ---------------- */}
         <div className="flex flex-col px-5 pb-10 pt-10 sm:px-8 lg:col-span-7 lg:px-10 lg:pb-12 lg:pt-14">
           <div className="meta fade-in flex flex-wrap gap-x-8 gap-y-2 text-muted">
-            <span>Independent developer</span>
+            <span>Freelance · Remote</span>
             <span>{profile.location}</span>
             <span className="flex items-center gap-2 text-ink">
               <span className="size-2 rounded-full bg-green" />
-              Taking new projects
+              Available for new projects
             </span>
           </div>
 
@@ -37,8 +37,8 @@ export default function Hero() {
 
           <div className="fade-in mt-8 grid gap-8 sm:mt-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-end" style={{ animationDelay: "550ms" }}>
             <p className="max-w-[34rem] text-lg leading-relaxed text-ink-2 sm:text-xl">
-              Hi, I&apos;m Abdul Hadi. I work with founders and agencies in the UK, Saudi Arabia, the UAE and
-              Australia, building with React, Next.js, Node.js and OpenAI, from the first call to launch day.
+              I&apos;m Abdul Hadi, a full-stack developer partnering with founders and agencies in the UK, Saudi
+              Arabia, the UAE and Australia. I plan, build and launch products with React, Next.js, Node.js and OpenAI.
             </p>
             <div className="flex flex-col items-start gap-3">
               <a href="#contact" className="btn">
@@ -55,10 +55,10 @@ export default function Hero() {
         <figure className="backdrop relative min-h-[100vw] overflow-hidden sm:min-h-[520px] lg:col-span-5 lg:min-h-0">
           <Keypad />
           <figcaption className="meta pointer-events-none absolute inset-x-5 bottom-5 flex flex-col gap-1 text-ink-2 sm:inset-x-8 sm:flex-row sm:justify-between sm:gap-6 lg:inset-x-10 lg:bottom-8">
-            <span>Fig. 01</span>
+            <span>Interactive</span>
             <span className="normal-case tracking-normal sm:text-right">
-              <span className="pointer-coarse:hidden">Press A or H on your keyboard. The green key starts a conversation.</span>
-              <span className="hidden pointer-coarse:inline">Tap the green key to start a conversation.</span>
+              <span className="pointer-coarse:hidden">Press A or H on your keyboard, or select the green key to get in touch.</span>
+              <span className="hidden pointer-coarse:inline">Tap the green key to get in touch.</span>
             </span>
           </figcaption>
         </figure>
@@ -67,15 +67,10 @@ export default function Hero() {
       {/* ---------------- proof ---------------- */}
       <div className="border-y border-rule">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-5 py-6 sm:px-8 md:flex-row md:items-center md:gap-10 lg:px-10">
-          <p className="meta shrink-0 text-muted">Built products for</p>
+          <p className="meta shrink-0 text-muted">Selected clients</p>
           <ul className="flex flex-wrap items-center gap-x-10 gap-y-3">
-            {proof.map((p, i) => (
-              <li
-                key={p}
-                className={`font-display text-xl tracking-[-0.02em] text-ink-2 sm:text-2xl ${
-                  ["font-bold", "font-medium italic", "font-semibold uppercase !text-lg sm:!text-xl tracking-[0.04em]", "font-light", "font-bold"][i % 5]
-                }`}
-              >
+            {proof.map((p) => (
+              <li key={p} className="font-display text-xl font-semibold tracking-[-0.02em] text-ink-2 sm:text-[1.4rem]">
                 {p}
               </li>
             ))}

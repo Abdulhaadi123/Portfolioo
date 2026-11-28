@@ -11,7 +11,7 @@ export default function Footer() {
             <p className="font-display text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">{profile.name}</p>
             <p className="mt-2 text-white/60">{profile.title} · {profile.location}</p>
             <p className="meta mt-6 text-white/50">
-              It&apos;s <LocalTime /> here right now
+              Local time <LocalTime /> PKT
             </p>
           </div>
           <nav aria-label="Footer" className="md:col-span-3">
@@ -33,9 +33,8 @@ export default function Footer() {
           </ul>
         </div>
         <div className="mt-14 flex flex-col gap-3 border-t border-white/15 pt-6 text-sm text-white/50 sm:flex-row sm:justify-between">
-          <p>© {year} {profile.name}</p>
-          <p>Designed and built by me, with Next.js and a little WebGL.</p>
-          <a href="#top" className="hover:text-white">Back to top ↑</a>
+          <p>© {year} {profile.name}. All rights reserved.</p>
+          <a href="#top" className="hover:text-white">Back to top</a>
         </div>
       </div>
     </footer>

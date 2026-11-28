@@ -17,7 +17,7 @@ export const viewport = {
 
 export const metadata = {
   metadataBase: new URL("https://portfolio-react-two.vercel.app"),
-  title: "Abdul Hadi · Full-stack & AI developer for hire",
+  title: "Abdul Hadi — Full-Stack & AI Developer",
   description,
   robots: { index: true, follow: true },
   keywords: [
@@ -36,7 +36,7 @@ export const metadata = {
   creator: "Abdul Hadi",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Abdul Hadi · Full-stack & AI developer for hire",
+    title: "Abdul Hadi — Full-Stack & AI Developer",
     description,
     url: "https://portfolio-react-two.vercel.app/",
     siteName: "Abdul Hadi Portfolio",
@@ -45,7 +45,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Abdul Hadi · Full-stack & AI developer for hire",
+    title: "Abdul Hadi — Full-Stack & AI Developer",
     description,
   },
 };
