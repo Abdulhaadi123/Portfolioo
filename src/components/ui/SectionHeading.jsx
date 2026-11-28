@@ -1,16 +1,25 @@
-import React from 'react';
-
-const SectionHeading = ({ label, title, subtitle }) => (
-  <div className="text-center mb-16">
-    <span className="inline-block text-xs font-bold tracking-[0.2em] uppercase text-violet-400 mb-3 px-3 py-1 rounded-full border border-violet-500/20 bg-violet-500/5">
-      {label}
-    </span>
-    <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white mt-2">{title}</h2>
-    <div
-      className="mt-4 mx-auto w-16 h-1 rounded-full"
-      style={{ background: 'linear-gradient(90deg,#7c3aed,#06b6d4)' }}
-    />
-    {subtitle && <p className="mt-5 text-slate-400 max-w-xl mx-auto text-sm">{subtitle}</p>}
+/**
+ * Left-aligned section heading in the reference style:
+ * green rule + small caps label, large tight headline, muted intro.
+ */
+const SectionHeading = ({ label, title, subtitle, dark = false, aside = null }) => (
+  <div className="reveal mb-12 flex flex-col gap-6 md:mb-16 md:flex-row md:items-end md:justify-between">
+    <div className="max-w-2xl">
+      <p className={`eyebrow ${dark ? "!text-white/70" : ""}`}>{label}</p>
+      <h2
+        className={`mt-5 text-balance text-[2.1rem] font-semibold leading-[1.05] tracking-[-0.03em] sm:text-5xl ${
+          dark ? "text-white" : "text-ink"
+        }`}
+      >
+        {title}
+      </h2>
+      {subtitle && (
+        <p className={`mt-5 max-w-xl text-base leading-relaxed sm:text-lg ${dark ? "text-white/70" : "text-muted"}`}>
+          {subtitle}
+        </p>
+      )}
+    </div>
+    {aside}
   </div>
 );
 

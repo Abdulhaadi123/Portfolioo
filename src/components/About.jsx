@@ -1,109 +1,87 @@
-import React from 'react';
-import { MapPin, Briefcase, GraduationCap, Github, Linkedin } from 'lucide-react';
-import SectionHeading from '@/components/ui/SectionHeading';
+import { ArrowUpRight, GraduationCap, MapPin, Sparkles } from "lucide-react";
+import { profile } from "@/data/portfolio";
 
-const About = () => {
-  const stats = [
-    { value: '3+',  label: 'Years Experience' },
-    { value: '20+', label: 'Projects Delivered' },
-    { value: '4',   label: 'Companies Worked' },
-    { value: '∞',   label: 'Lines of Code' },
-  ];
+const pillars = [
+  {
+    no: "01",
+    title: "Full-stack web",
+    text: "React, Next.js and Node.js products with clean APIs, real-time features and solid data models.",
+  },
+  {
+    no: "02",
+    title: "Generative AI",
+    text: "RAG pipelines, vector search, AI agents and speech AI that hold up in production.",
+  },
+  {
+    no: "03",
+    title: "Mobile backends",
+    text: "Auth, push notifications and sync for apps live on the App Store and Google Play.",
+  },
+];
 
+export default function About() {
   return (
-    <section id="about" className="py-24">
-      <div className="container mx-auto px-6">
-        <SectionHeading label="Who I Am" title="About Me" />
-
-        {/* Stats row */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-16 max-w-3xl mx-auto">
-          {stats.map(({ value, label }) => (
-            <div key={label} className="pro-card p-4 sm:p-5 text-center">
-              <p className="text-2xl sm:text-3xl font-black text-gradient-primary mb-1">{value}</p>
-              <p className="text-[11px] sm:text-xs text-slate-400 font-medium">{label}</p>
+    <section id="about" className="relative bg-surface py-24 sm:py-32">
+      <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
+          <div className="reveal lg:col-span-5">
+            <p className="eyebrow">About</p>
+            <h2 className="mt-5 text-balance text-[2.1rem] font-semibold leading-[1.05] tracking-[-0.03em] text-ink sm:text-5xl">
+              An engineer who owns the whole stack.
+            </h2>
+            <div className="mt-8 flex flex-wrap gap-2">
+              <span className="chip gap-2">
+                <MapPin size={14} className="text-green-deep" /> {profile.location}
+              </span>
+              <span className="chip gap-2">
+                <span className="size-2 rounded-full bg-green" /> Open to work
+              </span>
             </div>
-          ))}
+          </div>
+
+          <div className="reveal space-y-6 text-lg leading-relaxed text-muted lg:col-span-6 lg:col-start-7">
+            <p>
+              I&apos;m a MERN Stack Developer &amp; AI Engineer with{" "}
+              <strong className="font-semibold text-ink">3+ years</strong> of hands-on experience building scalable,
+              high-performance web applications with React, Next.js, Node.js, Express.js, MongoDB and TypeScript.
+            </p>
+            <p>
+              I also build production-level Generative AI systems — RAG pipelines, vector databases, AI agents and
+              speech AI integrations — bridging the gap between LLMs and deterministic business logic. I&apos;ve delivered
+              SaaS platforms, RESTful backends and AI-powered tools across healthcare, sales, HR and consumer apps.
+            </p>
+            <div className="card flex items-center gap-4 p-5">
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-navy text-white">
+                <GraduationCap size={20} />
+              </span>
+              <div>
+                <p className="text-base font-semibold text-ink">{profile.education.degree}</p>
+                <p className="text-sm text-muted">{profile.education.school}</p>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-10 max-w-5xl mx-auto items-start">
-
-          {/* Left – Summary */}
-          <div className="space-y-5">
-            <div className="flex items-center gap-3 mb-2">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'linear-gradient(135deg,#7c3aed,#06b6d4)' }}>
-                <Briefcase size={18} className="text-white" />
+        <div className="mt-20 grid gap-px overflow-hidden rounded-[1.25rem] border border-line bg-line md:grid-cols-3">
+          {pillars.map((p) => (
+            <div key={p.no} className="reveal spot group relative bg-white p-8 transition-colors hover:bg-surface-alt sm:p-10">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-sm text-muted">{p.no}</span>
+                <ArrowUpRight
+                  size={20}
+                  className="text-line-strong transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-green-deep"
+                />
               </div>
-              <h3 className="text-xl font-bold text-white">Professional Summary</h3>
+              <h3 className="mt-10 flex items-center gap-2 text-2xl font-semibold tracking-[-0.02em] text-ink">
+                {p.title}
+                {p.no === "02" && <Sparkles size={18} className="text-green-deep" />}
+              </h3>
+              <p className="mt-3 leading-relaxed text-muted">{p.text}</p>
+              <span className="absolute bottom-0 left-0 h-[3px] w-0 bg-green transition-all duration-500 group-hover:w-full" />
             </div>
-
-            <p className="text-slate-400 leading-relaxed text-sm">
-              MERN Stack Developer &amp; AI Engineer with <span className="text-violet-300 font-semibold">3+ years</span> of hands-on experience
-              building scalable, high-performance web applications using React, Next.js, Node.js, Express.js,
-              MongoDB, and TypeScript.
-            </p>
-            <p className="text-slate-400 leading-relaxed text-sm">
-              Also builds production-level Generative AI systems — RAG pipelines, Vector Databases, AI Agents,
-              and Speech AI integrations — bridging the gap between LLMs and deterministic business logic.
-              Delivered production-ready SaaS platforms, RESTful backends, and AI-powered tools across diverse domains.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-2">
-              <div className="flex items-center gap-2 text-slate-400 text-sm">
-                <MapPin size={14} className="text-violet-400 shrink-0" />
-                DHA Multan, Pakistan
-              </div>
-              <div className="flex items-center gap-2 text-slate-400 text-sm">
-                <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-                Open to work
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-3 pt-1">
-              <a href="https://github.com/Abdulhaadi123" target="_blank" rel="noopener noreferrer"
-                 className="flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-700/50 bg-white/[0.03] text-slate-400 hover:text-white hover:border-slate-500 text-sm transition-all duration-200 font-medium">
-                <Github size={15}/> GitHub
-              </a>
-              <a href="https://www.linkedin.com/in/abdul-hadi-6b2162247/" target="_blank" rel="noopener noreferrer"
-                 className="flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-700/50 bg-white/[0.03] text-slate-400 hover:text-sky-400 hover:border-sky-500/40 text-sm transition-all duration-200 font-medium">
-                <Linkedin size={15}/> LinkedIn
-              </a>
-            </div>
-          </div>
-
-          {/* Right – Education + Skills quick chips */}
-          <div className="space-y-5">
-            <div className="pro-card p-6">
-              <div className="flex items-center gap-3 mb-5">
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)' }}>
-                  <GraduationCap size={18} className="text-white" />
-                </div>
-                <h4 className="text-lg font-bold text-white">Education</h4>
-              </div>
-              <div className="flex items-start gap-4">
-                <div className="w-2 h-2 rounded-full mt-1.5 shrink-0" style={{ background: 'linear-gradient(135deg,#7c3aed,#06b6d4)' }} />
-                <div>
-                  <h5 className="text-white font-semibold text-sm">BS Computer Science</h5>
-                  <p className="text-slate-400 text-xs mt-0.5">PMAS Arid University, Rawalpindi</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="pro-card p-6">
-              <h4 className="text-white font-bold mb-4 text-sm uppercase tracking-widest">Core Stack</h4>
-              <div className="flex flex-wrap gap-2">
-                {['React.js','Next.js','Node.js','Express.js','MongoDB','TypeScript',
-                  'LLM / RAG','AI Agents','Socket.io','Tailwind CSS'].map(t => (
-                  <span key={t} className="px-3 py-1 text-xs font-medium rounded-full border border-violet-500/20 bg-violet-500/5 text-violet-300 hover:border-violet-400/50 hover:bg-violet-500/10 transition-all cursor-default">
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>
   );
-};
-
-export default About;
+}

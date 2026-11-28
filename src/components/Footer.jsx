@@ -1,108 +1,91 @@
-"use client";
-import React from 'react';
-import { Github, Linkedin, Mail, ArrowUp } from 'lucide-react';
+import { ArrowUp, Github, Linkedin, Mail } from "lucide-react";
+import { navLinks, profile } from "@/data/portfolio";
+import { Logo } from "@/components/Header";
 
-const Footer = () => {
+const socials = [
+  { Icon: Github, href: profile.github, label: "GitHub" },
+  { Icon: Linkedin, href: profile.linkedin, label: "LinkedIn" },
+  { Icon: Mail, href: `mailto:${profile.email}`, label: "Email" },
+];
+
+export default function Footer() {
   const year = new Date().getFullYear();
-
-  const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
-
-  const navLinks = [
-    { label: 'About',      id: 'about' },
-    { label: 'Skills',     id: 'skills' },
-    { label: 'Experience', id: 'experience' },
-    { label: 'Projects',   id: 'projects' },
-    { label: 'Apps',       id: 'apps' },
-    { label: 'Contact',    id: 'contact' },
-  ];
-
-  const socials = [
-    { icon: Github,   href: 'https://github.com/Abdulhaadi123',                      label: 'GitHub' },
-    { icon: Linkedin, href: 'https://www.linkedin.com/in/abdul-hadi-6b2162247/',      label: 'LinkedIn' },
-    { icon: Mail,     href: 'mailto:abdulhadi86411@gmail.com',                        label: 'Email' },
-  ];
-
   return (
-    <footer className="relative border-t border-white/[0.06] bg-[#050811]/80 backdrop-blur-2xl">
-      <div className="container mx-auto px-6 py-12">
-        <div className="grid md:grid-cols-3 gap-10 mb-10">
-
-          {/* Brand */}
-          <div>
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-9 h-9 rounded-xl flex items-center justify-center shadow-lg shadow-violet-500/20"
-                style={{ background: 'linear-gradient(135deg,#7c3aed,#06b6d4)' }}>
-                <span className="text-white font-black text-sm">AH</span>
-              </div>
-              <span className="text-white font-bold text-lg">Abdul Hadi</span>
-            </div>
-            <p className="text-slate-500 text-sm leading-relaxed max-w-xs">
-              MERN Stack Developer &amp; AI Engineer building scalable web apps and production-level Generative AI systems.
+    <footer data-dark className="relative overflow-hidden bg-night text-white">
+      <div aria-hidden className="bp-grid-dark absolute inset-0 opacity-50" />
+      <div className="relative mx-auto max-w-[1360px] px-5 pt-16 sm:px-8">
+        <div className="grid gap-12 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <Logo dark />
+            <p className="mt-5 max-w-sm leading-relaxed text-white/60">
+              MERN Stack Developer &amp; AI Engineer building scalable web apps, mobile backends and production-level
+              Generative AI systems.
             </p>
-            <div className="flex items-center gap-3 mt-5">
-              {socials.map(({ icon: Icon, href, label }) => (
-                <a key={label} href={href}
-                   target={href.startsWith('mailto') ? undefined : '_blank'}
-                   rel="noopener noreferrer"
-                   aria-label={label}
-                   className="w-9 h-9 rounded-lg border border-white/[0.08] bg-white/[0.03] flex items-center justify-center text-slate-500 hover:text-white hover:border-violet-500/30 hover:bg-violet-500/10 transition-all duration-200">
-                  <Icon size={15} />
+            <div className="mt-6 flex gap-2">
+              {socials.map(({ Icon, href, label }) => (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  target={href.startsWith("mailto") ? undefined : "_blank"}
+                  rel="noopener noreferrer"
+                  className="grid size-10 place-items-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-green hover:bg-green hover:text-ink"
+                >
+                  <Icon size={16} />
                 </a>
               ))}
             </div>
           </div>
 
-          {/* Nav */}
-          <div>
-            <h4 className="text-white font-bold text-sm uppercase tracking-widest mb-5">Navigation</h4>
-            <ul className="space-y-2.5">
-              {navLinks.map(({ label, id }) => (
-                <li key={id}>
-                  <button
-                    onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })}
-                    className="text-slate-500 hover:text-violet-400 text-sm transition-colors duration-200 font-medium"
-                  >
-                    {label}
-                  </button>
+          <nav className="md:col-span-3" aria-label="Footer">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-white/50">Explore</h2>
+            <ul className="mt-5 space-y-3">
+              {[...navLinks, { label: "Contact", href: "#contact" }].map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} className="text-white/75 transition-colors hover:text-green">
+                    {l.label}
+                  </a>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Contact */}
-          <div>
-            <h4 className="text-white font-bold text-sm uppercase tracking-widest mb-5">Contact</h4>
-            <ul className="space-y-2.5">
+          <div className="md:col-span-4">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-white/50">Get in touch</h2>
+            <ul className="mt-5 space-y-3 text-white/75">
               <li>
-                <a href="mailto:abdulhadi86411@gmail.com" className="text-slate-500 hover:text-violet-400 text-sm transition-colors duration-200 break-all sm:break-normal">
-                  abdulhadi86411@gmail.com
+                <a href={`mailto:${profile.email}`} className="break-all transition-colors hover:text-green">
+                  {profile.email}
                 </a>
               </li>
-              <li><p className="text-slate-500 text-sm">+92 312 652 6771</p></li>
-              <li><p className="text-slate-500 text-sm">DHA Multan, Pakistan</p></li>
+              <li>
+                <a href={profile.phoneHref} className="transition-colors hover:text-green">
+                  {profile.phone}
+                </a>
+              </li>
+              <li>{profile.location}</li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 border-t border-white/[0.05] text-center md:text-left">
-          <p className="text-slate-600 text-xs">
-            © {year} Abdul Hadi. All rights reserved.
-          </p>
-          <p className="text-slate-600 text-xs">
-            Built with Next.js · React · Tailwind CSS
-          </p>
-          <button
-            onClick={scrollTop}
-            className="w-9 h-9 rounded-lg border border-white/[0.08] bg-white/[0.03] flex items-center justify-center text-slate-500 hover:text-white hover:border-violet-500/30 hover:bg-violet-500/10 transition-all duration-200"
-            aria-label="Back to top"
-          >
-            <ArrowUp size={14} />
-          </button>
+        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-sm text-white/50 sm:flex-row sm:items-center">
+          <p>© {year} {profile.name}. All rights reserved.</p>
+          <a href="#top" className="group inline-flex items-center gap-2 transition-colors hover:text-white">
+            Back to top
+            <span className="grid size-8 place-items-center rounded-full border border-white/15 transition-colors group-hover:border-green group-hover:bg-green group-hover:text-ink">
+              <ArrowUp size={14} />
+            </span>
+          </a>
         </div>
       </div>
+
+      {/* oversized wordmark, clipped by the page edge */}
+      <p
+        aria-hidden
+        className="wordmark relative mx-auto -mb-[0.22em] mt-6 max-w-[1360px] select-none px-3 text-center text-[19.5vw] font-semibold leading-[0.8] tracking-[-0.06em] sm:px-6 xl:text-[17rem]"
+      >
+        Abdul Hadi
+      </p>
     </footer>
   );
-};
-
-export default Footer;
+}
