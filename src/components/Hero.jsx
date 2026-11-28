@@ -37,8 +37,8 @@ export default function Hero() {
 
           <div className="fade-in mt-8 grid gap-8 sm:mt-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-end" style={{ animationDelay: "550ms" }}>
             <p className="max-w-[34rem] text-lg leading-relaxed text-ink-2 sm:text-xl">
-              Hi, I&apos;m Abdul Hadi. I work with founders and agencies in the UK, Australia and the UAE, building with
-              React, Next.js, Node.js and OpenAI, from the first call to launch day.
+              Hi, I&apos;m Abdul Hadi. I work with founders and agencies in the UK, Saudi Arabia, the UAE and
+              Australia, building with React, Next.js, Node.js and OpenAI, from the first call to launch day.
             </p>
             <div className="flex flex-col items-start gap-3">
               <a href="#contact" className="btn">

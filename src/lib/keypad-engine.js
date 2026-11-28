@@ -1,7 +1,7 @@
 // A small mechanical macropad rendered with plain WebGL2 (no three.js).
 // Sculpted keycaps with printed legends sit on a navy aluminium case.
 // Keys react to the pointer, to the visitor's real keyboard and to clicks.
-// Frames are only drawn while something is moving, so an idle hero costs nothing.
+// Frames are only drawn while something is moving, so an idle hero costs no GPU time.
 
 /* ------------------------------------------------------------------ */
 /* Layout                                                              */
@@ -367,7 +367,6 @@ export function createKeypad(canvas, opts = {}) {
   let ptX = 0, ptY = 0, curX = 0, curY = 0;
   let hover = null;
   let vpCache = null, eyeCache = [0, 0, 0], camCache = null;
-  let idleTimer = 0;
   const introStart = performance.now();
 
   const resize = () => {
@@ -384,6 +383,21 @@ export function createKeypad(canvas, opts = {}) {
   };
   const ro = new ResizeObserver(resize);
   ro.observe(canvas);
+
+  let idle = 0;
+  const startIdle = () => {
+    if (reduceMotion || idle) return;
+    const a = () => state.find((s) => s.id === "a"), h = () => state.find((s) => s.id === "h");
+    idle = setInterval(() => {
+      if (document.hidden) return;
+      tap(a(), 0.1);
+      setTimeout(() => !dead && tap(h(), 0.1), 180);
+    }, 6000);
+  };
+  const stopIdle = () => {
+    clearInterval(idle);
+    idle = 0;
+  };
 
   const tap = (s, holdFor = 0.12) => {
     if (!s) return;
@@ -514,18 +528,7 @@ export function createKeypad(canvas, opts = {}) {
     }
     gl.bindVertexArray(null);
 
-    // gentle idle: every few seconds someone "types" A, H
-    if (!reduceMotion && visible) {
-      idleTimer += dt;
-      if (idleTimer > 5.5) {
-        idleTimer = 0;
-        const a = state.find((s) => s.id === "a"), h = state.find((s) => s.id === "h");
-        tap(a, 0.1);
-        setTimeout(() => tap(h, 0.1), 180);
-      }
-    }
-
-    if (visible && !document.hidden && (moving || !reduceMotion)) kick();
+    if (visible && !document.hidden && moving) kick();
   }
 
   function kick() {
@@ -562,6 +565,7 @@ export function createKeypad(canvas, opts = {}) {
   };
 
   const onMove = (e) => {
+    if (!visible) return;
     const r = canvas.getBoundingClientRect();
     ptX = clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1.5, 1.5);
     ptY = clamp(((e.clientY - r.top) / r.height) * 2 - 1, -1.5, 1.5);
@@ -609,20 +613,23 @@ export function createKeypad(canvas, opts = {}) {
   drawAtlas(family);
   document.fonts?.ready.then(() => !dead && drawAtlas(family));
   resize();
+  startIdle();
 
   return {
     setVisible(v) {
       visible = v;
       if (v) {
         last = 0;
+        startIdle();
         kick();
-      }
+      } else stopIdle();
     },
     press(id) {
       tap(state.find((s) => s.id === id), 0.14);
     },
     destroy() {
       dead = true;
+      stopIdle();
       cancelAnimationFrame(raf);
       ro.disconnect();
       if (fine) window.removeEventListener("pointermove", onMove);

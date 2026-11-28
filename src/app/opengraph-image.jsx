@@ -1,53 +1,52 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Abdul Hadi — MERN Stack Developer & AI Engineer";
+export const alt = "Abdul Hadi, full-stack & AI developer for hire";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-
-const bars = ["#1f86c3", "#5fb33a", "#4d5a8f", "#d9482b", "#19a39c", "#22425f"];
 
 export default function OpengraphImage() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: "#ffffff", color: "#191716" }}>
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 72px", width: 720 }}>
-          <div style={{ display: "flex", width: 64, height: 6, borderRadius: 6, background: "#73c94a" }} />
-          <div style={{ display: "flex", fontSize: 84, fontWeight: 700, letterSpacing: -3, marginTop: 36 }}>Abdul Hadi</div>
-          <div style={{ display: "flex", fontSize: 36, color: "#3b3f45", marginTop: 12 }}>
-            MERN Stack Developer · AI Engineer
+      <div style={{ width: "100%", height: "100%", display: "flex", background: "#f3f6f4", color: "#191716" }}>
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 72px", width: 780 }}>
+          <div style={{ display: "flex", fontSize: 22, letterSpacing: 2, color: "#5f6770" }}>ABDUL HADI · FULL-STACK & AI DEVELOPER</div>
+          <div style={{ display: "flex", flexDirection: "column", fontSize: 72, fontWeight: 700, letterSpacing: -3, lineHeight: 0.98 }}>
+            <span>I build web apps</span>
+            <span>and AI features for</span>
+            <span>startups that need</span>
+            <span style={{ display: "flex" }}>
+              to&nbsp;<span style={{ background: "#73c94a", padding: "0 8px" }}>ship.</span>
+            </span>
           </div>
-          <div style={{ display: "flex", fontSize: 24, color: "#5d6670", marginTop: 28 }}>
-            Web apps · Mobile backends · RAG pipelines · AI agents
-          </div>
+          <div style={{ display: "flex", fontSize: 24, color: "#3a3d42" }}>React · Next.js · Node.js · OpenAI — Multan, Pakistan</div>
         </div>
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            gap: 14,
-            flex: 1,
-            padding: "0 64px",
-            background: "#22425f",
-          }}
-        >
-          {bars.map((c, i) => (
-            <div
-              key={c}
-              style={{
-                display: "flex",
-                height: 52,
-                borderRadius: 10,
-                border: "2px solid rgba(255,255,255,0.25)",
-                background: "rgba(255,255,255,0.06)",
-                alignItems: "center",
-                paddingLeft: 18,
-                marginLeft: i * 10,
-              }}
-            >
-              <div style={{ display: "flex", width: 120 - i * 8, height: 14, borderRadius: 7, background: c }} />
-            </div>
-          ))}
+        <div style={{ display: "flex", flex: 1, background: "#22425f", alignItems: "center", justifyContent: "center" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+            {[["esc", "A", "H"], ["{ }", "AI", "</>"], ["git", "hire ↵"]].map((row, r) => (
+              <div key={r} style={{ display: "flex", gap: 14 }}>
+                {row.map((k) => (
+                  <div
+                    key={k}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      width: k === "hire ↵" ? 202 : 94,
+                      height: 94,
+                      borderRadius: 14,
+                      fontSize: k.length > 2 ? 24 : 34,
+                      fontWeight: 700,
+                      background: k === "esc" || k === "hire ↵" ? "#73c94a" : k === "A" || k === "H" ? "#1d3a54" : "#ebe8e1",
+                      color: k === "A" || k === "H" ? "#f1efe9" : "#191716",
+                      boxShadow: "0 8px 0 rgba(0,0,0,0.25)",
+                    }}
+                  >
+                    {k}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     ),

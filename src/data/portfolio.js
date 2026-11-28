@@ -25,32 +25,28 @@ export const navLinks = [
 ];
 
 // Products I've built, shown as plain wordmarks under the hero.
-export const proof = ["Cordial Health", "Woodward Strategies", "Precision Grading", "Grace AI", "Sparkix"];
+export const proof = ["Cordial Health", "Woodward Strategies", "Precision Grading", "Black Pearls MEP", "Grace AI"];
 
 export const services = [
   {
     title: "SaaS & web apps",
     pitch: "From a Figma file, or a rough idea, to a product people can sign up for and pay for.",
     gets: ["Next.js / React front end", "Node.js API and database", "Logins, roles and admin dashboards", "Stripe subscriptions and billing"],
-    seen: ["WoodWard", "Precision Grading"],
   },
   {
     title: "AI features that hold up",
     pitch: "AI that does a real job inside your product, not a demo that falls over in week two.",
     gets: ["Chat and search over your own documents (RAG)", "AI agents that call your APIs", "Voice agents over the phone", "Speech-to-text and summaries"],
-    seen: ["Cordial-AI", "AI Voice Outreach"],
   },
   {
     title: "APIs & mobile backends",
     pitch: "The server side a mobile app needs to launch and keep working at 2 a.m.",
     gets: ["REST APIs with clean docs", "Email OTP, Google and Apple sign-in", "Push notifications (FCM)", "Real-time updates and scheduled jobs"],
-    seen: ["Companion", "10 store apps"],
   },
   {
     title: "Rescue & scale",
     pitch: "Inherited a codebase that is slow, fragile or stuck? I'll get it moving again.",
     gets: ["Performance and query tuning", "Refactors without a rewrite", "New features on an existing MERN or Next.js app", "Bugs fixed, tests where they matter"],
-    seen: ["Sparkix", "ClickTake"],
   },
 ];
 
@@ -122,11 +118,27 @@ export const caseStudies = [
     h: 773,
     link: "https://www.precisiongrading.co.uk/",
   },
+  {
+    id: "blackpearls",
+    title: "Black Pearls MEP",
+    client: "Black Pearls",
+    sector: "Construction, Saudi Arabia",
+    headline: "A bilingual site for a Jeddah MEP contractor, with a 3D building that explains their seven trades.",
+    did: [
+      "English and Arabic versions with full right-to-left layout.",
+      "A scroll-driven 3D model where each floor reveals a trade: HVAC, plumbing, electrical and more.",
+      "Service, project and industry pages built to turn visitors into enquiries.",
+    ],
+    stack: ["Next.js", "Tailwind CSS", "WebGL", "i18n (EN / AR)"],
+    image: "/work/black-pearls.webp",
+    w: 1264,
+    h: 631,
+    link: "https://blackpearlweb.vercel.app/en",
+  },
 ];
 
 export const moreWork = [
   { title: "Grace AI", note: "Conversational AI and automation, Australia", stack: "MERN · LLMs", link: "https://www.graceai.com.au/" },
-  { title: "World Link", note: "Real-time platform built at Sparkix", stack: "MERN · Socket.io", link: "https://world-link.sparkixtech.com/" },
   { title: "Companion", note: "Open-source API for an AI companion app", stack: "Node · TypeScript · FCM", link: "https://github.com/Abdulhaadi123/companion-backend" },
 ];
 
@@ -162,7 +174,6 @@ export const process = [
 ];
 
 export const experience = [
-  { period: "2025 – now", company: "Sparkix Technologies", role: "MERN Stack Developer" },
   { period: "2025", company: "ClickTake Technologies", role: "Full Stack Developer" },
   { period: "2024", company: "Softwise Solution", role: "Software Developer" },
 ];
@@ -170,7 +181,7 @@ export const experience = [
 export const facts = [
   { term: "Based in", value: "Multan, Pakistan · PKT (UTC+5)" },
   { term: "Education", value: "BS Computer Science, PMAS Arid University" },
-  { term: "Experience", value: "3+ years, 20+ projects" },
+  { term: "Experience", value: "3+ years, 20+ projects shipped" },
   { term: "Works with", value: "Founders, agencies and product teams" },
 ];
 
@@ -183,7 +194,7 @@ export const toolbox = [
 export const faqs = [
   {
     q: "Do you work with clients outside Pakistan?",
-    a: "Yes. A lot of my work has been for teams in the UK, Australia and the UAE. I'm on PKT (UTC+5), which overlaps with UK and Gulf working hours, and I make time for calls with US clients.",
+    a: "Yes. A lot of my work has been for teams in the UK, Saudi Arabia, the UAE and Australia. I'm on PKT (UTC+5), which overlaps with Gulf and UK working hours, and I make time for calls with US clients.",
   },
   {
     q: "Fixed price or hourly?",

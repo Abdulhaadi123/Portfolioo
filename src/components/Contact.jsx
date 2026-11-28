@@ -6,19 +6,38 @@ import { budgets, profile, projectTypes, timelines } from "@/data/portfolio";
 
 const WEB3FORMS_KEY = "cfb81423-c073-45c2-96ec-e864c3a4a493";
 
-function Choices({ name, label, options, required = false }) {
+function Choices({ name, label, options }) {
   return (
     <fieldset>
       <legend className="meta mb-3 text-muted">{label}</legend>
       <div className="flex flex-wrap gap-2">
-        {options.map((o, i) => (
+        {options.map((o) => (
           <label key={o} className="choice relative">
-            <input type="radio" name={name} value={o} required={required && i === 0} />
+            <input type="radio" name={name} value={o} />
             <span>{o}</span>
           </label>
         ))}
       </div>
     </fieldset>
+  );
+}
+
+function Select({ name, label, options }) {
+  return (
+    <label className="relative block">
+      <span className="sr-only">{label}</span>
+      <select name={name} defaultValue="" className="field cursor-pointer appearance-none pr-8">
+        <option value="">{label}</option>
+        {options.map((o) => (
+          <option key={o} value={o}>
+            {o}
+          </option>
+        ))}
+      </select>
+      <span aria-hidden className="pointer-events-none absolute right-1 top-1/2 -translate-y-1/2 text-muted">
+        ▾
+      </span>
+    </label>
   );
 }
 
@@ -147,10 +166,12 @@ export default function Contact() {
                   </label>
                 </div>
 
-                <div className="mt-9 space-y-7">
+                <div className="mt-9">
                   <Choices name="type" label="What do you need?" options={projectTypes} />
-                  <Choices name="budget" label="Budget" options={budgets} />
-                  <Choices name="timeline" label="Timeline" options={timelines} />
+                </div>
+                <div className="mt-6 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+                  <Select name="budget" label="Budget" options={budgets} />
+                  <Select name="timeline" label="Timeline" options={timelines} />
                 </div>
 
                 <label className="mt-8 block">

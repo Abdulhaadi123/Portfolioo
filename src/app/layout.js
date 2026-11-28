@@ -1,11 +1,10 @@
-import { Archivo, Inter, JetBrains_Mono } from "next/font/google";
+import { Archivo, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { Analytics } from "@vercel/analytics/next";
 
 const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], display: "swap" });
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
-const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], display: "swap", weight: ["400", "500"] });
+const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], display: "swap", weight: ["400"] });
 
 const description =
   "Abdul Hadi is a full-stack & AI developer who builds web apps, APIs and AI features for startups and agencies. React, Next.js, Node.js and OpenAI, from first call to launch.";
@@ -20,17 +19,18 @@ export const metadata = {
   metadataBase: new URL("https://portfolio-react-two.vercel.app"),
   title: "Abdul Hadi · Full-stack & AI developer for hire",
   description,
+  robots: { index: true, follow: true },
   keywords: [
     "Abdul Hadi",
-    "Portfolio",
-    "MERN Stack Developer",
-    "AI Engineer",
-    "Full Stack Developer",
-    "React Developer",
-    "Next.js Developer",
-    "Generative AI",
-    "RAG Pipelines",
-    "Node.js Developer",
+    "hire full-stack developer",
+    "freelance Next.js developer",
+    "AI developer for hire",
+    "MERN stack developer",
+    "React developer",
+    "Node.js developer",
+    "RAG and AI agents",
+    "SaaS development",
+    "mobile app backend",
   ],
   authors: [{ name: "Abdul Hadi", url: "https://github.com/Abdulhaadi123" }],
   creator: "Abdul Hadi",
@@ -63,7 +63,7 @@ const personJsonLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${inter.variable} ${jetbrains.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${jetbrains.variable}`}>
       <body className="antialiased">
         <a
           href="#main"

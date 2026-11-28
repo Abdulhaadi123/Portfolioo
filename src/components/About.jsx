@@ -28,12 +28,16 @@ export default function About() {
                 the demo.
               </p>
             </div>
+            <p className="reveal mt-8 max-w-2xl text-[15px] leading-relaxed text-muted">
+              <span className="meta mr-3 text-ink">Toolbox</span>
+              {toolbox.join(" · ")}
+            </p>
             <a href={profile.cv} download className="link reveal mt-8 inline-block text-lg font-medium">
               Download my CV (PDF)
             </a>
           </div>
 
-          <div className="space-y-12 lg:col-span-4 lg:col-start-9">
+          <div className="space-y-10 lg:col-span-4 lg:col-start-9">
             <dl className="reveal border-t border-ink">
               {facts.map((f) => (
                 <div key={f.term} className="grid grid-cols-[7.5rem_1fr] gap-4 border-b border-rule py-4">
@@ -58,10 +62,6 @@ export default function About() {
               </ul>
             </div>
 
-            <div className="reveal">
-              <p className="meta text-muted">Toolbox</p>
-              <p className="mt-3 leading-relaxed text-ink-2">{toolbox.join(", ")}.</p>
-            </div>
           </div>
         </div>
       </div>

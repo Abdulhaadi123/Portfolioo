@@ -27,7 +27,7 @@
 
 @theme inline {
   --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -141,6 +141,12 @@
   }
   .field:focus {
     border-color: var(--color-ink);
+  }
+  select.field:has(option[value=""]:checked) {
+    color: var(--color-faint);
+  }
+  select.field option {
+    color: var(--color-ink);
   }
   .choice input {
     position: absolute;
