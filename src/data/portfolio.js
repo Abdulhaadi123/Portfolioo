@@ -68,31 +68,40 @@ export const expertise = [
 
 export const services = [
   {
+    key: "web",
+    tag: "Web",
     title: "SaaS & web apps",
-    pitch: "From a Figma file or a written brief to a production-ready product your customers can sign up for and pay for.",
-    gets: ["Next.js / React front end", "Node.js API and database", "Logins, roles and admin dashboards", "Stripe subscriptions and billing"],
+    pitch: "Production-ready products your customers can sign up for and pay for.",
+    gets: ["Next.js and React front end", "Logins, roles and admin dashboards", "Stripe subscriptions and billing"],
   },
   {
+    key: "mobile",
+    tag: "Mobile",
     title: "AI-powered mobile apps",
-    pitch: "iOS and Android apps with AI at their core, designed, built and published to the App Store and Google Play.",
-    gets: ["AI chat, voice and recommendations in the app", "Onboarding, subscriptions and in-app payments", "Push notifications and real-time sync", "Store listing, review and release"],
+    pitch: "iOS and Android apps with AI at their core, published to both stores.",
+    gets: ["AI chat, voice and recommendations", "Push notifications and real-time sync", "Store listing, review and release"],
   },
   {
+    key: "ai",
+    tag: "AI",
     title: "AI integration",
-    pitch: "Practical AI built into your product and workflows, engineered to be reliable in production.",
-    gets: ["Search and chat over your own data (RAG)", "AI agents connected to your APIs", "Voice agents for inbound and outbound calls", "Speech-to-text, summaries and extraction"],
+    pitch: "Practical AI built into your product, engineered for production.",
+    gets: ["Search and chat over your own data", "AI agents and voice assistants", "Speech-to-text and summaries"],
   },
   {
+    key: "backend",
+    tag: "Backend",
     title: "APIs & backends",
-    pitch: "Secure, well-documented backends that let your web and mobile products launch and scale with confidence.",
-    gets: ["Documented REST APIs", "Email OTP, Google and Apple sign-in", "Real-time updates with Socket.io", "Scheduled jobs and integrations"],
-  },
-  {
-    title: "Optimisation & scaling",
-    pitch: "An existing codebase that is slow or hard to change, made fast, stable and maintainable.",
-    gets: ["Performance and database query tuning", "Incremental refactoring instead of costly rewrites", "New features on existing MERN and Next.js apps", "Bug fixing and targeted test coverage"],
+    pitch: "Secure, documented backends that scale with your web and mobile apps.",
+    gets: ["REST APIs and real-time events", "Email OTP, Google and Apple sign-in", "Scheduled jobs and integrations"],
   },
 ];
+
+// Shown as a slim strip under the service cards.
+export const serviceExtra = {
+  title: "Already have a product?",
+  text: "I also tune performance, refactor without costly rewrites and ship new features on existing MERN and Next.js apps.",
+};
 
 export const caseStudies = [
   {
