@@ -17,7 +17,6 @@ export const profile = {
 };
 
 export const navLinks = [
-  { label: "Expertise", href: "#expertise" },
   { label: "Services", href: "#services" },
   { label: "Case studies", href: "#work" },
   { label: "Projects", href: "#projects" },

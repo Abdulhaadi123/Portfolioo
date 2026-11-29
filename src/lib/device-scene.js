@@ -400,7 +400,7 @@ export function createDeviceScene(canvas, { laptop, tablet, phone, interval = 42
     prog += (target - prog) * (reduceMotion ? 1 : 1 - Math.exp(-dt * 5));
     const fd = focusIdx >= 0 ? devices[focusIdx].place : null;
     const kf = reduceMotion ? 1 : 1 - Math.exp(-dt * 2.6);
-    const toX = fd ? fd.x * 0.05 : 0, toZ = fd ? fd.z * 0.1 : 0, toYaw = fd ? -fd.yaw * 0.22 : 0, toZoom = fd ? 1 : 0;
+    const toX = fd ? fd.x * 0.2 : 0, toZ = fd ? fd.z * 0.2 : 0, toYaw = fd ? -fd.yaw * 0.3 : 0, toZoom = fd ? 1 : 0;
     fX += (toX - fX) * kf;
     fZ += (toZ - fZ) * kf;
     fYaw += (toYaw - fYaw) * kf;
@@ -438,7 +438,7 @@ export function createDeviceScene(canvas, { laptop, tablet, phone, interval = 42
     const pitch = 0.36 + Math.sin(time * 0.17) * 0.025 - curY * 0.05 + fZoom * 0.04;
     const distW = halfW / Math.tan(fovX / 2) + 1.0;
     const distH = halfH / Math.tan(fovY / 2) + 1.0;
-    const dist = Math.max(distW, distH) * (1 - fZoom * 0.05); // gentle: every device stays in frame
+    const dist = Math.max(distW, distH) * (1 - fZoom * 0.1); // gentle, so neighbouring devices stay in frame
     const target3 = [-0.12 * (1 - fZoom) + fX, 0.8, 0.35 + fZ];
     const eye = [target3[0] + Math.sin(yaw) * Math.cos(pitch) * dist, target3[1] + Math.sin(pitch) * dist, target3[2] + Math.cos(yaw) * Math.cos(pitch) * dist];
     const vp = mul(perspective(fovY, aspect, 0.1, dist * 4), lookAt(eye, target3, [0, 1, 0]));

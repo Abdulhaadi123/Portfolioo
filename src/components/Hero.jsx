@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { expertise, proof } from "@/data/portfolio";
 import DeviceShowcase from "@/components/DeviceShowcase";
 
+const DURATION = 6000; // ms each phase stays on screen
 const assurances = ["Reply within 24 hours", "Fixed-price milestones", "You own the code"];
 const stats = [
   { value: "3+", label: "Years building production software" },
@@ -13,103 +14,167 @@ const stats = [
 ];
 const pad = (n) => String(n).padStart(2, "0");
 
+// phase 0 is the introduction, phases 1..4 are the "what I build" steps
+const PHASES = [{ key: "intro", label: "Overview", focus: -1 }, ...expertise.map((e) => ({ key: e.key, label: e.label, focus: e.focus }))];
+
 /**
- * Hero + "what I build" steps. On wide screens the 3D device scene stays pinned on the right while the
- * intro and the steps scroll on the left; the camera turns to the device that matches the step in view.
+ * One-screen hero in the style of the reference: the copy on the left cycles through the introduction and four
+ * "what I build" phases on a timer, the 3D device scene on the right turns to the matching device, and segmented
+ * progress bars show how long each phase stays. Clicking a segment jumps to that phase.
  */
 export default function Hero() {
-  const stepRefs = useRef([]);
-  const [focus, setFocus] = useState(-1);
+  const sectionRef = useRef(null);
+  const fillRefs = useRef([]);
+  const jumpRef = useRef(() => {});
+  const [phase, setPhase] = useState(0);
+  const N = PHASES.length;
 
+  // timer + progress fill, driven by one rAF loop that only counts time while the hero is visible
   useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          const i = Number(e.target.dataset.index);
-          setFocus(i < 0 ? -1 : expertise[i].focus);
-        }
-      },
-      { rootMargin: "-45% 0px -45% 0px" }
-    );
-    stepRefs.current.forEach((el) => el && io.observe(el));
-    return () => io.disconnect();
-  }, []);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let visible = true, raf = 0, last = 0, elapsed = 0, current = 0;
+    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.25 });
+    io.observe(sectionRef.current);
+
+    const paint = () => {
+      fillRefs.current.forEach((el, i) => {
+        if (!el) return;
+        const v = i < current ? 1 : i === current ? (reduce ? 1 : Math.min(1, elapsed / DURATION)) : 0;
+        el.style.transform = `scaleX(${v})`;
+        el.style.backgroundColor = i < current ? "var(--color-navy)" : "var(--color-green)";
+      });
+    };
+    const tick = (now) => {
+      raf = requestAnimationFrame(tick);
+      const dt = last ? Math.min(100, now - last) : 0;
+      last = now;
+      if (!visible || document.hidden || reduce) return;
+      elapsed += dt;
+      if (elapsed >= DURATION) {
+        elapsed = 0;
+        current = (current + 1) % N;
+        setPhase(current);
+      }
+      paint();
+    };
+    raf = requestAnimationFrame(tick);
+
+    // clicking a segment restarts the clock on that phase
+    jumpRef.current = (i) => {
+      current = i;
+      elapsed = 0;
+      setPhase(i);
+      paint();
+    };
+    paint();
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+    };
+  }, [N]);
+
+  const jump = useCallback((i) => jumpRef.current(i), []);
+
+  const state = (i) =>
+    i === phase ? "opacity-100 translate-y-0" : `pointer-events-none opacity-0 ${i < phase ? "-translate-y-4" : "translate-y-4"}`;
 
   return (
-    <section id="top" className="relative bg-white pt-[72px]">
-      <div className="container-x grid gap-x-10 lg:grid-cols-12">
-        {/* ---------- intro ---------- */}
-        <div
-          ref={(el) => (stepRefs.current[0] = el)}
-          data-index={-1}
-          className="rise flex flex-col justify-center pb-8 pt-10 lg:col-span-5 lg:min-h-[calc(100svh-72px)] lg:py-12"
-        >
-          <p className="eyebrow">AI, web &amp; mobile development</p>
-          <h1 className="mt-6 text-[clamp(2.4rem,4.2vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.04em]">
-            AI-powered web and mobile apps,{" "}
-            <span className="relative whitespace-nowrap text-navy">
-              built to launch.
-              <span aria-hidden className="absolute -bottom-1 left-0 h-[5px] w-full rounded-full bg-green" />
-            </span>
-          </h1>
-          <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted">
-            I&apos;m Abdul Hadi, a full-stack developer partnering with founders and agencies in the UK, Saudi Arabia,
-            the UAE and Australia. I design and build SaaS platforms, iOS and Android apps, and the AI features inside
-            them, from the first call to launch day.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#contact" className="btn group">
-              Start a project <ArrowRight size={17} className="transition-transform group-hover:translate-x-0.5" />
-            </a>
-            <a href="#work" className="btn btn-outline">
-              View case studies
-            </a>
-          </div>
-          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-ink-2">
-            {assurances.map((a) => (
-              <li key={a} className="flex items-center gap-2">
-                <Check size={16} strokeWidth={2.5} className="text-green-2" />
-                {a}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* ---------- pinned 3D stage ---------- */}
-        <div className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
-          <div className="lg:sticky lg:top-[72px] lg:flex lg:h-[calc(100svh-72px)] lg:items-center">
-            <div
-              className="rise relative -mx-5 aspect-[4/3] w-[calc(100%+2.5rem)] sm:mx-0 sm:aspect-[16/11] sm:w-full lg:-mr-8 lg:w-[calc(100%+2rem)]"
-              style={{
-                animationDelay: "120ms",
-                maskImage: "linear-gradient(to right, transparent, #000 3%, #000 97%, transparent)",
-                WebkitMaskImage: "linear-gradient(to right, transparent, #000 3%, #000 97%, transparent)",
-              }}
-            >
-              <DeviceShowcase focus={focus} />
-            </div>
+    <section id="top" ref={sectionRef} className="relative overflow-hidden bg-white pt-[72px]">
+      <div className="relative lg:h-[calc(100svh-72px)] lg:min-h-[600px]">
+        {/* ---------- 3D stage: full bleed on the right ---------- */}
+        <div className="relative mx-auto aspect-[4/3] w-full max-w-[640px] sm:aspect-[16/11] lg:absolute lg:inset-y-0 lg:left-[43%] lg:right-0 lg:aspect-auto lg:w-auto lg:max-w-none">
+          <div className="hero-stage-mask absolute inset-0">
+            <DeviceShowcase focus={PHASES[phase].focus} />
           </div>
         </div>
 
-        {/* ---------- what I build ---------- */}
-        <ol id="expertise" aria-label="What I build" className="scroll-mt-24 pb-8 lg:col-span-5 lg:pb-[12svh]">
-          {expertise.map((s, i) => (
-            <li
-              key={s.key}
-              ref={(el) => (stepRefs.current[i + 1] = el)}
-              data-index={i}
-              className="flex flex-col justify-center border-t border-rule py-12 lg:min-h-[64svh] lg:border-0 lg:py-16"
-            >
-              <p className="eyebrow !text-navy">
-                {pad(i + 1)} / {s.label}
+        {/* ---------- copy ---------- */}
+        <div className="container-x relative lg:flex lg:h-full lg:items-center">
+          <div className="grid pb-6 pt-6 lg:w-[40%] lg:pb-16 lg:pt-0">
+            {/* intro */}
+            <div className={`[grid-area:1/1] transition-all duration-700 ease-out ${state(0)}`} aria-hidden={phase !== 0} inert={phase !== 0}>
+              <p className="eyebrow">AI, web &amp; mobile development</p>
+              <h1 className="mt-6 text-[clamp(2.4rem,4.2vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.04em]">
+                AI-powered web and mobile apps,{" "}
+                <span className="relative whitespace-nowrap text-navy">
+                  built to launch.
+                  <span aria-hidden className="absolute -bottom-1 left-0 h-[5px] w-full rounded-full bg-green" />
+                </span>
+              </h1>
+              <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted">
+                I&apos;m Abdul Hadi, a full-stack developer partnering with founders and agencies in the UK, Saudi
+                Arabia, the UAE and Australia. I design and build SaaS platforms, iOS and Android apps, and the AI
+                features inside them.
               </p>
-              <h2 className="mt-5 text-[2rem] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-[2.5rem]">{s.heading}</h2>
-              <p className="mt-4 max-w-md text-lg leading-relaxed text-muted">{s.text}</p>
-              <p className="mt-5 text-[15px] font-medium text-ink-2">{s.tools.join("  ·  ")}</p>
-            </li>
-          ))}
-        </ol>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href="#contact" className="btn group">
+                  Start a project <ArrowRight size={17} className="transition-transform group-hover:translate-x-0.5" />
+                </a>
+                <a href="#work" className="btn btn-outline">
+                  View case studies
+                </a>
+              </div>
+              <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-ink-2">
+                {assurances.map((a) => (
+                  <li key={a} className="flex items-center gap-2">
+                    <Check size={16} strokeWidth={2.5} className="text-green-2" />
+                    {a}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* what I build */}
+            {expertise.map((s, i) => (
+              <div
+                key={s.key}
+                className={`flex flex-col justify-start [grid-area:1/1] lg:justify-center transition-all duration-700 ease-out ${state(i + 1)}`}
+                aria-hidden={phase !== i + 1}
+                inert={phase !== i + 1}
+              >
+                <p className="eyebrow !text-navy">
+                  {pad(i + 1)} / {s.label}
+                </p>
+                <h2 className="mt-5 text-[clamp(2.1rem,3.3vw,3rem)] font-semibold leading-[1.06] tracking-[-0.035em]">{s.heading}</h2>
+                <p className="mt-5 max-w-md text-lg leading-relaxed text-muted">{s.text}</p>
+                <p className="mt-5 text-[15px] font-medium text-ink-2">{s.tools.join("  ·  ")}</p>
+                <div className="mt-8">
+                  <a href="#contact" className="btn btn-outline">
+                    Discuss a project like this
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* ---------- progress steps ---------- */}
+        <div className="container-x relative pb-8 lg:absolute lg:inset-x-0 lg:bottom-8 lg:pb-0">
+          <div role="tablist" aria-label="Hero highlights" className="flex flex-wrap items-center gap-2">
+            {PHASES.map((p, i) => (
+              <button
+                key={p.key}
+                type="button"
+                role="tab"
+                aria-selected={phase === i}
+                aria-label={`Step ${i + 1} of ${N}: ${p.label}`}
+                onClick={() => jump(i)}
+                className="group py-3.5"
+              >
+                <span className="block h-1 w-12 overflow-hidden rounded-full bg-navy/20 transition-colors group-hover:bg-navy/35 sm:w-14">
+                  <span
+                    ref={(el) => (fillRefs.current[i] = el)}
+                    className="block h-full w-full origin-left rounded-full bg-green"
+                    style={{ transform: "scaleX(0)" }}
+                  />
+                </span>
+              </button>
+            ))}
+            <span className="ml-2 text-[13px] font-medium text-muted" aria-live="polite">
+              {PHASES[phase].label}
+            </span>
+          </div>
+        </div>
       </div>
 
       {/* ---------- proof ---------- */}

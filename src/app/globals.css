@@ -352,6 +352,14 @@
   }
 }
 
+/* soften the left edge of the hero's 3D stage where it meets the copy (desktop only) */
+@media (min-width: 1024px) {
+  .hero-stage-mask {
+    mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 100%);
+  }
+}
+
 /* soft studio backdrop behind the 3D model */
 .studio {
   background:
