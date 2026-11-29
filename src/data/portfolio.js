@@ -33,7 +33,7 @@ export const stackLayers = [
   { kind: "interface", color: "#1f86c3", title: "Interface", text: "Dashboards, client portals and marketing sites in React and Next.js. Fast, accessible and responsive.", tools: ["React", "Next.js", "TypeScript", "Tailwind CSS"] },
   { kind: "api", color: "#5fb33a", title: "API", text: "Secure REST APIs with authentication, roles, payments and clear documentation.", tools: ["Node.js", "Express", "JWT · OAuth", "Stripe"] },
   { kind: "ai", color: "#d9482b", title: "AI", text: "Retrieval over your own data, AI agents, voice and speech features built into real workflows.", tools: ["OpenAI", "LangChain", "Qdrant", "Deepgram"] },
-  { kind: "realtime", color: "#19a39c", title: "Real-time", text: "Live updates, push notifications and scheduled jobs that keep every user in sync.", tools: ["Socket.io", "Firebase FCM", "Twilio", "Cron"] },
+  { kind: "mobile", color: "#19a39c", title: "Mobile", text: "AI-powered iOS and Android apps with chat, voice and smart recommendations, live on the App Store and Google Play.", tools: ["iOS", "Android", "Firebase FCM", "Socket.io"] },
   { kind: "data", color: "#4d5a8f", title: "Data", text: "Schemas, queries and indexes designed around how your product is actually used.", tools: ["MongoDB", "PostgreSQL", "MySQL", "Supabase"] },
   { kind: "cloud", color: "#22425f", title: "Cloud", text: "Deployment with separate staging and production environments, so every release is routine.", tools: ["Vercel", "Netlify", "Supabase"] },
 ];
@@ -45,14 +45,19 @@ export const services = [
     gets: ["Next.js / React front end", "Node.js API and database", "Logins, roles and admin dashboards", "Stripe subscriptions and billing"],
   },
   {
+    title: "AI-powered mobile apps",
+    pitch: "iOS and Android apps with AI at their core, designed, built and published to the App Store and Google Play.",
+    gets: ["AI chat, voice and recommendations in the app", "Onboarding, subscriptions and in-app payments", "Push notifications and real-time sync", "Store listing, review and release"],
+  },
+  {
     title: "AI integration",
     pitch: "Practical AI built into your product and workflows, engineered to be reliable in production.",
     gets: ["Search and chat over your own data (RAG)", "AI agents connected to your APIs", "Voice agents for inbound and outbound calls", "Speech-to-text, summaries and extraction"],
   },
   {
-    title: "APIs & mobile backends",
-    pitch: "Secure, well-documented backends that let your mobile app launch and scale with confidence.",
-    gets: ["Documented REST APIs", "Email OTP, Google and Apple sign-in", "Push notifications (FCM)", "Real-time updates and scheduled jobs"],
+    title: "APIs & backends",
+    pitch: "Secure, well-documented backends that let your web and mobile products launch and scale with confidence.",
+    gets: ["Documented REST APIs", "Email OTP, Google and Apple sign-in", "Real-time updates with Socket.io", "Scheduled jobs and integrations"],
   },
   {
     title: "Optimisation & scaling",
@@ -406,7 +411,7 @@ export const experience = [
 export const facts = [
   { term: "Based in", value: "Multan, Pakistan · PKT (UTC+5)" },
   { term: "Education", value: "BS Computer Science, PMAS Arid University" },
-  { term: "Experience", value: "3+ years, 35+ products shipped" },
+  { term: "Experience", value: "3+ years, 35+ web and mobile products" },
   { term: "Works with", value: "Founders, agencies and product teams" },
 ];
 
@@ -443,6 +448,6 @@ export const faqs = [
   },
 ];
 
-export const projectTypes = ["Web app / SaaS", "AI integration", "API / mobile backend", "Improve an existing app", "Other"];
+export const projectTypes = ["Web app / SaaS", "Mobile app", "AI integration", "API / backend", "Improve an existing app", "Other"];
 export const budgets = ["Under $1,000", "$1,000 – $3,000", "$3,000 – $7,000", "$7,000+", "Not sure yet"];
 export const timelines = ["As soon as possible", "Within a month", "1 – 3 months", "Exploring options"];

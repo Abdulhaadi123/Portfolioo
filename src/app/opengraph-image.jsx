@@ -11,11 +11,10 @@ export default function OpengraphImage() {
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 72px", width: 780 }}>
           <div style={{ display: "flex", fontSize: 22, letterSpacing: 2, color: "#5f6770" }}>ABDUL HADI · FULL-STACK & AI DEVELOPER</div>
           <div style={{ display: "flex", flexDirection: "column", fontSize: 72, fontWeight: 700, letterSpacing: -3, lineHeight: 0.98 }}>
-            <span>I build web apps</span>
-            <span>and AI features for</span>
-            <span>startups that need</span>
+            <span>AI-powered web</span>
+            <span>and mobile apps,</span>
             <span style={{ display: "flex" }}>
-              to&nbsp;<span style={{ background: "#73c94a", padding: "0 8px" }}>ship.</span>
+              <span style={{ background: "#73c94a", padding: "0 8px" }}>built to launch.</span>
             </span>
           </div>
           <div style={{ display: "flex", fontSize: 24, color: "#3a3d42" }}>React · Next.js · Node.js · OpenAI — Multan, Pakistan</div>

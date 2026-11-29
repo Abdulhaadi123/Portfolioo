@@ -210,6 +210,16 @@ function layerParts(kind) {
         else box(mx * 0.9, 0.1, Math.sign(z) * (0.5 + len / 2), 0.03, 0.03, len, 0.015, 1);
       }
       break;
+    case "mobile": // three phones lying on the plate
+      [-1.2, 0, 1.2].forEach((x, k) => {
+        box(x, 0, 0.05, 0.62, 0.06, 1.2, 0.1, 2);
+        box(x, 0.06, 0.05, 0.52, 0.02, 1.06, 0.07, 1);
+        box(x, 0.08, -0.35, 0.36, 0.05, 0.14, 0.04, k === 1 ? 3 : 0);
+        box(x - 0.1, 0.08, 0.0, 0.14, 0.12, 0.14, 0.04, 0);
+        box(x + 0.1, 0.08, 0.0, 0.14, 0.08, 0.14, 0.04, 0);
+        box(x, 0.08, 0.35, 0.36, 0.04, 0.12, 0.04, 0);
+      });
+      break;
     case "realtime": // services exchanging messages
       [[-1.3, 0.2], [0, -0.35], [1.3, 0.2]].forEach(([x, z]) => {
         box(x, 0, z, 0.8, 0.32, 0.8, 0.12, 0);

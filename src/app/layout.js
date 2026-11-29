@@ -7,7 +7,7 @@ const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], displa
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], display: "swap", weight: ["400"] });
 
 const description =
-  "Abdul Hadi is a full-stack & AI developer who builds web apps, APIs and AI features for startups and agencies. React, Next.js, Node.js and OpenAI, from first call to launch.";
+  "Abdul Hadi is a full-stack & AI developer who builds AI-powered web apps, iOS and Android apps and SaaS platforms for startups and agencies, from first call to launch.";
 
 export const viewport = {
   themeColor: "#ffffff",
@@ -30,7 +30,8 @@ export const metadata = {
     "Node.js developer",
     "RAG and AI agents",
     "SaaS development",
-    "mobile app backend",
+    "AI mobile app developer",
+    "iOS and Android app development",
   ],
   authors: [{ name: "Abdul Hadi", url: "https://github.com/Abdulhaadi123" }],
   creator: "Abdul Hadi",

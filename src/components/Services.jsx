@@ -1,7 +1,7 @@
-import { ArrowRight, BrainCircuit, Gauge, LayoutDashboard, Server } from "lucide-react";
+import { ArrowRight, BrainCircuit, Gauge, LayoutDashboard, Server, Smartphone } from "lucide-react";
 import { services } from "@/data/portfolio";
 
-const icons = [LayoutDashboard, BrainCircuit, Server, Gauge];
+const icons = [LayoutDashboard, Smartphone, BrainCircuit, Server, Gauge];
 const pad = (n) => String(n).padStart(2, "0");
 
 export default function Services() {
@@ -13,7 +13,7 @@ export default function Services() {
             <p className="eyebrow">Services</p>
             <h2 className="h2 mt-4">What I can build for you.</h2>
             <p className="lead mt-5">
-              Most engagements combine several of these. Share where your product stands and I&apos;ll recommend the
+              Web, mobile and AI, often in one engagement. Share where your product stands and I&apos;ll recommend the
               most direct path to launch.
             </p>
             <div className="mt-8 rounded-2xl bg-navy p-6 text-white">

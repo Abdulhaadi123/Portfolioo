@@ -98,8 +98,8 @@ export default function Apps() {
       <div className="container-x">
         <SectionHeader
           eyebrow="Mobile"
-          title="Ten mobile apps live on the App Store and Google Play."
-          intro="Consumer, HR and business applications, including products built for the UAE market."
+          title="AI-powered mobile apps, live on the App Store and Google Play."
+          intro="Ten published iOS and Android apps, from AI assistants and story generators to HR, business and consumer apps."
           action={
             <div className="flex items-center gap-3">
               <span className="mr-1 text-sm tabular-nums text-muted" aria-live="polite">
