@@ -27,7 +27,7 @@ function Shot({ c, sizes }) {
           width={c.w}
           height={c.h}
           sizes={sizes}
-          className="block aspect-[2/1] h-auto w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.012]"
+          className="block aspect-[16/10] h-auto w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.012]"
         />
       </div>
     </a>

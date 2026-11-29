@@ -5,9 +5,11 @@ import { createDeviceScene } from "@/lib/device-scene";
 
 // Real project screenshots shown on the three devices. They rotate every few seconds.
 const SCREENS = {
-  laptop: ["/work/woodward.webp", "/work/cordial-health.webp", "/work/black-pearls.webp", "/work/ai-voice.webp"],
-  tablet: ["/work/precision-grading.webp", "/work/ai-voice.webp", "/work/black-pearls.webp", "/work/cordial-health.webp"],
-  phone: ["/projects/askmama.webp", "/projects/evalpro.webp", "/projects/storymii.webp", "/projects/mynikahnow.webp", "/projects/beastmode.webp"],
+  // 16:10 captures that match the laptop and tablet screens exactly
+  laptop: ["/work/woodward.webp", "/work/cordial-health.webp", "/work/black-pearls.webp"],
+  tablet: ["/work/precision-grading.webp", "/work/ai-voice.webp", "/work/cordial-health.webp"],
+  // store screenshots (about 9:19.5, the phone screen's shape)
+  phone: ["/projects/askmama.webp", "/projects/evalpro.webp", "/projects/storymii.webp", "/projects/mynikahnow.webp", "/projects/employee-evaluation.png"],
 };
 
 /**

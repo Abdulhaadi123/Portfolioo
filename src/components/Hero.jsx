@@ -83,8 +83,8 @@ export default function Hero() {
               className="rise relative -mx-5 aspect-[4/3] w-[calc(100%+2.5rem)] sm:mx-0 sm:aspect-[16/11] sm:w-full lg:-mr-8 lg:w-[calc(100%+2rem)]"
               style={{
                 animationDelay: "120ms",
-                maskImage: "linear-gradient(to right, transparent, #000 7%, #000 93%, transparent)",
-                WebkitMaskImage: "linear-gradient(to right, transparent, #000 7%, #000 93%, transparent)",
+                maskImage: "linear-gradient(to right, transparent, #000 3%, #000 97%, transparent)",
+                WebkitMaskImage: "linear-gradient(to right, transparent, #000 3%, #000 97%, transparent)",
               }}
             >
               <DeviceShowcase focus={focus} />

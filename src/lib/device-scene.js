@@ -169,7 +169,7 @@ void main(){
     c = mix(a, b, uMix);
     // soft diagonal glare
     float g = smoothstep(0.25, 0.0, abs((vUv.x - vUv.y * 0.6) - 0.15));
-    c += g * 0.06;
+    c += g * 0.025;
   }
   float al = uAlpha;
   if (uMirror > 0.5) al *= exp(vW.y * 2.6);
@@ -274,9 +274,9 @@ export function createDeviceScene(canvas, { laptop, tablet, phone, interval = 42
   const lidM = chain(T(0, 0.12, -1.1), RX(LID_ANGLE), T(0, 0, LID_D / 2));
   laptopParts.push({ mesh: upload(roundedBox(LID_W, LID_T, LID_D, 0.07)), m: lidM, mat: M.silver });
   const laptopBezel = { mesh: upload(quad(-1.6, 1.6, -1.02, 1.02)), m: chain(lidM, T(0, -0.002, 0)) };
-  const laptopScreen = { mesh: upload(quad(-1.5, 1.5, -0.94, 0.96)), m: chain(lidM, T(0, -0.004, 0)), aspect: 3 / 1.9, radius: 0.01 };
+  const laptopScreen = { mesh: upload(quad(-1.5, 1.5, -0.925, 0.95)), m: chain(lidM, T(0, -0.004, 0)), aspect: 3 / 1.875, radius: 0.01 }; // 16:10
 
-  const TAB_W = 2.3, TAB_D = 1.66;
+  const TAB_W = 2.3, TAB_D = 1.5125; // screen area is 16:10
   const tabBody = chain(T(0, 0.1, 0), RX(-1.78), T(0, 0, TAB_D / 2));
   const tabletParts = [
     { mesh: upload(roundedBox(1.3, 0.1, 0.62, 0.05)), m: T(0, 0, -0.1), mat: M.dock },
@@ -328,7 +328,7 @@ export function createDeviceScene(canvas, { laptop, tablet, phone, interval = 42
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       const ext = gl.getExtension("EXT_texture_filter_anisotropic");
-      if (ext) gl.texParameterf(gl.TEXTURE_2D, ext.TEXTURE_MAX_ANISOTROPY_EXT, 4);
+      if (ext) gl.texParameterf(gl.TEXTURE_2D, ext.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(ext.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
       Object.assign(entry, { tex: t, w: img.naturalWidth, h: img.naturalHeight, ready: true });
       if (--pending === 0) onReady?.();
       kick();
@@ -343,7 +343,7 @@ export function createDeviceScene(canvas, { laptop, tablet, phone, interval = 42
   devices.forEach((d) => load(d.list[0]));
   const later = setTimeout(() => devices.forEach((d) => d.list.slice(1).forEach(load)), 1200);
 
-  /** cover-fit, aligned to the top of the screenshot */
+  /** cover-fit, aligned to the top of the screenshot (screens and screenshots share aspect ratios, so nothing is cut) */
   const fit = (entry, aspect) => {
     const ia = entry.w / entry.h;
     if (ia > aspect) {
@@ -400,7 +400,7 @@ export function createDeviceScene(canvas, { laptop, tablet, phone, interval = 42
     prog += (target - prog) * (reduceMotion ? 1 : 1 - Math.exp(-dt * 5));
     const fd = focusIdx >= 0 ? devices[focusIdx].place : null;
     const kf = reduceMotion ? 1 : 1 - Math.exp(-dt * 2.6);
-    const toX = fd ? fd.x * 0.42 : 0, toZ = fd ? fd.z * 0.3 : 0, toYaw = fd ? -fd.yaw * 0.55 + (fd.x > 1 ? 0.12 : fd.x < -1 ? -0.12 : 0) : 0, toZoom = fd ? 1 : 0;
+    const toX = fd ? fd.x * 0.05 : 0, toZ = fd ? fd.z * 0.1 : 0, toYaw = fd ? -fd.yaw * 0.22 : 0, toZoom = fd ? 1 : 0;
     fX += (toX - fX) * kf;
     fZ += (toZ - fZ) * kf;
     fYaw += (toYaw - fYaw) * kf;
@@ -433,12 +433,12 @@ export function createDeviceScene(canvas, { laptop, tablet, phone, interval = 42
     const aspect = cssW / cssH;
     const fovY = (26 * Math.PI) / 180;
     const fovX = 2 * Math.atan(Math.tan(fovY / 2) * aspect);
-    const halfW = 3.9, halfH = 1.7;
+    const halfW = 4.1, halfH = 1.65;
     const yaw = Math.sin(time * 0.22) * 0.12 + curX * 0.18 + fYaw;
     const pitch = 0.36 + Math.sin(time * 0.17) * 0.025 - curY * 0.05 + fZoom * 0.04;
-    const distW = halfW / Math.tan(fovX / 2) + 1.4;
-    const distH = halfH / Math.tan(fovY / 2) + 1.4;
-    const dist = Math.max(distW, distH) * (1 - fZoom * 0.16);
+    const distW = halfW / Math.tan(fovX / 2) + 1.0;
+    const distH = halfH / Math.tan(fovY / 2) + 1.0;
+    const dist = Math.max(distW, distH) * (1 - fZoom * 0.05); // gentle: every device stays in frame
     const target3 = [-0.12 * (1 - fZoom) + fX, 0.8, 0.35 + fZ];
     const eye = [target3[0] + Math.sin(yaw) * Math.cos(pitch) * dist, target3[1] + Math.sin(pitch) * dist, target3[2] + Math.cos(yaw) * Math.cos(pitch) * dist];
     const vp = mul(perspective(fovY, aspect, 0.1, dist * 4), lookAt(eye, target3, [0, 1, 0]));
