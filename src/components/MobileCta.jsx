@@ -4,25 +4,25 @@ import { useEffect, useState } from "react";
 import { MessageCircle } from "lucide-react";
 import { profile } from "@/data/portfolio";
 
-/** Small-screen action bar: appears after the hero, hides while the contact section is on screen. */
+/** Small-screen action bar: appears after the first screen, hides while the contact section is on screen. */
 export default function MobileCta() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    const hero = document.getElementById("top");
     const contact = document.getElementById("contact");
-    if (!hero || !contact) return;
-    let pastHero = false, atContact = false;
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (e.target === hero) pastHero = !e.isIntersecting;
-        if (e.target === contact) atContact = e.isIntersecting;
-      }
-      setShow(pastHero && !atContact);
+    if (!contact) return;
+    let atContact = false;
+    const sync = () => setShow(window.scrollY > window.innerHeight * 0.8 && !atContact);
+    const io = new IntersectionObserver(([e]) => {
+      atContact = e.isIntersecting;
+      sync();
     });
-    io.observe(hero);
     io.observe(contact);
-    return () => io.disconnect();
+    window.addEventListener("scroll", sync, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", sync);
+    };
   }, []);
 
   return (

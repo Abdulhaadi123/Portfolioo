@@ -10,41 +10,38 @@ const SCREENS = {
   phone: ["/projects/askmama.webp", "/projects/evalpro.webp", "/projects/storymii.webp", "/projects/mynikahnow.webp", "/projects/beastmode.webp"],
 };
 
-/** 3D laptop, tablet and phone on a glossy floor. A pre-rendered poster shows instantly and is the fallback. */
-export default function DeviceShowcase() {
+/**
+ * 3D laptop, tablet and phone on a glossy floor. `focus` turns the camera towards one device
+ * (0 laptop, 1 tablet, 2 phone, -1 all). A pre-rendered poster shows instantly and is the fallback.
+ */
+export default function DeviceShowcase({ focus = -1 }) {
   const ref = useRef(null);
+  const engineRef = useRef(null);
   const [live, setLive] = useState(false);
 
   useEffect(() => {
     const canvas = ref.current;
     const engine = createDeviceScene(canvas, { ...SCREENS, onReady: () => setLive(true) });
+    engineRef.current = engine;
     if (!engine) return;
-    const section = canvas.closest("section");
     const io = new IntersectionObserver(([e]) => engine.setVisible(e.isIntersecting));
     io.observe(canvas);
     const fine = window.matchMedia("(pointer: fine)");
     const onMove = (e) => fine.matches && engine.setPointer((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1);
-    let ticking = false;
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        ticking = false;
-        const r = section.getBoundingClientRect();
-        engine.setProgress(Math.min(1, Math.max(0, -r.top / Math.max(1, r.height))));
-      });
-    };
     window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("scroll", onScroll, { passive: true });
     const fallback = setTimeout(() => setLive(true), 4000); // never leave the poster up for long
     return () => {
       clearTimeout(fallback);
       io.disconnect();
       window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("scroll", onScroll);
       engine.destroy();
+      engineRef.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    engineRef.current?.setFocus(focus);
+  }, [focus]);
 
   return (
     <>
@@ -56,7 +53,7 @@ export default function DeviceShowcase() {
         width={1400}
         height={962}
         fetchPriority="high"
-        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${live ? "opacity-0" : "opacity-100"}`}
+        className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ${live ? "opacity-0" : "opacity-100"}`}
       />
       <canvas
         ref={ref}

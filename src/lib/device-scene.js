@@ -357,6 +357,7 @@ export function createDeviceScene(canvas, { laptop, tablet, phone, interval = 42
   /* ---------- runtime ---------- */
   let raf = 0, last = 0, time = 0, dead = false, visible = true, cssW = 1, cssH = 1;
   let ptX = 0, ptY = 0, curX = 0, curY = 0, target = 0, prog = 0;
+  let focusIdx = -1, fX = 0, fZ = 0, fYaw = 0, fZoom = 0; // camera focus on one device
   const slots = devices.map((d, i) => ({ cur: 0, next: 0, t: 1, at: interval * (0.6 + i * 0.33) }));
 
   const quadVao = (() => {
@@ -397,6 +398,14 @@ export function createDeviceScene(canvas, { laptop, tablet, phone, interval = 42
     curX += (ptX - curX) * kp;
     curY += (ptY - curY) * kp;
     prog += (target - prog) * (reduceMotion ? 1 : 1 - Math.exp(-dt * 5));
+    const fd = focusIdx >= 0 ? devices[focusIdx].place : null;
+    const kf = reduceMotion ? 1 : 1 - Math.exp(-dt * 2.6);
+    const toX = fd ? fd.x * 0.42 : 0, toZ = fd ? fd.z * 0.3 : 0, toYaw = fd ? -fd.yaw * 0.55 + (fd.x > 1 ? 0.12 : fd.x < -1 ? -0.12 : 0) : 0, toZoom = fd ? 1 : 0;
+    fX += (toX - fX) * kf;
+    fZ += (toZ - fZ) * kf;
+    fYaw += (toYaw - fYaw) * kf;
+    fZoom += (toZoom - fZoom) * kf;
+    const focusMoving = Math.abs(toX - fX) + Math.abs(toYaw - fYaw) + Math.abs(toZoom - fZoom) > 0.001;
 
     // screen rotation
     let fading = false;
@@ -425,12 +434,12 @@ export function createDeviceScene(canvas, { laptop, tablet, phone, interval = 42
     const fovY = (26 * Math.PI) / 180;
     const fovX = 2 * Math.atan(Math.tan(fovY / 2) * aspect);
     const halfW = 3.9, halfH = 1.7;
-    const yaw = Math.sin(time * 0.22) * 0.16 + curX * 0.22 + (prog - 0.0) * 0.35;
-    const pitch = 0.36 + Math.sin(time * 0.17) * 0.025 - curY * 0.06 + prog * 0.12;
+    const yaw = Math.sin(time * 0.22) * 0.12 + curX * 0.18 + fYaw;
+    const pitch = 0.36 + Math.sin(time * 0.17) * 0.025 - curY * 0.05 + fZoom * 0.04;
     const distW = halfW / Math.tan(fovX / 2) + 1.4;
     const distH = halfH / Math.tan(fovY / 2) + 1.4;
-    const dist = Math.max(distW, distH) * (1 - prog * 0.08);
-    const target3 = [-0.12, 0.8, 0.35];
+    const dist = Math.max(distW, distH) * (1 - fZoom * 0.16);
+    const target3 = [-0.12 * (1 - fZoom) + fX, 0.8, 0.35 + fZ];
     const eye = [target3[0] + Math.sin(yaw) * Math.cos(pitch) * dist, target3[1] + Math.sin(pitch) * dist, target3[2] + Math.cos(yaw) * Math.cos(pitch) * dist];
     const vp = mul(perspective(fovY, aspect, 0.1, dist * 4), lookAt(eye, target3, [0, 1, 0]));
 
@@ -529,7 +538,7 @@ export function createDeviceScene(canvas, { laptop, tablet, phone, interval = 42
     gl.disable(gl.POLYGON_OFFSET_FILL);
     gl.bindVertexArray(null);
 
-    const settling = Math.abs(ptX - curX) > 0.001 || Math.abs(ptY - curY) > 0.001 || Math.abs(target - prog) > 0.0005 || fading;
+    const settling = Math.abs(ptX - curX) > 0.001 || Math.abs(ptY - curY) > 0.001 || Math.abs(target - prog) > 0.0005 || fading || focusMoving;
     if (visible && !document.hidden && (!reduceMotion || settling)) kick();
   }
 
@@ -550,6 +559,11 @@ export function createDeviceScene(canvas, { laptop, tablet, phone, interval = 42
       if (!visible) return;
       ptX = clamp(x, -1, 1);
       ptY = clamp(y, -1, 1);
+      kick();
+    },
+    /** -1 shows all devices; 0 laptop, 1 tablet, 2 phone */
+    setFocus(i) {
+      focusIdx = i;
       kick();
     },
     setProgress(p) {

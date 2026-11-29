@@ -1,6 +1,5 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import StackExplorer from "@/components/StackExplorer";
 import Services from "@/components/Services";
 import Work from "@/components/Work";
 import Library from "@/components/Library";
@@ -18,7 +17,6 @@ export default function Home() {
       <Header />
       <main id="main">
         <Hero />
-        <StackExplorer />
         <Services />
         <Work />
         <Library />

@@ -17,7 +17,7 @@ export const profile = {
 };
 
 export const navLinks = [
-  { label: "Expertise", href: "#stack" },
+  { label: "Expertise", href: "#expertise" },
   { label: "Services", href: "#services" },
   { label: "Case studies", href: "#work" },
   { label: "Projects", href: "#projects" },
@@ -28,15 +28,43 @@ export const navLinks = [
 // Products I've built, shown as plain wordmarks under the hero.
 export const proof = ["Cordial Health", "Woodward Strategies", "Precision Grading", "Black Pearls MEP", "Grace AI"];
 
-// The six layers of the 3D "product stack" model (top to bottom).
-export const stackLayers = [
-  { kind: "interface", color: "#1f86c3", title: "Interface", text: "Dashboards, client portals and marketing sites in React and Next.js. Fast, accessible and responsive.", tools: ["React", "Next.js", "TypeScript", "Tailwind CSS"] },
-  { kind: "api", color: "#5fb33a", title: "API", text: "Secure REST APIs with authentication, roles, payments and clear documentation.", tools: ["Node.js", "Express", "JWT · OAuth", "Stripe"] },
-  { kind: "ai", color: "#d9482b", title: "AI", text: "Retrieval over your own data, AI agents, voice and speech features built into real workflows.", tools: ["OpenAI", "LangChain", "Qdrant", "Deepgram"] },
-  { kind: "mobile", color: "#19a39c", title: "Mobile", text: "AI-powered iOS and Android apps with chat, voice and smart recommendations, live on the App Store and Google Play.", tools: ["iOS", "Android", "Firebase FCM", "Socket.io"] },
-  { kind: "data", color: "#4d5a8f", title: "Data", text: "Schemas, queries and indexes designed around how your product is actually used.", tools: ["MongoDB", "PostgreSQL", "MySQL", "Supabase"] },
-  { kind: "cloud", color: "#22425f", title: "Cloud", text: "Deployment with separate staging and production environments, so every release is routine.", tools: ["Vercel", "Netlify", "Supabase"] },
+// "What I build" steps shown beside the 3D device scene in the hero.
+// focus: which device the camera turns to (0 laptop, 1 tablet, 2 phone, -1 all three).
+export const expertise = [
+  {
+    key: "web",
+    label: "Web & SaaS",
+    heading: "Products your customers sign up for",
+    text: "SaaS platforms, dashboards and client portals in React and Next.js, with logins, roles, payments and admin tools built in.",
+    tools: ["React", "Next.js", "TypeScript", "Stripe"],
+    focus: 0,
+  },
+  {
+    key: "mobile",
+    label: "Mobile apps",
+    heading: "AI-powered iOS and Android apps",
+    text: "Apps with chat, voice and smart recommendations at their core, published to the App Store and Google Play and backed by real-time APIs.",
+    tools: ["iOS", "Android", "Firebase FCM", "Socket.io"],
+    focus: 2,
+  },
+  {
+    key: "ai",
+    label: "AI features",
+    heading: "AI that does real work",
+    text: "Search over your own data, AI agents and voice assistants built into the workflows your team already uses, engineered to be reliable in production.",
+    tools: ["OpenAI", "LangChain", "Qdrant", "Deepgram", "Twilio"],
+    focus: 1,
+  },
+  {
+    key: "backend",
+    label: "Backend & cloud",
+    heading: "Built to carry the load",
+    text: "Secure, documented APIs, well-designed databases and deployments with separate staging and production, so every release is routine.",
+    tools: ["Node.js", "Express", "MongoDB", "PostgreSQL", "Supabase"],
+    focus: -1,
+  },
 ];
+
 
 export const services = [
   {
