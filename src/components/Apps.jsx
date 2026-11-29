@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { apps } from "@/data/portfolio";
 import SectionHeader from "@/components/ui/SectionHeader";
 
@@ -10,85 +10,88 @@ const INTERVAL = 3200;
 
 export default function Apps() {
   const trackRef = useRef(null);
-  const paused = useRef(false);
+  const indexRef = useRef(0);
+  const holdUntil = useRef(0);
   const [index, setIndex] = useState(0);
-  const [edges, setEdges] = useState({ start: true, end: false });
+  const [playing, setPlaying] = useState(true);
 
-  const step = useCallback((dir) => {
+  const items = () => [...(trackRef.current?.children ?? [])];
+  const atEnd = () => {
+    const t = trackRef.current;
+    return t.scrollLeft + t.clientWidth >= t.scrollWidth - 8;
+  };
+
+  /** scroll so card i sits at the start of the track (wraps around at both ends) */
+  const goTo = useCallback((i) => {
     const track = trackRef.current;
-    if (!track) return;
-    const card = track.querySelector("li");
-    const gap = parseFloat(getComputedStyle(track).columnGap) || 24;
-    const w = card ? card.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
-    const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
-    const atStart = track.scrollLeft <= 8;
-    if (dir > 0 && atEnd) track.scrollTo({ left: 0, behavior: "smooth" });
-    else if (dir < 0 && atStart) track.scrollTo({ left: track.scrollWidth, behavior: "smooth" });
-    else track.scrollBy({ left: dir * w, behavior: "smooth" });
+    const list = items();
+    if (!track || !list.length) return;
+    const n = list.length;
+    const next = ((i % n) + n) % n;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    track.scrollTo({ left: list[next].offsetLeft - list[0].offsetLeft, behavior: reduce ? "auto" : "smooth" });
   }, []);
 
-  // position + button state
+  const step = useCallback(
+    (dir, fromUser = false) => {
+      if (fromUser) holdUntil.current = Date.now() + 5000; // give the visitor time before autoplay continues
+      if (dir > 0 && atEnd()) goTo(0);
+      else goTo(indexRef.current + dir);
+    },
+    [goTo]
+  );
+
+  // keep the counter in sync with the scroll position (manual swipes included)
   useEffect(() => {
     const track = trackRef.current;
     let frame = 0;
     const sync = () => {
       frame = 0;
-      const items = [...track.children];
+      const list = items();
       const left = track.scrollLeft;
       let best = 0, bestD = Infinity;
-      items.forEach((el, i) => {
-        const d = Math.abs(el.offsetLeft - items[0].offsetLeft - left);
+      list.forEach((el, i) => {
+        const d = Math.abs(el.offsetLeft - list[0].offsetLeft - left);
         if (d < bestD) {
           bestD = d;
           best = i;
         }
       });
-      const end = left + track.clientWidth >= track.scrollWidth - 8;
-      setIndex(end ? items.length - 1 : best);
-      setEdges({ start: left <= 8, end });
+      const i = atEnd() ? list.length - 1 : best;
+      indexRef.current = i;
+      setIndex(i);
     };
     const onScroll = () => !frame && (frame = requestAnimationFrame(sync));
+    const onUser = () => (holdUntil.current = Date.now() + 5000);
     sync();
     track.addEventListener("scroll", onScroll, { passive: true });
+    track.addEventListener("wheel", onUser, { passive: true });
+    track.addEventListener("touchstart", onUser, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
     return () => {
       track.removeEventListener("scroll", onScroll);
+      track.removeEventListener("wheel", onUser);
+      track.removeEventListener("touchstart", onUser);
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(frame);
     };
   }, []);
 
-  // autoplay: only on screen, pauses on hover / focus / touch, off for reduced motion
+  // autoplay: runs while on screen; holds for a few seconds after manual input; pause/play via the button
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!playing) return;
     const track = trackRef.current;
     let visible = false;
-    let resumeAt = 0;
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.4 });
+    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.2 });
     io.observe(track);
-    const pause = () => (paused.current = true);
-    const resume = () => (paused.current = false);
-    const nudge = () => (resumeAt = Date.now() + 6000); // user scrolled by hand: wait before continuing
-    track.addEventListener("pointerenter", pause);
-    track.addEventListener("pointerleave", resume);
-    track.addEventListener("focusin", pause);
-    track.addEventListener("focusout", resume);
-    track.addEventListener("touchstart", nudge, { passive: true });
-    track.addEventListener("wheel", nudge, { passive: true });
     const id = setInterval(() => {
-      if (visible && !paused.current && !document.hidden && Date.now() > resumeAt) step(1);
+      if (visible && !document.hidden && Date.now() > holdUntil.current) step(1);
     }, INTERVAL);
     return () => {
       clearInterval(id);
       io.disconnect();
-      track.removeEventListener("pointerenter", pause);
-      track.removeEventListener("pointerleave", resume);
-      track.removeEventListener("focusin", pause);
-      track.removeEventListener("focusout", resume);
-      track.removeEventListener("touchstart", nudge);
-      track.removeEventListener("wheel", nudge);
     };
-  }, [step]);
+  }, [playing, step]);
 
   return (
     <section id="apps" className="section overflow-hidden">
@@ -98,15 +101,24 @@ export default function Apps() {
           title="Ten mobile apps live on the App Store and Google Play."
           intro="Consumer, HR and business applications, including products built for the UAE market."
           action={
-            <div className="flex items-center gap-4">
-              <span className="text-sm tabular-nums text-muted" aria-live="polite">
+            <div className="flex items-center gap-3">
+              <span className="mr-1 text-sm tabular-nums text-muted" aria-live="polite">
                 <span className="font-semibold text-ink">{String(index + 1).padStart(2, "0")}</span> / {String(apps.length).padStart(2, "0")}
               </span>
-              <button type="button" className="icon-btn" onClick={() => step(-1)} aria-label="Previous app">
+              <button type="button" className="icon-btn" onClick={() => step(-1, true)} aria-label="Previous app">
                 <ArrowLeft size={18} />
               </button>
-              <button type="button" className="icon-btn" onClick={() => step(1)} aria-label="Next app">
+              <button type="button" className="icon-btn" onClick={() => step(1, true)} aria-label="Next app">
                 <ArrowRight size={18} />
+              </button>
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => setPlaying((p) => !p)}
+                aria-label={playing ? "Pause autoplay" : "Play autoplay"}
+                aria-pressed={!playing}
+              >
+                {playing ? <Pause size={16} /> : <Play size={16} />}
               </button>
             </div>
           }
@@ -117,7 +129,6 @@ export default function Apps() {
         ref={trackRef}
         className="track no-scrollbar mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-6 lg:mt-14"
         aria-label="Mobile apps"
-        data-edges={`${edges.start}-${edges.end}`}
       >
         {apps.map((a) => (
           <li key={a.title} className="w-[260px] shrink-0 snap-start sm:w-[280px]">

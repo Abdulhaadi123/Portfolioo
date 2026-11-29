@@ -2,14 +2,15 @@
 
 A lead-generation portfolio for an independent full-stack & AI developer.
 
-**Page flow:** hero → 3D "product stack" (scroll story) → services → case studies with live screenshots →
+**Page flow:** hero (3D model) → 3D layer explorer → services → case studies with live screenshots →
 project library (21 client products, filterable, with detail pop-ups) → mobile apps (auto-scrolling carousel) → process → about → FAQ → qualifying contact form + WhatsApp.
 
 The 3D model (`src/lib/stack-model.js`, plain WebGL2, no three.js) is an exploded architectural view of a
-product in six glass layers: interface, API, AI, real-time, data and cloud. In the hero it turns slowly; in
-the "Expertise" section it opens layer by layer as you scroll, with numbered callouts. It renders only while
-on screen, caps the pixel ratio, respects reduced motion, and `public/stack-poster.webp` is shown instantly
-and used as the fallback when WebGL is unavailable.
+product in six glass layers: interface, API, AI, real-time, data and cloud. In the dark hero it turns slowly
+and follows the pointer; in the "Expertise" section it is an interactive explorer with previous/next arrows,
+a numbered layer list, autoplay with pause, and callouts with leader lines. It renders only while on screen,
+caps the pixel ratio, respects reduced motion, and `public/stack-poster.webp` is shown instantly and used as
+the fallback when WebGL is unavailable.
 
 Palette: navy `#22425f`, green `#73c94a`, ink `#191716`, mist `#f3f6f4`. Type: Archivo.
 

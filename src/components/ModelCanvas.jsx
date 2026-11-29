@@ -4,14 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import { stackLayers } from "@/data/portfolio";
 import { createStackModel } from "@/lib/stack-model";
 
-/** Hero presentation of the product-stack model: slowly turning, follows the pointer. */
+/** Hero presentation of the product-stack model on a dark background: slowly turning, follows the pointer. */
 export default function ModelCanvas() {
   const ref = useRef(null);
   const [live, setLive] = useState(false);
 
   useEffect(() => {
     const canvas = ref.current;
-    const engine = createStackModel(canvas, { layers: stackLayers, mode: "hero" });
+    const engine = createStackModel(canvas, { layers: stackLayers, mode: "hero", theme: "dark" });
     if (!engine) return;
     const t = setTimeout(() => setLive(true), 150);
     const io = new IntersectionObserver(([e]) => engine.setVisible(e.isIntersecting));
@@ -35,7 +35,7 @@ export default function ModelCanvas() {
         alt=""
         aria-hidden
         width={1200}
-        height={1000}
+        height={1100}
         fetchPriority="high"
         className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ${live ? "opacity-0" : "opacity-100"}`}
       />

@@ -132,6 +132,30 @@ function cylinder(r, h, seg = 36) {
   return { pos, nrm, idx };
 }
 
+/** edge lines (GL_LINES pairs) that trace a part, for a crisp illustrated look */
+function partEdges(part) {
+  const out = [];
+  if (part.s === "cyl") {
+    const seg = 36;
+    for (const y of [0, part.h]) {
+      for (let i = 0; i < seg; i++) {
+        const a0 = (i / seg) * Math.PI * 2, a1 = ((i + 1) / seg) * Math.PI * 2;
+        out.push(Math.cos(a0) * part.r, y, Math.sin(a0) * part.r, Math.cos(a1) * part.r, y, Math.sin(a1) * part.r);
+      }
+    }
+    return out;
+  }
+  // sit the lines on the 45-degree point of each rounded edge
+  const k = Math.min(part.r, part.w / 2, part.h / 2, part.d / 2) * 0.29;
+  const x = part.w / 2 - k, z = part.d / 2 - k, y0 = k, y1 = part.h - k;
+  const c = [[-x, -z], [x, -z], [x, z], [-x, z]];
+  for (let i = 0; i < 4; i++) {
+    const [ax, az] = c[i], [bx, bz] = c[(i + 1) % 4];
+    out.push(ax, y0, az, bx, y0, bz, ax, y1, az, bx, y1, bz, ax, y0, az, ax, y1, az);
+  }
+  return out;
+}
+
 /** outline of a rounded rectangle (x/z), as a closed loop */
 function roundedRectLoop(w, d, r, seg = 8) {
   const out = [];
@@ -297,7 +321,8 @@ function program(gl, vs, fs) {
  * @param {{ layers: {kind:string,color:string}[], mode?: "hero"|"scroll", labelRoom?: () => number,
  *           onFrame?: (anchors:{x:number,y:number}[], w:number, h:number) => void }} opts
  */
-export function createStackModel(canvas, { layers, mode = "scroll", labelRoom = () => 0, onFrame }) {
+export function createStackModel(canvas, { layers, mode = "scroll", theme = "light", labelRoom = () => 0, onFrame }) {
+  const dark = theme === "dark";
   const gl = canvas.getContext("webgl2", { antialias: true, alpha: true, premultipliedAlpha: true });
   if (!gl) return null;
   let main, line, shadow;
@@ -339,10 +364,17 @@ export function createStackModel(canvas, { layers, mode = "scroll", labelRoom = 
     gl.bindVertexArray(null);
     return { vao, count, indexed: !!m.idx };
   };
+  const edgeCache = new Map();
+  const keyOf = (part) => (part.s === "cyl" ? `c${part.r}|${part.h}` : `b${part.w}|${part.h}|${part.d}|${part.r}`);
   const getMesh = (part) => {
-    const key = part.s === "cyl" ? `c${part.r}|${part.h}` : `b${part.w}|${part.h}|${part.d}|${part.r}`;
+    const key = keyOf(part);
     if (!meshCache.has(key)) meshCache.set(key, upload(part.s === "cyl" ? cylinder(part.r, part.h) : roundedBox(part.w, part.h, part.d, part.r)));
     return meshCache.get(key);
+  };
+  const getEdges = (part) => {
+    const key = keyOf(part);
+    if (!edgeCache.has(key)) edgeCache.set(key, upload({ pos: partEdges(part) }));
+    return edgeCache.get(key);
   };
 
   const plateMesh = upload(roundedBox(PLATE.w, PLATE.h, PLATE.d, PLATE.r, 6));
@@ -361,18 +393,24 @@ export function createStackModel(canvas, { layers, mode = "scroll", labelRoom = 
 
   const scene = layers.map((l) => {
     const parts = layerParts(l.kind);
-    parts.forEach((p) => (p.mesh = getMesh(p)));
+    parts.forEach((p) => {
+      p.mesh = getMesh(p);
+      p.edges = getEdges(p);
+    });
     const main = lin(l.color);
     return { parts, colors: [main, mix(main, [1, 1, 1], 0.72), mix(main, [0, 0, 0], 0.35), lin("#73c94a")], main };
   });
   const GHOST = lin("#e4e9ed"), GHOST_DARK = lin("#c9d2da");
-  const GLASS = lin("#eef3f6");
+  const GLASS = dark ? lin("#cfe0ee") : lin("#eef3f6");
+  const PLATE_LINE = dark ? lin("#8fb3d3") : lin("#9fb2c3");
   const PIPES = [[-PLATE.w / 2 + 0.32, PLATE.d / 2 - 0.32], [PLATE.w / 2 - 0.32, -PLATE.d / 2 + 0.32]];
 
   /* ---------- state ---------- */
   let target = 0, prog = 0, ptX = 0, ptY = 0, curX = 0, curY = 0;
   let visible = true, raf = 0, last = 0, time = 0, dead = false, cssW = 1, cssH = 1;
   const mixState = new Float32Array(N).fill(mode === "hero" ? 1 : 0);
+  const focus = new Float32Array(N); // explorer: 0..1 highlight per layer
+  let activeIdx = 0, yawNow = null;
   const anchors = layers.map(() => ({ x: 0, y: 0 }));
 
   const resize = () => {
@@ -404,10 +442,24 @@ export function createStackModel(canvas, { layers, mode = "scroll", labelRoom = 
 
     /* ----- story → parameters ----- */
     let open, active = -1, yaw, pitch;
+    const lift = new Float32Array(N);
     if (mode === "hero") {
-      open = 0.42 + Math.sin(time * 0.6) * 0.05;
-      yaw = -0.62 + Math.sin(time * 0.22) * 0.32 + curX * 0.18;
+      open = 0.5 + Math.sin(time * 0.6) * 0.06;
+      yaw = -0.62 + Math.sin(time * 0.2) * 0.38 + curX * 0.2;
       pitch = 0.5 - curY * 0.06;
+    } else if (mode === "explorer") {
+      open = 1;
+      active = activeIdx;
+      const kf = reduceMotion ? 1 : 1 - Math.exp(-dt * 7);
+      for (let i = 0; i < N; i++) {
+        focus[i] += ((i === activeIdx ? 1 : 0) - focus[i]) * kf;
+        mixState[i] = 0.4 + 0.6 * focus[i];
+        lift[i] = 0.16 * focus[i];
+      }
+      const want = -0.9 + activeIdx * 0.1;
+      yawNow = yawNow === null ? want : yawNow + (want - yawNow) * (reduceMotion ? 1 : 1 - Math.exp(-dt * 3));
+      yaw = yawNow + (reduceMotion ? 0 : Math.sin(time * 0.35) * 0.05) + curX * 0.08;
+      pitch = 0.46 - curY * 0.04;
     } else {
       open = smooth(0.04, 0.17, p) * (1 - smooth(0.88, 0.97, p)) * 0.85 + 0.15;
       active = STORY.active(p);
@@ -417,7 +469,7 @@ export function createStackModel(canvas, { layers, mode = "scroll", labelRoom = 
       pitch = 0.46 - curY * 0.04;
     }
     const gap = GAP_ASSEMBLED + (GAP_OPEN - GAP_ASSEMBLED) * open;
-    const plateY = (i) => (N - 1 - i) * gap; // layer 0 on top
+    const plateY = (i) => (N - 1 - i) * gap + lift[i]; // layer 0 on top
     const totalH = plateY(0) + 0.6;
 
     /* ----- camera ----- */
@@ -426,7 +478,7 @@ export function createStackModel(canvas, { layers, mode = "scroll", labelRoom = 
     const fovX = 2 * Math.atan(Math.tan(fovY / 2) * aspect);
     const room = labelRoom();
     const radius = 0.5 * Math.hypot(totalH, Math.hypot(PLATE.w, PLATE.d));
-    const dist = (radius / Math.sin(Math.min(fovY, fovX * (1 - room)) / 2)) * 1.0;
+    const dist = (radius / Math.sin(Math.min(fovY, fovX * (1 - room)) / 2)) * (mode === "hero" ? 1.1 : 1.0);
     const ty = totalH / 2 - 0.15;
     const eye = [Math.sin(yaw) * Math.cos(pitch) * dist, ty + Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist];
     const shift = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -room, 0, 0, 1]);
@@ -446,7 +498,7 @@ export function createStackModel(canvas, { layers, mode = "scroll", labelRoom = 
     gl.useProgram(shadow.p);
     gl.uniformMatrix4fv(shadow.u.uVP, false, vp);
     gl.uniform4f(shadow.u.uRect, -L[0] * 0.5, -L[2] * 0.5, PLATE.w / 2 + 0.9, PLATE.d / 2 + 0.8);
-    gl.uniform1f(shadow.u.uAlpha, 0.2 - open * 0.06);
+    gl.uniform1f(shadow.u.uAlpha, dark ? 0.35 : 0.2 - open * 0.06);
     gl.bindVertexArray(quad);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
 
@@ -469,8 +521,10 @@ export function createStackModel(canvas, { layers, mode = "scroll", labelRoom = 
       else gl.drawArrays(gl.TRIANGLES, 0, mesh.count);
     };
 
-    /* opaque: parts, pipes, pulses */
+    /* opaque: parts, pipes, pulses (pushed back slightly so outlines win the depth test) */
     gl.depthMask(true);
+    gl.enable(gl.POLYGON_OFFSET_FILL);
+    gl.polygonOffset(1, 1);
     for (let i = 0; i < N; i++) {
       const y0 = plateY(i) + PLATE.h;
       const s = scene[i];
@@ -507,13 +561,32 @@ export function createStackModel(canvas, { layers, mode = "scroll", labelRoom = 
       }
     }
 
+    gl.disable(gl.POLYGON_OFFSET_FILL);
+
+    /* part outlines */
+    gl.useProgram(line.p);
+    gl.uniformMatrix4fv(line.u.uVP, false, vp);
+    for (let i = 0; i < N; i++) {
+      const y0 = plateY(i) + PLATE.h;
+      const m = mixState[i];
+      for (const part of scene[i].parts) {
+        const base = mix(part.tone === 2 ? GHOST_DARK : GHOST, scene[i].colors[part.tone], m);
+        const c = mix(base, [0.02, 0.03, 0.05], 0.55).map((x) => Math.pow(x, 1 / 2.2));
+        gl.uniform4f(line.u.uColor, c[0], c[1], c[2], 0.55 + 0.25 * m);
+        gl.uniform3f(line.u.uOffset, part.x, y0 + part.y, part.z);
+        gl.bindVertexArray(part.edges.vao);
+        gl.drawArrays(gl.LINES, 0, part.edges.count);
+      }
+    }
+    gl.useProgram(main.p);
+
     /* glass plates: far to near, both faces, no depth write */
     gl.depthMask(false);
     const order = [...Array(N).keys()].sort((a, b) => Math.abs(eye[1] - plateY(b)) - Math.abs(eye[1] - plateY(a)));
     for (const i of order) {
       const isActive = i === active;
       const tint = isActive ? mix(GLASS, scene[i].main, 0.18) : GLASS;
-      draw(plateMesh, [0, plateY(i), 0], tint, { alpha: isActive ? 0.42 : 0.26, glass: 1, height: PLATE.h });
+      draw(plateMesh, [0, plateY(i), 0], tint, { alpha: isActive ? 0.42 : dark ? 0.18 : 0.26, glass: 1, height: PLATE.h });
     }
     // plate outlines
     gl.useProgram(line.p);
@@ -521,8 +594,8 @@ export function createStackModel(canvas, { layers, mode = "scroll", labelRoom = 
     gl.bindVertexArray(loopMesh.vao);
     for (let i = 0; i < N; i++) {
       const isActive = i === active;
-      const c = isActive ? scene[i].main : lin("#9fb2c3");
-      gl.uniform4f(line.u.uColor, ...c.map((x) => Math.pow(x, 1 / 2.2)), isActive ? 1 : 0.8);
+      const c = isActive ? scene[i].main : PLATE_LINE;
+      gl.uniform4f(line.u.uColor, ...c.map((x) => Math.pow(x, 1 / 2.2)), isActive ? 1 : dark ? 0.7 : 0.8);
       gl.uniform3fv(line.u.uOffset, [0, plateY(i) + PLATE.h + 0.002, 0]);
       gl.drawArrays(gl.LINE_LOOP, 0, loopMesh.count);
       gl.uniform3fv(line.u.uOffset, [0, plateY(i) - 0.002, 0]);
@@ -570,6 +643,10 @@ export function createStackModel(canvas, { layers, mode = "scroll", labelRoom = 
   return {
     setProgress(v) {
       target = clamp(v);
+      kick();
+    },
+    setActive(i) {
+      activeIdx = Math.max(0, Math.min(N - 1, i | 0));
       kick();
     },
     jump(v) {
