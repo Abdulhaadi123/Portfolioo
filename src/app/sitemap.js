@@ -1,4 +1,4 @@
-const SITE = "https://portfolio-react-two.vercel.app";
+const SITE = "https://portfolioo-beta-rouge.vercel.app";
 
 export default function sitemap() {
   return [{ url: `${SITE}/`, lastModified: new Date(), changeFrequency: "monthly", priority: 1 }];

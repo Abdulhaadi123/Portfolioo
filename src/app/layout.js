@@ -16,7 +16,7 @@ export const viewport = {
 };
 
 export const metadata = {
-  metadataBase: new URL("https://portfolio-react-two.vercel.app"),
+  metadataBase: new URL("https://portfolioo-beta-rouge.vercel.app"),
   title: "Abdul Hadi — Full-Stack & AI Developer",
   description,
   robots: { index: true, follow: true },
@@ -38,7 +38,7 @@ export const metadata = {
   openGraph: {
     title: "Abdul Hadi — Full-Stack & AI Developer",
     description,
-    url: "https://portfolio-react-two.vercel.app/",
+    url: "https://portfolioo-beta-rouge.vercel.app/",
     siteName: "Abdul Hadi Portfolio",
     locale: "en_US",
     type: "website",
@@ -55,7 +55,7 @@ const personJsonLd = {
   "@type": "Person",
   name: "Abdul Hadi",
   jobTitle: "Full-stack & AI developer",
-  url: "https://portfolio-react-two.vercel.app/",
+  url: "https://portfolioo-beta-rouge.vercel.app/",
   email: "mailto:abdulhadi86411@gmail.com",
   address: { "@type": "PostalAddress", addressLocality: "Multan", addressCountry: "PK" },
   sameAs: ["https://github.com/Abdulhaadi123", "https://www.linkedin.com/in/abdul-hadi-6b2162247/"],
