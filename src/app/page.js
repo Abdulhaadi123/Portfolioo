@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import StackStory from "@/components/StackStory";
 import Services from "@/components/Services";
 import Work from "@/components/Work";
+import Library from "@/components/Library";
 import Apps from "@/components/Apps";
 import Process from "@/components/Process";
 import About from "@/components/About";
@@ -20,6 +21,7 @@ export default function Home() {
         <StackStory />
         <Services />
         <Work />
+        <Library />
         <Apps />
         <Process />
         <About />

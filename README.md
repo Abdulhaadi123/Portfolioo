@@ -3,7 +3,7 @@
 A lead-generation portfolio for an independent full-stack & AI developer.
 
 **Page flow:** hero → 3D "product stack" (scroll story) → services → case studies with live screenshots →
-mobile apps (auto-scrolling carousel) → process → about → FAQ → qualifying contact form + WhatsApp.
+project library (21 client products, filterable, with detail pop-ups) → mobile apps (auto-scrolling carousel) → process → about → FAQ → qualifying contact form + WhatsApp.
 
 The 3D model (`src/lib/stack-model.js`, plain WebGL2, no three.js) is an exploded architectural view of a
 product in six glass layers: interface, API, AI, real-time, data and cloud. In the hero it turns slowly; in
@@ -32,7 +32,7 @@ npm start        # serve the production build
 ## Editing content
 
 All copy lives in **`src/data/portfolio.js`**: profile and contact links, the 3D stack layers, services, case studies,
-more work, apps, process, experience, toolbox, FAQ and the form's options. Entries marked `EDIT`
+project library, more work, apps, process, experience, toolbox, FAQ and the form's options. Entries marked `EDIT`
 describe business terms (process, FAQ answers); make sure they match how you work.
 
-Case-study screenshots live in `public/work/`, app screenshots in `public/projects/`.
+Case-study screenshots live in `public/work/`, project-library images in `public/library/`, app screenshots in `public/projects/`.
