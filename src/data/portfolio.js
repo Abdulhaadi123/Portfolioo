@@ -187,6 +187,23 @@ export const caseStudies = [
     h: 868,
     link: "https://blackpearlweb.vercel.app/en",
   },
+  {
+    id: "toytale",
+    title: "ToyTale",
+    client: "ToyTale",
+    sector: "E-commerce, Pakistan",
+    headline: "An online toy store for Pakistani parents: educational, STEM, Montessori and wooden toys, delivered nationwide with cash on delivery.",
+    did: [
+      "A catalogue of 20 categories, browsable by child's age from 0–12 months to 12+, plus curated collections and gift guides.",
+      "A playful storefront where a toy is dragged onto the cart chest, followed by a cash-on-delivery checkout.",
+      "Welcome and category promo codes, free delivery over Rs 5,000 and Tally, a built-in toy guide that helps parents choose.",
+    ],
+    stack: ["Next.js", "Tailwind CSS", "GSAP", "Cloudinary"],
+    image: "/work/toytale.webp",
+    w: 1390,
+    h: 868,
+    link: "https://toy-tale-ebon.vercel.app/",
+  },
 ];
 
 export const moreWork = [

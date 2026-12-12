@@ -58,6 +58,12 @@ const Meta = ({ c }) => (
 export default function Work() {
   const featured = caseStudies.slice(0, 2);
   const rest = caseStudies.slice(2);
+  // Three across when the cards fill complete rows; otherwise two across, so no card is left alone on the last row.
+  const threeAcross = rest.length % 3 === 0;
+  const restGrid = threeAcross ? "md:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-2";
+  const restSizes = threeAcross
+    ? "(min-width: 1024px) 380px, (min-width: 768px) 45vw, 100vw"
+    : "(min-width: 1280px) 560px, (min-width: 768px) 45vw, 100vw";
 
   return (
     <section id="work" className="section bg-mist">
@@ -65,7 +71,7 @@ export default function Work() {
         <SectionHeader
           eyebrow="Case studies"
           title="Products in production, built for real clients."
-          intro="A selection of live work across healthcare, sales, collectibles and construction."
+          intro="A selection of live work across healthcare, sales, collectibles, e-commerce and construction."
         />
 
         <div className="mt-14 space-y-6 lg:mt-16">
@@ -94,10 +100,10 @@ export default function Work() {
           ))}
         </div>
 
-        <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className={`mt-6 grid gap-6 ${restGrid}`}>
           {rest.map((c) => (
             <article key={c.id} className="card card-hover reveal flex flex-col p-5 sm:p-6">
-              <Shot c={c} sizes="(min-width: 1024px) 380px, (min-width: 768px) 45vw, 100vw" />
+              <Shot c={c} sizes={restSizes} />
               <div className="flex flex-1 flex-col px-1 pt-6">
                 <Meta c={c} />
                 <h3 className="mt-3 text-2xl font-semibold tracking-[-0.02em]">{c.title}</h3>
