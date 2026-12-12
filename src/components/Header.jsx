@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { navLinks, profile } from "@/data/portfolio";
 
-export default function Header() {
+/** `base` is "/" on inner pages so section links lead back to the home page. */
+export default function Header({ base = "" }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -33,7 +34,7 @@ export default function Header() {
       }`}
     >
       <nav aria-label="Primary" className="container-x flex h-[72px] items-center gap-10">
-        <a href="#top" className="mr-auto flex items-center gap-3">
+        <a href={base || "#top"} className="mr-auto flex items-center gap-3">
           <span className="grid size-9 place-items-center rounded-[10px] bg-navy font-display text-[13px] font-bold text-white">
             AH
           </span>
@@ -46,7 +47,7 @@ export default function Header() {
         <ul className="hidden items-center gap-8 lg:flex">
           {navLinks.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="text-[15px] font-medium text-ink-2 transition-colors hover:text-navy">
+              <a href={base + l.href} className="text-[15px] font-medium text-ink-2 transition-colors hover:text-navy">
                 {l.label}
               </a>
             </li>
@@ -79,7 +80,7 @@ export default function Header() {
         <ul className="container-x pt-4">
           {[...navLinks, { label: "Contact", href: "#contact" }].map((l) => (
             <li key={l.href} className="border-b border-rule">
-              <a href={l.href} onClick={() => setOpen(false)} className="block py-4 font-display text-2xl font-semibold tracking-[-0.02em]">
+              <a href={l.href === "#contact" ? l.href : base + l.href} onClick={() => setOpen(false)} className="block py-4 font-display text-2xl font-semibold tracking-[-0.02em]">
                 {l.label}
               </a>
             </li>

@@ -1,7 +1,7 @@
 import { navLinks, profile } from "@/data/portfolio";
 import LocalTime from "@/components/LocalTime";
 
-export default function Footer() {
+export default function Footer({ base = "" }) {
   const year = new Date().getFullYear();
   return (
     <footer className="bg-night pb-24 text-white lg:pb-0">
@@ -23,7 +23,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-2.5">
             {[...navLinks, { label: "Contact", href: "#contact" }].map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="text-white/75 transition-colors hover:text-white">
+                <a href={l.href === "#contact" ? l.href : base + l.href} className="text-white/75 transition-colors hover:text-white">
                   {l.label}
                 </a>
               </li>

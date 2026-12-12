@@ -119,6 +119,34 @@ export const caseStudies = [
     w: 1390,
     h: 868,
     link: "https://cordialhealthpc.com/",
+    industry: "Healthcare / Psychiatric care",
+    services: ["Web development", "AI integration", "Backend & APIs"],
+    stats: [
+      { value: "3", label: "Automated steps: notes, billing codes and compliance audit" },
+      { value: "2", label: "Coding systems covered: CPT and ICD-10" },
+    ],
+    overview:
+      "Cordial Health is a psychiatric care provider that works with nursing homes, assisted living communities and hospitals nationwide, providing psychiatric care, clinical support and operational coordination. The project covered two things: the public website that explains the service to facility partners, and an AI clinical platform that takes documentation and coding off the clinician's plate.",
+    challenges: [
+      { title: "Documentation after every visit", text: "Each psychiatric session has to end with a complete, structured clinical note. Writing these up by hand takes time that would otherwise go to patients." },
+      { title: "Coding by hand", text: "Every note must be matched to the right CPT and ICD-10 codes. Searching long guideline documents for them is slow and easy to get wrong." },
+      { title: "Compliance found too late", text: "Notes that miss CMS documentation requirements put billing and audits at risk, and the gaps are usually discovered after the visit, when they are harder to fix." },
+      { title: "Explaining the service to facilities", text: "Nursing homes, assisted living communities and hospitals need a clear, credible website that shows how Cordial fits into a facility's daily routine." },
+    ],
+    solutions: [
+      { title: "Speech to structured notes", text: "Recorded sessions are transcribed with Deepgram and turned into structured clinical notes, so the clinician reviews a draft instead of writing from scratch." },
+      { title: "Code suggestions from the guidelines", text: "A LangChain and Qdrant retrieval pipeline searches the CPT and ICD-10 coding guidelines and suggests codes for each note, grounded in the source text." },
+      { title: "An audit before sign-off", text: "Every note is checked automatically against CMS documentation rules, so missing elements are flagged while the clinician can still fix them." },
+      { title: "A website built for facility partners", text: "A React site that presents the services to nursing homes, assisted living and hospitals, with a direct 'Discuss a Partnership' call to action." },
+    ],
+    outcomes: [
+      { title: "One flow from session to sign-off", text: "Transcription, notes, code suggestions and the compliance check run as one connected workflow." },
+      { title: "Codes traceable to the guidelines", text: "Suggestions come from retrieval over the actual coding guidelines, so each one can be checked against its source." },
+      { title: "Gaps caught at the point of care", text: "Documentation issues surface during sign-off rather than at audit time." },
+      { title: "Live in production", text: "The website is live at cordialhealthpc.com." },
+    ],
+    closing:
+      "The platform is built so clinicians review and sign notes rather than type them, and so coding and compliance checks happen as part of the note instead of after it.",
   },
   {
     id: "woodward",
@@ -136,6 +164,34 @@ export const caseStudies = [
     w: 1390,
     h: 868,
     link: "https://www.outboundprospecting.ai/",
+    industry: "Sales training / SaaS",
+    services: ["SaaS development", "AI integration", "Payments & billing"],
+    stats: [
+      { value: "3", label: "Role-based dashboards: admin, coach and rep" },
+      { value: "7 days", label: "Free trial before a Stripe subscription starts" },
+    ],
+    overview:
+      "Woodward Strategies teaches a specific sales methodology. Its platform lets sales reps rehearse live voice conversations with an AI, get instant feedback and work from custom scripts built on the Woodward method. The product was built in Next.js and TypeScript, with separate dashboards for admins, coaches and reps.",
+    challenges: [
+      { title: "Practice that costs real deals", text: "Reps usually rehearse on live prospects or in awkward role-plays with colleagues. Mistakes cost opportunities, and the feedback is inconsistent." },
+      { title: "Coaching doesn't scale", text: "A coach can only listen to so many calls. Giving every rep timely, consistent feedback across a whole team is hard." },
+      { title: "A method stuck in documents", text: "A sales method is learned by doing. A playbook in a document doesn't let reps practise the actual conversation." },
+      { title: "Turning training into a product", text: "The method had to be sold as a subscription, with different views and permissions for admins, coaches and reps." },
+    ],
+    solutions: [
+      { title: "AI role-play calls", text: "Reps hold live voice conversations with an AI prospect and receive instant feedback on how they did." },
+      { title: "Playbooks and custom scripts", text: "Playbooks based on the Woodward method give each rehearsal a structure, and custom scripts let a team practise its own conversations." },
+      { title: "Three dashboards, one product", text: "Separate admin, coach and rep dashboards, built in Next.js and TypeScript with React Query keeping the data in step." },
+      { title: "Subscriptions and analytics", text: "Stripe subscriptions with a free trial, plus performance analytics for coaches." },
+    ],
+    outcomes: [
+      { title: "Practice on demand", text: "Reps can rehearse a conversation any time, without booking a coach." },
+      { title: "Feedback after every rehearsal", text: "Instant feedback replaces waiting for a coach to review a call." },
+      { title: "Visibility for coaches", text: "Analytics give coaches a view of performance across their reps." },
+      { title: "Self-serve sign-up", text: "A free trial and Stripe subscriptions let new teams get started on their own." },
+    ],
+    closing:
+      "The Woodward method now lives inside the practice itself: reps rehearse it, coaches track it and teams can subscribe to it.",
   },
   {
     id: "voice",
@@ -153,6 +209,34 @@ export const caseStudies = [
     w: 1390,
     h: 868,
     link: "https://ai-call-system.netlify.app/",
+    industry: "Sales automation / Voice AI",
+    services: ["AI voice agents", "Real-time backend", "Multi-tenant SaaS"],
+    stats: [
+      { value: "Live", label: "Two-way audio between Twilio and the OpenAI Realtime API" },
+      { value: "Multi-tenant", label: "Each customer's contacts and results kept separate" },
+    ],
+    overview:
+      "AI Call System is an outbound calling platform. A user uploads a contact list, defines the script and launches a campaign, and an AI voice agent makes the calls and reports back with real-time call status and lead outcomes.",
+    challenges: [
+      { title: "Calling lists by hand", text: "Outbound campaigns mean placing, tracking and following up on hundreds of calls. Doing it by hand caps how many people a team can reach." },
+      { title: "Bots that sound like bots", text: "Natural conversation needs low-latency, two-way audio between the phone network and an AI model. Slow or scripted replies lose the person on the line." },
+      { title: "No view of the campaign", text: "Teams need to know which calls connected and which leads are worth a follow-up while the campaign is still running." },
+      { title: "Many customers, one platform", text: "Every customer's contacts, scripts and results have to stay separate from everyone else's." },
+    ],
+    solutions: [
+      { title: "A live audio bridge", text: "Audio streams between Twilio Media Streams and the OpenAI Realtime API over WebSockets, so the agent can listen and answer in real time." },
+      { title: "Campaigns from one upload", text: "Upload the contacts, define the script and schedule the campaign. The agent works through the list." },
+      { title: "Real-time status and lead outcomes", text: "Call status updates as calls happen, and every call ends with a recorded lead outcome." },
+      { title: "Multi-tenant by design", text: "A multi-tenant architecture keeps each customer's data separate, and an AI-generated summary is produced for every call." },
+    ],
+    outcomes: [
+      { title: "One file to a running campaign", text: "A contact list and a script are all a user needs to launch." },
+      { title: "Calls that hold a conversation", text: "Streaming audio lets the agent respond in real time rather than in scripted turns." },
+      { title: "Results as calls happen", text: "Status and lead outcomes update live, with a summary of every call afterwards." },
+      { title: "Ready for many customers", text: "The multi-tenant design supports separate accounts on a single deployment." },
+    ],
+    closing:
+      "Outbound calling stops being a manual task: a team configures a campaign once and monitors it as it runs.",
   },
   {
     id: "precision",
@@ -169,6 +253,33 @@ export const caseStudies = [
     w: 1390,
     h: 868,
     link: "https://www.precisiongrading.co.uk/",
+    industry: "Collectibles / Grading services",
+    services: ["Web development", "Backend & APIs", "AI-assisted workflow"],
+    stats: [
+      { value: "3", label: "Customer flows: card submission, pricing and population report" },
+    ],
+    overview:
+      "Precision Grading is a UK card-grading service for collectors, offering AI-assisted grading from submission to certified result. The work covered the React front end collectors use to submit cards, check pricing and browse the population report, and the Express API and MongoDB data model that run the grading workflow behind it.",
+    challenges: [
+      { title: "A submission process with many details", text: "Sending cards for grading means describing each card, choosing a service and paying. Without a guided flow, details get missed." },
+      { title: "Pricing collectors can trust", text: "Collectors want to know what grading will cost before they send anything." },
+      { title: "Transparency about results", text: "A grade is only worth something if collectors trust it. They want certified results and a way to see how graded cards are distributed." },
+      { title: "A workflow behind the scenes", text: "Every submission has to move through grading to a certified result, and the data behind it must be secure and consistent." },
+    ],
+    solutions: [
+      { title: "A guided submission flow", text: "A React front end walks collectors through submitting their cards." },
+      { title: "Clear pricing", text: "Pricing is presented up front, so collectors know the cost before they commit." },
+      { title: "A population report", text: "A population report gives collectors visibility into graded cards." },
+      { title: "A secure API and data model", text: "An Express API and MongoDB data model sit behind the grading workflow, from submission to certified result." },
+    ],
+    outcomes: [
+      { title: "Submission to certificate, online", text: "Collectors can go from submitting cards to a certified result through one site." },
+      { title: "The information to decide", text: "Pricing and a population report give collectors what they need before and after grading." },
+      { title: "A consistent record", text: "A structured API and data model give the grading team one record of every submission." },
+      { title: "Live in production", text: "The site is live at precisiongrading.co.uk." },
+    ],
+    closing:
+      "Collectors get one place to submit, price and follow their cards, and the grading team gets a consistent system behind it.",
   },
   {
     id: "blackpearls",
@@ -186,6 +297,34 @@ export const caseStudies = [
     w: 1390,
     h: 868,
     link: "https://blackpearlweb.vercel.app/en",
+    industry: "Construction / MEP contracting",
+    services: ["Website development", "Bilingual (EN / AR)", "3D & WebGL"],
+    stats: [
+      { value: "2", label: "Languages: English and Arabic, with full right-to-left layout" },
+      { value: "7", label: "Trades explained by a scroll-driven 3D building" },
+    ],
+    overview:
+      "Black Pearls MEP is a contracting business based in Jeddah, Saudi Arabia, providing mechanical, electrical, plumbing, fire protection, civil and finishing, industrial and maintenance services for commercial, hospitality, retail, industrial, infrastructure and residential projects across the Kingdom. The brief was a website that presents seven separate trades as one integrated offer, in English and Arabic.",
+    challenges: [
+      { title: "Seven trades read as a flat list", text: "Mechanical and HVAC, electrical and ELV, plumbing, fire protection, civil and fit-out, swimming pools, and industrial and maintenance. As a plain list of services, the integrated offer gets lost." },
+      { title: "Two languages, two reading directions", text: "Clients in the Kingdom read Arabic and English. Arabic needs a proper right-to-left layout, not a mirrored copy of the English site." },
+      { title: "Buyers want proof before a call", text: "Contract decisions in construction rest on references. Visitors want to see real projects, sectors and capabilities before they get in touch." },
+      { title: "Visits have to become enquiries", text: "For a contractor, the website's job is to start conversations about projects." },
+    ],
+    solutions: [
+      { title: "A scroll-driven 3D building", text: "A 3D model of a building where each floor reveals a trade: HVAC, plumbing, electrical and more, so visitors see how the work fits together." },
+      { title: "English and Arabic, built together", text: "Full English and Arabic versions, with right-to-left layout throughout." },
+      { title: "Pages that answer buyer questions", text: "A page for each of the seven service divisions, plus project, industry and maintenance pages and named project references." },
+      { title: "A clear route to enquiry", text: "'Discuss a Project' and 'Contact Us' actions are placed where visitors are making decisions." },
+    ],
+    outcomes: [
+      { value: "7", title: "Service divisions", text: "Presented as single trades or as one coordinated package." },
+      { value: "6", title: "Sectors served", text: "Commercial, hospitality, retail, industrial, infrastructure and residential." },
+      { value: "19", title: "Project references", text: "Named references listed in the portfolio section of the site." },
+      { value: "2", title: "Languages", text: "English and Arabic, each with its own layout direction." },
+    ],
+    closing:
+      "The site gives Black Pearls an integrated story to tell: seven trades, planned together and installed together, in the languages their clients read.",
   },
   {
     id: "toytale",
@@ -203,6 +342,35 @@ export const caseStudies = [
     w: 1390,
     h: 868,
     link: "https://toy-tale-ebon.vercel.app/",
+    industry: "Retail / E-commerce",
+    services: ["E-commerce development", "Interactive front end", "Brand experience"],
+    stats: [
+      { value: "20", label: "Categories, from baby toys to board games" },
+      { value: "6", label: "Age groups to shop by, from 0–12 months to 12+" },
+    ],
+    overview:
+      "ToyTale is an online toy store in Pakistan for educational, STEM, Montessori and wooden toys, from a baby's first rattle to a teenager's first robot. The goal was a store that feels different from a typical marketplace, makes it easy to find the right toy for a child's age, and is clear about payment, delivery and returns.",
+    challenges: [
+      { title: "Too many toys, no guidance", text: "Parents rarely shop by product name. They know the child's age and what they want to spend, and a long product list helps with neither." },
+      { title: "Looking like every other store", text: "Marketplace-style listings are interchangeable. ToyTale needed a personality that matches its idea that a toy is the first line of a story." },
+      { title: "Terms parents want up front", text: "Parents want to know how they will pay, what delivery costs and whether they can return a toy before they order." },
+      { title: "Choosing without a shop assistant", text: "In a physical shop, someone helps a parent choose. Online, that help has to be built in." },
+    ],
+    solutions: [
+      { title: "An age-first catalogue", text: "Twenty categories and six age groups, from 0–12 months to 12+, plus curated collections and gift guides." },
+      { title: "A playful cart", text: "Toys are dragged onto the cart chest, and checkout is by cash on delivery." },
+      { title: "Tally, the toy guide", text: "A chat guide that asks who the toy is for and what the budget is, then suggests a few that fit." },
+      { title: "Offers and delivery rules built in", text: "Welcome and STEM promo codes, and free delivery over Rs 5,000 applied automatically in the cart." },
+      { title: "A store with a story", text: "An About page with an interactive story mode, and an optional 3D version of the home page." },
+    ],
+    outcomes: [
+      { value: "20", title: "Categories", text: "From baby and toddler toys to board games and STEM." },
+      { value: "6", title: "Age groups", text: "Shop by age, from 0–12 months to 12+." },
+      { title: "Terms visible on the page", text: "Cash on delivery, free delivery over Rs 5,000 and 7-day returns on unused toys are shown on the store itself." },
+      { title: "Live storefront", text: "The store is live at toy-tale-ebon.vercel.app." },
+    ],
+    closing:
+      "ToyTale lets parents shop by the child rather than by the catalogue, in a store with a clear point of view.",
   },
 ];
 
