@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Download } from "lucide-react";
 import { facts, industries, principles, profile, proof, toolboxGroups } from "@/data/portfolio";
 import SectionHeader from "@/components/ui/SectionHeader";
 
@@ -15,15 +14,9 @@ export function AboutCard() {
           </div>
         ))}
       </dl>
-      {profile.cv ? (
-        <a href={profile.cv} download className="btn btn-outline mt-8 w-full">
-          <Download size={17} /> Download CV
-        </a>
-      ) : (
-        <Link href="/consultation" className="btn btn-outline mt-8 w-full">
-          Book a free consultation
-        </Link>
-      )}
+      <Link href="/consultation" className="btn btn-outline mt-8 w-full">
+        Book a free consultation
+      </Link>
     </aside>
   );
 }

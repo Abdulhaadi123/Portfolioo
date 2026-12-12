@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
-import { caseStudies, moreWork, profile } from "@/data/portfolio";
+import { caseStudies, profile } from "@/data/portfolio";
 import SectionHeader from "@/components/ui/SectionHeader";
 import BrowserShot from "@/components/ui/BrowserShot";
 
@@ -152,27 +152,6 @@ export default function Work({ compact = false, showHeader = true }) {
               Start a project
             </Link>
           </div>
-        </div>
-
-        <div className="card reveal mt-6 p-2 sm:p-3">
-          <p className="label px-4 pb-2 pt-4 sm:px-5">Additional projects</p>
-          <ul>
-            {moreWork.map((m) => (
-              <li key={m.title} className="border-t border-rule first:border-t-0">
-                <a
-                  href={m.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group grid gap-1 rounded-xl px-4 py-4 transition-colors hover:bg-mist sm:grid-cols-12 sm:items-center sm:gap-6 sm:px-5"
-                >
-                  <span className="text-lg font-semibold sm:col-span-3">{m.title}</span>
-                  <span className="text-muted sm:col-span-5">{m.note}</span>
-                  <span className="text-sm text-faint sm:col-span-3">{m.stack}</span>
-                  <ArrowUpRight size={18} className="hidden justify-self-end text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:block" />
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>

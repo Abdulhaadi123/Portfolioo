@@ -190,7 +190,6 @@ export const servicePages = {
       { q: "Do you document the APIs you build?", a: "Yes. Documented endpoints are part of the work, so your team can build on them without needing me." },
       { q: "Can you work with our existing database?", a: "Yes. I begin by reviewing what is there, then agree what to keep, change or migrate." },
       { q: "Do you set up staging and production?", a: "Yes. Separate environments are standard, so every release is reviewed before it reaches users." },
-      { q: "Is there an open-source example I can look at?", a: "Yes. Companion is an open-source backend for an AI companion app, on my GitHub profile." },
     ],
   },
 

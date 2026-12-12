@@ -55,7 +55,7 @@ const sections = [
   {
     title: "Other websites",
     body: [
-      "This site links to client websites, app stores, LinkedIn and GitHub. Those services have their own privacy practices, which I do not control.",
+      "This site links to client websites, app stores and LinkedIn. Those services have their own privacy practices, which I do not control.",
     ],
   },
 ];

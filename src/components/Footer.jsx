@@ -54,7 +54,6 @@ export default function Footer() {
             <li><a href={`mailto:${profile.email}`} className={`break-all ${link}`}>{profile.email}</a></li>
             <li><Link href="/consultation" className={link}>Free consultation</Link></li>
             <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className={link}>LinkedIn</a></li>
-            <li><a href={profile.github} target="_blank" rel="noopener noreferrer" className={link}>GitHub</a></li>
           </ul>
         </div>
       </div>

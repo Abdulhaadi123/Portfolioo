@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CalendarCheck, Check, Copy, Github, Linkedin, Mail, Video } from "lucide-react";
+import { ArrowRight, CalendarCheck, Check, Copy, Linkedin, Mail, Video } from "lucide-react";
 import { toast } from "sonner";
 import { track } from "@vercel/analytics";
 import { budgets, consultation, discussOptions, profile, projectTypes, timelines } from "@/data/portfolio";
@@ -110,7 +110,6 @@ export default function Contact({ variant = "project", topic, kind = "case study
     { Icon: Mail, label: "Email", value: profile.email, href: `mailto:${profile.email}` },
     ...(isMeeting ? [] : [{ Icon: Video, label: "Free consultation", value: "One hour, no obligation", href: "/consultation" }]),
     { Icon: Linkedin, label: "LinkedIn", value: "Abdul Hadi", href: profile.linkedin },
-    { Icon: Github, label: "GitHub", value: "Abdulhaadi123", href: profile.github },
   ];
 
   const heading = isMeeting ? "Request your free consultation." : "Let’s talk about your project.";

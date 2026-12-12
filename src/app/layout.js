@@ -44,7 +44,7 @@ export const metadata = {
     "AI camera systems",
     "OpenCV developer",
   ],
-  authors: [{ name: "Abdul Hadi", url: "https://github.com/Abdulhaadi123" }],
+  authors: [{ name: "Abdul Hadi", url: SITE_URL }],
   creator: "Abdul Hadi",
   alternates: { canonical: "/" },
   openGraph: {
@@ -70,7 +70,7 @@ const personJsonLd = {
   url: `${SITE_URL}/`,
   email: `mailto:${profile.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Multan", addressCountry: "PK" },
-  sameAs: ["https://github.com/Abdulhaadi123", "https://www.linkedin.com/in/abdul-hadi-6b2162247/"],
+  sameAs: [profile.linkedin],
 };
 
 const websiteJsonLd = {
@@ -87,7 +87,7 @@ const serviceJsonLd = {
   name: "Abdul Hadi: AI, computer vision & full-stack development",
   url: `${SITE_URL}/`,
   email: profile.email,
-  sameAs: [profile.github, profile.linkedin],
+  sameAs: [profile.linkedin],
   founder: { "@type": "Person", name: profile.name },
   address: { "@type": "PostalAddress", addressLocality: "Multan", addressCountry: "PK" },
   areaServed: ["United Kingdom", "Saudi Arabia", "United Arab Emirates", "Australia"],

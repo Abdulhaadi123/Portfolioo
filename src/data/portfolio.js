@@ -11,11 +11,7 @@ export const profile = {
   // The public business address. info@ is an alias on the abdulhaditech.com domain (hosted with Hostinger).
   email: "info@abdulhaditech.com",
   domain: "abdulhaditech.com",
-  github: "https://github.com/Abdulhaadi123",
   linkedin: "https://www.linkedin.com/in/abdul-hadi-6b2162247/",
-  // EDIT: the CV download is hidden while this is empty. The PDF in public/ still lists the old employers, the phone
-  // number and "3+ years", so replace it with an updated file first, then set this back to "/Abdul-Hadi-CV.pdf".
-  cv: "",
   // EDIT: paste a Calendly / Cal.com link here to let visitors pick a time for the free consultation themselves.
   booking: "",
   replyTime: "within 24 hours",
@@ -395,10 +391,6 @@ export const caseStudies = [
     closing:
       "ToyTale lets parents shop by the child rather than by the catalogue, in a store with a clear point of view.",
   },
-];
-
-export const moreWork = [
-  { title: "Companion", note: "Open-source backend for an AI companion app", stack: "Node · TypeScript · FCM", link: "https://github.com/Abdulhaadi123/companion-backend" },
 ];
 
 // Product library: work shown without public links (client products, internal tools and apps).
