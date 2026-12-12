@@ -1,5 +1,6 @@
 // All site content lives here. Components only render it.
 // Anything marked "EDIT" is a business detail worth double-checking before you share the site.
+import { showDrafts } from "@/lib/drafts";
 
 export const profile = {
   name: "Abdul Hadi",
@@ -121,7 +122,7 @@ export const services = [
   },
 ];
 
-export const caseStudies = [
+const allCaseStudies = [
   {
     id: "cordial",
     title: "Cordial Health",
@@ -391,7 +392,74 @@ export const caseStudies = [
     closing:
       "ToyTale lets parents shop by the child rather than by the catalogue, in a store with a clear point of view.",
   },
+  {
+    // DRAFT: hidden from the public site (no page, no card, no sitemap entry) until you publish it.
+    // To publish:
+    //  1. Build the project. "What I built" is the build plan, so change it to match what you actually build.
+    //  2. Run it on parts it has not seen and replace every "EDIT:" value below with a real, measured number.
+    //  3. Optional but better: replace /work/defect-inspection.webp with real screenshots or result images.
+    //  4. Delete the line `draft: true`. The build fails if "EDIT:" text is left in a published case study.
+    // To preview the draft before publishing, build with NEXT_PUBLIC_SHOW_DRAFTS=1.
+    id: "defect-inspection",
+    draft: true,
+    title: "Defect Inspection",
+    client: "Self-initiated project",
+    sector: "Manufacturing",
+    headline: "A computer vision system that checks every part on the line for scratches, dents, cracks and chips, and flags the ones that fail.",
+    did: [
+      "Image pipeline in Python and OpenCV that finds each part, aligns it and compares it with a reference of a good part.",
+      "Classification of scratches, dents, cracks and chips, with a pass or fail decision for every part.",
+      "FastAPI service and React dashboard that show each result with its annotated image.",
+    ],
+    stack: ["Python", "OpenCV", "PyTorch", "FastAPI", "React"], // EDIT: keep only the tools you really use
+    image: "/work/defect-inspection.webp",
+    w: 1600,
+    h: 1000,
+    imageAlt: "Diagram of the inspection pipeline: capture, locate and align, compare, find and classify, then decide and record.",
+    link: "",
+    industry: "Manufacturing / Quality control",
+    services: ["Computer vision", "Backend & APIs", "Dashboard"],
+    stats: [
+      { value: "EDIT: 00%", label: "of defective parts caught, measured on parts the system had not seen" },
+      { value: "EDIT: 0%", label: "of good parts wrongly rejected" },
+      { value: "EDIT: 000 ms", label: "to inspect one part" },
+    ],
+    overview:
+      "Defect Inspection is a self-initiated project, not built for a client. It shows how a computer vision system can take over a repetitive quality check: looking at every machined part as it passes a camera, finding scratches, dents, cracks and chips, and deciding whether the part passes. It covers the whole chain: the image pipeline, the models, the service that runs them and the dashboard a line team would use.",
+    challenges: [
+      { title: "Checking by eye does not scale", text: "People inspecting parts get tired, and two inspectors rarely agree on a borderline scratch. Defects slip through late in a shift." },
+      { title: "Defects look very different", text: "A hairline crack, a shallow dent and a chipped edge have little in common, so a single rule does not catch them all." },
+      { title: "Conditions keep changing", text: "Parts sit slightly differently each time and lighting drifts through the day. A system that only works under perfect conditions is no use on a real line." },
+      { title: "Both mistakes cost money", text: "Missing a bad part ships a defect. Rejecting good parts wastes material and time. The system has to be tuned for both, and proven on parts it has not seen." },
+    ],
+    solutions: [
+      { title: "Find and align every part", text: "Each image is searched for the part, which is centred and aligned to a reference, so small shifts in position and lighting do not matter." },
+      { title: "Compare with a good part", text: "A reference built from defect-free parts shows what normal looks like at every pixel. Anything that differs by more than the normal variation is marked." },
+      { title: "Tell defects from harmless marks", text: "Marked areas are measured and classified as scratch, dent, crack or chip. Dust and light reflections are filtered out so they do not cause false rejects." },
+      { title: "Tune on one set, test on another", text: "Thresholds are chosen on a validation set. The results reported here come from a separate test set the system had never seen." },
+      { title: "Decide, record and show", text: "Each part gets a pass or fail and an annotated image. A FastAPI service stores every result and a React dashboard shows them to the line team." },
+    ],
+    outcomes: [
+      { value: "EDIT: 00%", title: "Defective parts caught", text: "EDIT: detection rate on N test parts, and the split by defect type (scratch, dent, crack, chip)." },
+      { value: "EDIT: 0%", title: "Good parts kept moving", text: "EDIT: false-reject rate on the same test set." },
+      { value: "EDIT: 000 ms", title: "Fast enough for the line", text: "EDIT: time to inspect one part, and the hardware it was measured on." },
+      { title: "A record of every inspection", text: "Every result is stored with its annotated image, so any decision can be reviewed later." },
+    ],
+    closing:
+      "EDIT: one sentence with your real result, for example what share of defects it caught and how many good parts it kept moving.",
+  },
+
 ];
+
+// Drafts stay off the public site: no page, no card, no sitemap entry. Build with NEXT_PUBLIC_SHOW_DRAFTS=1 to preview them.
+export const caseStudies = allCaseStudies.filter((c) => showDrafts || !c.draft);
+
+// A published case study must not carry unfinished "EDIT:" placeholders.
+for (const c of caseStudies) {
+  if (!c.draft && JSON.stringify(c).includes("EDIT:")) {
+    throw new Error(`Case study "${c.id}" still has "EDIT:" placeholders. Fill them in with real values, or keep draft: true.`);
+  }
+}
 
 // Product library: work shown without public links (client products, internal tools and apps).
 // type: "web" | "mobile". Images live in public/library/.

@@ -146,7 +146,7 @@ export const servicePages = {
       { title: "Deployment that fits", text: "On your premises or in the cloud, chosen for privacy, speed and cost." },
     ],
     stack: ["Python", "OpenCV", "PyTorch", "OCR", "FastAPI", "React", "Node.js"],
-    work: [],
+    work: ["defect-inspection"], // hidden until that case study is published
     showExamples: true,
     topic: "computer vision",
     faqs: [

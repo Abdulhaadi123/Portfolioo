@@ -22,6 +22,12 @@ function Hero({ c }) {
           <ArrowLeft size={15} /> All case studies
         </Link>
 
+        {c.draft && (
+          <p className="mt-6 rounded-xl bg-amber-100 px-4 py-3 text-sm font-medium text-amber-900">
+            Draft preview. This case study is hidden from the public site until it is published.
+          </p>
+        )}
+
         <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
           <div className="lg:col-span-7">
             <p className="eyebrow">Case study · {c.industry}</p>
@@ -33,10 +39,12 @@ function Hero({ c }) {
               ))}
             </ul>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={c.link} target="_blank" rel="noopener noreferrer" className="btn">
-                Visit live site <ArrowUpRight size={17} />
-              </a>
-              <a href="#contact" className="btn btn-outline">
+              {c.link && (
+                <a href={c.link} target="_blank" rel="noopener noreferrer" className="btn">
+                  Visit live site <ArrowUpRight size={17} />
+                </a>
+              )}
+              <a href="#contact" className={c.link ? "btn btn-outline" : "btn"}>
                 Start a similar project
               </a>
             </div>
@@ -109,14 +117,16 @@ function Body({ c }) {
                 <dt className="label">Services</dt>
                 <dd className="mt-1.5 font-medium">{c.services.join(", ")}</dd>
               </div>
-              <div>
-                <dt className="label">Live site</dt>
-                <dd className="mt-1.5">
-                  <a href={c.link} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1.5 font-medium">
-                    {hostOf(c.link)} <ArrowUpRight size={15} />
-                  </a>
-                </dd>
-              </div>
+              {c.link && (
+                <div>
+                  <dt className="label">Live site</dt>
+                  <dd className="mt-1.5">
+                    <a href={c.link} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1.5 font-medium">
+                      {hostOf(c.link)} <ArrowUpRight size={15} />
+                    </a>
+                  </dd>
+                </div>
+              )}
               <div className="sm:col-span-2">
                 <dt className="label">Built with</dt>
                 <dd className="mt-2.5 flex flex-wrap gap-2">

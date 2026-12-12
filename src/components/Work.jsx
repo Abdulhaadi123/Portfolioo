@@ -23,9 +23,11 @@ const Links = ({ c, className = "" }) => (
     <Link href={`/work/${c.id}`} aria-label={`Read the case study: ${c.title}`} className="link inline-flex items-center gap-1.5">
       Read the case study <ArrowRight size={16} />
     </Link>
-    <a href={c.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[15px] font-medium text-muted transition-colors hover:text-navy">
-      Visit live site <ArrowUpRight size={15} />
-    </a>
+    {c.link && (
+      <a href={c.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[15px] font-medium text-muted transition-colors hover:text-navy">
+        Visit live site <ArrowUpRight size={15} />
+      </a>
+    )}
   </div>
 );
 

@@ -9,22 +9,25 @@ export const hostOf = (url) => new URL(url).hostname.replace(/^www\./, "");
  * Decorative twin of a text link, so a linked shot is hidden from assistive tech.
  */
 export default function BrowserShot({ c, sizes, href, external = false, priority = false }) {
+  // a project without a live website (c.link is empty) gets the image without the browser bar
   const frame = (
     <div className="overflow-hidden rounded-2xl bg-white shadow-[inset_0_0_0_1px_var(--color-rule),var(--shadow-soft)] transition-shadow duration-500 group-hover:shadow-[inset_0_0_0_1px_var(--color-rule-2),var(--shadow-lift)]">
-      <div className="flex items-center gap-3 border-b border-rule bg-mist/70 px-4 py-2.5">
-        <span className="flex gap-1.5">
-          <span className="size-2.5 rounded-full bg-rule-2" />
-          <span className="size-2.5 rounded-full bg-rule-2" />
-          <span className="size-2.5 rounded-full bg-rule-2" />
-        </span>
-        <span className="mx-auto truncate rounded-md bg-white px-3 py-0.5 text-xs text-muted shadow-[inset_0_0_0_1px_var(--color-rule)]">
-          {hostOf(c.link)}
-        </span>
-        <span className="w-[42px]" />
-      </div>
+      {c.link && (
+        <div className="flex items-center gap-3 border-b border-rule bg-mist/70 px-4 py-2.5">
+          <span className="flex gap-1.5">
+            <span className="size-2.5 rounded-full bg-rule-2" />
+            <span className="size-2.5 rounded-full bg-rule-2" />
+            <span className="size-2.5 rounded-full bg-rule-2" />
+          </span>
+          <span className="mx-auto truncate rounded-md bg-white px-3 py-0.5 text-xs text-muted shadow-[inset_0_0_0_1px_var(--color-rule)]">
+            {hostOf(c.link)}
+          </span>
+          <span className="w-[42px]" />
+        </div>
+      )}
       <Image
         src={c.image}
-        alt={href ? "" : `${c.title} website home page`}
+        alt={href ? "" : c.imageAlt ?? `${c.title} website home page`}
         width={c.w}
         height={c.h}
         sizes={sizes}
