@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
-import { caseStudies, moreWork } from "@/data/portfolio";
+import { caseStudies, moreWork, profile } from "@/data/portfolio";
 import SectionHeader from "@/components/ui/SectionHeader";
 import BrowserShot from "@/components/ui/BrowserShot";
 
@@ -97,6 +97,23 @@ export default function Work() {
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="reveal mt-6 flex flex-col gap-6 rounded-2xl bg-navy-2 p-7 text-white sm:p-9 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-xl">
+            <p className="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-[1.7rem]">Building something like this?</p>
+            <p className="mt-2 leading-relaxed text-white/70">
+              Tell me what you have in mind. I reply {profile.replyTime} with questions, a proposed approach and next steps.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a href="#contact" className="btn">
+              Start a project
+            </a>
+            <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark">
+              Message me on WhatsApp
+            </a>
+          </div>
         </div>
 
         <div className="card reveal mt-6 p-2 sm:p-3">

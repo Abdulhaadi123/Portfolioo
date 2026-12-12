@@ -5,8 +5,7 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import MobileCta from "@/components/MobileCta";
 import { caseStudies } from "@/data/portfolio";
-
-const SITE = "https://portfolioo-beta-rouge.vercel.app";
+import { SITE_URL as SITE } from "@/lib/site";
 
 // Only the case studies listed in src/data/portfolio.js exist; anything else is a 404.
 export const dynamicParams = false;
@@ -40,12 +39,23 @@ export default async function CaseStudyPage({ params }) {
   const c = caseStudies.find((x) => x.id === slug);
   if (!c) notFound();
 
+  const breadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+      { "@type": "ListItem", position: 2, name: "Case studies", item: `${SITE}/#work` },
+      { "@type": "ListItem", position: 3, name: c.title, item: `${SITE}/work/${c.id}` },
+    ],
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
       <Header base="/" />
       <main id="main">
         <CaseStudy c={c} />
-        <Contact />
+        <Contact topic={c.title} />
       </main>
       <Footer base="/" />
       <MobileCta />

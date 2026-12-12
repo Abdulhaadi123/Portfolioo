@@ -12,36 +12,63 @@ const SCREENS = {
   phone: ["/projects/askmama.webp", "/projects/evalpro.webp", "/projects/storymii.webp", "/projects/mynikahnow.webp", "/projects/employee-evaluation.png"],
 };
 
+// Phones keep the pre-rendered poster. Software-rendered or mid-range phone GPUs spend seconds of main-thread time
+// on the live WebGL scene, which delays every tap and scroll. Raise the limit to show the 3D scene on smaller screens.
+const LIVE_3D_MIN_WIDTH = 768;
+
 /**
  * 3D laptop, tablet and phone on a glossy floor. `focus` turns the camera towards one device
- * (0 laptop, 1 tablet, 2 phone, -1 all). A pre-rendered poster shows instantly and is the fallback.
+ * (0 laptop, 1 tablet, 2 phone, -1 all). A pre-rendered poster shows instantly and is the fallback; the live scene
+ * starts only after the page has loaded and the browser is idle, so it never competes with the first paint.
  */
 export default function DeviceShowcase({ focus = -1 }) {
   const ref = useRef(null);
   const engineRef = useRef(null);
+  const focusRef = useRef(focus);
   const [live, setLive] = useState(false);
 
   useEffect(() => {
     const canvas = ref.current;
-    const engine = createDeviceScene(canvas, { ...SCREENS, onReady: () => setLive(true) });
-    engineRef.current = engine;
-    if (!engine) return;
-    const io = new IntersectionObserver(([e]) => engine.setVisible(e.isIntersecting));
-    io.observe(canvas);
-    const fine = window.matchMedia("(pointer: fine)");
-    const onMove = (e) => fine.matches && engine.setPointer((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1);
-    window.addEventListener("pointermove", onMove, { passive: true });
-    const fallback = setTimeout(() => setLive(true), 4000); // never leave the poster up for long
+    const saveData = navigator.connection?.saveData === true;
+    if (saveData || window.innerWidth < LIVE_3D_MIN_WIDTH) return; // poster only
+
+    let cancelled = false;
+    let io, fallback, idleId, onMove;
+
+    const boot = () => {
+      if (cancelled) return;
+      const engine = createDeviceScene(canvas, { ...SCREENS, onReady: () => setLive(true) });
+      if (!engine) return; // no WebGL: the poster stays
+      engineRef.current = engine;
+      engine.setFocus(focusRef.current);
+      io = new IntersectionObserver(([e]) => engine.setVisible(e.isIntersecting));
+      io.observe(canvas);
+      const fine = window.matchMedia("(pointer: fine)");
+      onMove = (e) => fine.matches && engine.setPointer((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1);
+      window.addEventListener("pointermove", onMove, { passive: true });
+      fallback = setTimeout(() => setLive(true), 4000); // never leave the poster up for long
+    };
+
+    const schedule = () => {
+      idleId = "requestIdleCallback" in window ? requestIdleCallback(boot, { timeout: 2000 }) : setTimeout(boot, 300);
+    };
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
+
     return () => {
+      cancelled = true;
+      window.removeEventListener("load", schedule);
+      if (idleId != null) ("cancelIdleCallback" in window ? cancelIdleCallback(idleId) : clearTimeout(idleId));
       clearTimeout(fallback);
-      io.disconnect();
-      window.removeEventListener("pointermove", onMove);
-      engine.destroy();
+      io?.disconnect();
+      if (onMove) window.removeEventListener("pointermove", onMove);
+      engineRef.current?.destroy();
       engineRef.current = null;
     };
   }, []);
 
   useEffect(() => {
+    focusRef.current = focus;
     engineRef.current?.setFocus(focus);
   }, [focus]);
 

@@ -14,12 +14,12 @@ export default function Footer({ base = "" }) {
           <p className="mt-4 max-w-sm leading-relaxed text-white/60">
             {profile.title} building web apps, APIs and AI features for startups and agencies.
           </p>
-          <p className="mt-4 text-sm text-white/50">
+          <p className="mt-4 text-sm text-white/60">
             {profile.location} · Local time <LocalTime /> PKT
           </p>
         </div>
         <nav aria-label="Footer" className="md:col-span-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.1em] text-white/40">Navigate</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.1em] text-white/60">Navigate</p>
           <ul className="mt-4 space-y-2.5">
             {[...navLinks, { label: "Contact", href: "#contact" }].map((l) => (
               <li key={l.href}>
@@ -31,7 +31,7 @@ export default function Footer({ base = "" }) {
           </ul>
         </nav>
         <div className="md:col-span-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.1em] text-white/40">Contact</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.1em] text-white/60">Contact</p>
           <ul className="mt-4 space-y-2.5">
             <li><a href={`mailto:${profile.email}`} className="break-all text-white/75 hover:text-white">{profile.email}</a></li>
             <li><a href={profile.phoneHref} className="text-white/75 hover:text-white">{profile.phone}</a></li>
@@ -41,7 +41,7 @@ export default function Footer({ base = "" }) {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="container-x flex flex-col gap-2 py-6 text-sm text-white/50 sm:flex-row sm:justify-between">
+        <div className="container-x flex flex-col gap-2 py-6 text-sm text-white/60 sm:flex-row sm:justify-between">
           <p>© {year} {profile.name}. All rights reserved.</p>
           <a href="#top" className="hover:text-white">Back to top</a>
         </div>

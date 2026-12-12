@@ -1,4 +1,4 @@
-const SITE = "https://portfolioo-beta-rouge.vercel.app";
+import { SITE_URL as SITE } from "@/lib/site";
 
 export default function robots() {
   return { rules: [{ userAgent: "*", allow: "/" }], sitemap: `${SITE}/sitemap.xml` };

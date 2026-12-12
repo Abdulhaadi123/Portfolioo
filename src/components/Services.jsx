@@ -100,7 +100,7 @@ export default function Services() {
           </p>
         </div>
 
-        <ul className="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:mt-12 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:mt-14 lg:grid-cols-4">
+        <ul className="no-scrollbar relative -mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:mt-12 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:mt-14 lg:grid-cols-4">
           {services.map((s) => (
             <li key={s.key} className="w-[84%] shrink-0 snap-start sm:w-auto">
               <article className="card card-hover group flex h-full flex-col overflow-hidden">

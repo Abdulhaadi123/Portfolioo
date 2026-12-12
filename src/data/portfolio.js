@@ -13,6 +13,8 @@ export const profile = {
   github: "https://github.com/Abdulhaadi123",
   linkedin: "https://www.linkedin.com/in/abdul-hadi-6b2162247/",
   cv: "/Abdul-Hadi-CV.pdf",
+  // EDIT: paste a Calendly / Cal.com link here to add a "Book a free call" button to the contact section.
+  booking: "",
   replyTime: "within 24 hours",
 };
 

@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { Check, Copy, Github, Linkedin, Mail, MessageCircle, Phone } from "lucide-react";
+import { useRef, useState } from "react";
+import { CalendarCheck, Check, Copy, Github, Linkedin, Mail, MessageCircle, Phone } from "lucide-react";
 import { toast } from "sonner";
+import { track } from "@vercel/analytics";
 import { budgets, profile, projectTypes, timelines } from "@/data/portfolio";
 
 const WEB3FORMS_KEY = "cfb81423-c073-45c2-96ec-e864c3a4a493";
@@ -23,9 +24,11 @@ function Select({ name, label, options }) {
   );
 }
 
-export default function Contact() {
+/** `topic` is the case study the visitor came from, so the enquiry says what they were looking at. */
+export default function Contact({ topic }) {
   const [status, setStatus] = useState("idle"); // idle | sending | sent
   const [copied, setCopied] = useState(false);
+  const started = useRef(false);
 
   const copyEmail = async () => {
     try {
@@ -49,28 +52,37 @@ export default function Contact() {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
-          subject: `New project enquiry from ${data.name}${data.company ? ` (${data.company})` : ""}`,
+          subject: `New ${data.type || "project"} enquiry from ${data.name}${data.company ? ` (${data.company})` : ""}`,
           from_name: "Abdul Hadi — Website enquiry",
           name: data.name,
           email: data.email,
           company: data.company || "—",
+          whatsapp_or_phone: data.phone || "—",
           project_type: data.type || "—",
           budget: data.budget || "—",
           timeline: data.timeline || "—",
           message: data.message,
+          // where the lead came from, so follow-up can start from what they were looking at
+          interested_in: topic || "—",
+          page_url: window.location.href,
+          referrer: document.referrer || "direct",
+          utm: ["utm_source", "utm_medium", "utm_campaign"].map((k) => new URLSearchParams(window.location.search).get(k)).filter(Boolean).join(" / ") || "—",
         }),
       });
       const body = await res.json();
       if (!res.ok || !body.success) throw new Error(body.message || "The message could not be sent.");
       setStatus("sent");
+      track("enquiry_submitted", { project_type: data.type || "unspecified", budget: data.budget || "unspecified", from: topic || window.location.pathname });
       form.reset();
     } catch (err) {
       setStatus("idle");
+      track("enquiry_failed", { from: topic || window.location.pathname });
       toast.error("Your message could not be sent.", { description: `${err.message} Please email ${profile.email} instead.` });
     }
   };
 
   const channels = [
+    ...(profile.booking ? [{ Icon: CalendarCheck, label: "Book a call", value: "Free 30-minute discovery call", href: profile.booking, track: "booking" }] : []),
     { Icon: MessageCircle, label: "WhatsApp", value: "Fastest response", href: profile.whatsapp },
     { Icon: Mail, label: "Email", value: profile.email, href: `mailto:${profile.email}` },
     { Icon: Phone, label: "Phone", value: profile.phone, href: profile.phoneHref },
@@ -90,10 +102,11 @@ export default function Contact() {
           </p>
 
           <ul className="mt-10 divide-y divide-white/10 border-y border-white/10">
-            {channels.map(({ Icon, label, value, href }) => (
+            {channels.map(({ Icon, label, value, href, track: tag }) => (
               <li key={label}>
                 <a
                   href={href}
+                  data-track={tag}
                   target={href.startsWith("http") ? "_blank" : undefined}
                   rel="noopener noreferrer"
                   className="group flex items-center gap-4 py-4"
@@ -102,7 +115,7 @@ export default function Contact() {
                     <Icon size={17} />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-xs font-semibold uppercase tracking-[0.1em] text-white/50">{label}</span>
+                    <span className="block text-xs font-semibold uppercase tracking-[0.1em] text-white/60">{label}</span>
                     <span className="block truncate text-[15px] text-white">{value}</span>
                   </span>
                 </a>
@@ -125,12 +138,32 @@ export default function Contact() {
               <p className="mt-3 max-w-md text-lg leading-relaxed text-muted">
                 I&apos;ll respond {profile.replyTime}. For anything urgent, please reach me on WhatsApp.
               </p>
-              <button type="button" onClick={() => setStatus("idle")} className="link mt-8">
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-dark">
+                  <MessageCircle size={17} /> Continue on WhatsApp
+                </a>
+                {profile.booking && (
+                  <a href={profile.booking} data-track="booking" target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+                    <CalendarCheck size={17} /> Book a call
+                  </a>
+                )}
+              </div>
+              <button type="button" onClick={() => setStatus("idle")} className="link mt-6">
                 Send another message
               </button>
             </div>
           ) : (
-            <form onSubmit={onSubmit} className="rounded-3xl bg-white p-6 text-ink shadow-2xl shadow-black/20 sm:p-10" aria-label="Project enquiry">
+            <form
+              onSubmit={onSubmit}
+              onFocusCapture={() => {
+                if (!started.current) {
+                  started.current = true;
+                  track("enquiry_started", { from: topic || window.location.pathname });
+                }
+              }}
+              className="rounded-3xl bg-white p-6 text-ink shadow-2xl shadow-black/20 sm:p-10"
+              aria-label="Project enquiry"
+            >
               <p className="text-xl font-semibold">Project enquiry</p>
               <p className="mt-1 text-sm text-muted">Fields marked * are required.</p>
               <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
@@ -144,9 +177,13 @@ export default function Contact() {
                   <span className="field-label">Email *</span>
                   <input name="email" type="email" required autoComplete="email" className="field" placeholder="jane@company.com" />
                 </label>
-                <label className="block sm:col-span-2">
+                <label className="block">
                   <span className="field-label">Company or website</span>
                   <input name="company" autoComplete="organization" className="field" placeholder="company.com" />
+                </label>
+                <label className="block">
+                  <span className="field-label">WhatsApp or phone</span>
+                  <input name="phone" type="tel" autoComplete="tel" className="field" placeholder="Optional, for a faster reply" />
                 </label>
               </div>
 
@@ -169,7 +206,7 @@ export default function Contact() {
 
               <label className="mt-6 block">
                 <span className="field-label">Project details *</span>
-                <textarea name="message" required rows={5} className="field resize-y" placeholder="What are you building, and where do you need help?" />
+                <textarea name="message" required rows={5} className="field resize-y" placeholder={topic ? `What are you building, and how is it similar to ${topic}?` : "What are you building, and where do you need help?"} />
               </label>
 
               <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

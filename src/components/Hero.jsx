@@ -150,7 +150,8 @@ export default function Hero() {
 
         {/* ---------- progress steps ---------- */}
         <div className="container-x relative pb-8 lg:absolute lg:inset-x-0 lg:bottom-8 lg:pb-0">
-          <div role="tablist" aria-label="Hero highlights" className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <div role="tablist" aria-label="Hero highlights" className="flex flex-wrap items-center gap-2">
             {PHASES.map((p, i) => (
               <button
                 key={p.key}
@@ -170,6 +171,7 @@ export default function Hero() {
                 </span>
               </button>
             ))}
+            </div>
             <span className="ml-2 text-[13px] font-medium text-muted" aria-live="polite">
               {PHASES[phase].label}
             </span>

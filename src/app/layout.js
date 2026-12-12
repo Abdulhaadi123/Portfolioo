@@ -2,6 +2,9 @@ import { Archivo, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { Analytics } from "@vercel/analytics/next";
+import LeadTracking from "@/components/LeadTracking";
+import { SITE_URL } from "@/lib/site";
+import { profile } from "@/data/portfolio";
 
 const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], display: "swap" });
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], display: "swap", weight: ["400"] });
@@ -16,7 +19,7 @@ export const viewport = {
 };
 
 export const metadata = {
-  metadataBase: new URL("https://portfolioo-beta-rouge.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: "Abdul Hadi — Full-Stack & AI Developer",
   description,
   robots: { index: true, follow: true },
@@ -39,7 +42,7 @@ export const metadata = {
   openGraph: {
     title: "Abdul Hadi — Full-Stack & AI Developer",
     description,
-    url: "https://portfolioo-beta-rouge.vercel.app/",
+    url: `${SITE_URL}/`,
     siteName: "Abdul Hadi Portfolio",
     locale: "en_US",
     type: "website",
@@ -56,10 +59,24 @@ const personJsonLd = {
   "@type": "Person",
   name: "Abdul Hadi",
   jobTitle: "Full-stack & AI developer",
-  url: "https://portfolioo-beta-rouge.vercel.app/",
+  url: `${SITE_URL}/`,
   email: "mailto:abdulhadi86411@gmail.com",
   address: { "@type": "PostalAddress", addressLocality: "Multan", addressCountry: "PK" },
   sameAs: ["https://github.com/Abdulhaadi123", "https://www.linkedin.com/in/abdul-hadi-6b2162247/"],
+};
+
+// The markets and services named in the hero copy, so search engines can match "AI developer for hire" style queries.
+const serviceJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Abdul Hadi: full-stack & AI development",
+  url: `${SITE_URL}/`,
+  email: profile.email,
+  telephone: profile.phone,
+  founder: { "@type": "Person", name: profile.name },
+  address: { "@type": "PostalAddress", addressLocality: "Multan", addressCountry: "PK" },
+  areaServed: ["United Kingdom", "Saudi Arabia", "United Arab Emirates", "Australia"],
+  serviceType: ["SaaS and web app development", "AI-powered mobile app development", "AI integration", "API and backend development"],
 };
 
 export default function RootLayout({ children }) {
@@ -76,9 +93,14 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+        />
         {children}
         <Toaster position="top-right" />
         <Analytics />
+        <LeadTracking />
       </body>
     </html>
   );

@@ -1,6 +1,5 @@
 import { caseStudies } from "@/data/portfolio";
-
-const SITE = "https://portfolioo-beta-rouge.vercel.app";
+import { SITE_URL as SITE } from "@/lib/site";
 
 export default function sitemap() {
   const now = new Date();
