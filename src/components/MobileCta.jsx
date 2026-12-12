@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { MessageCircle } from "lucide-react";
+import { Mail } from "lucide-react";
 import { profile } from "@/data/portfolio";
 
 /**
  * Small-screen action bar: appears after the first screen and hides while a contact form is on screen.
- * Pages with their own form (case studies, services, the contact page) get a local anchor; the rest link to /contact.
+ * The main action is the free consultation. On the consultation page itself it scrolls to the form instead.
  */
 export default function MobileCta() {
   const pathname = usePathname();
@@ -44,17 +44,17 @@ export default function MobileCta() {
         show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
       }`}
     >
-      {local ? (
+      {local && pathname === "/consultation" ? (
         <a href="#contact" className="btn flex-1">
-          Start a project
+          Request consultation
         </a>
       ) : (
-        <Link href="/contact" className="btn flex-1">
-          Start a project
+        <Link href="/consultation" className="btn flex-1">
+          Free 1-hour consultation
         </Link>
       )}
-      <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-dark !px-4" aria-label="WhatsApp">
-        <MessageCircle size={18} />
+      <a href={`mailto:${profile.email}`} className="btn btn-dark !px-4" aria-label="Email me">
+        <Mail size={18} />
       </a>
     </div>
   );

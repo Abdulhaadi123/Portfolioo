@@ -13,7 +13,7 @@ const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], displa
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], display: "swap", weight: ["400"] });
 
 const description =
-  "Abdul Hadi is a full-stack & AI developer who builds AI-powered web apps, iOS and Android apps and SaaS platforms for startups and agencies, from first call to launch.";
+  "Abdul Hadi is a full-stack, AI and computer vision developer. He builds AI-powered web and mobile apps, SaaS platforms and camera-based vision systems for startups and businesses. Book a free 1-hour consultation.";
 
 export const viewport = {
   themeColor: "#ffffff",
@@ -23,7 +23,7 @@ export const viewport = {
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Abdul Hadi — Full-Stack & AI Developer", template: "%s | Abdul Hadi" },
+  title: { default: "Abdul Hadi — AI, Computer Vision & Full-Stack Developer", template: "%s | Abdul Hadi" },
   description,
   robots: { index: true, follow: true },
   keywords: [
@@ -38,12 +38,17 @@ export const metadata = {
     "SaaS development",
     "AI mobile app developer",
     "iOS and Android app development",
+    "computer vision developer",
+    "object detection",
+    "video analytics",
+    "AI camera systems",
+    "OpenCV developer",
   ],
   authors: [{ name: "Abdul Hadi", url: "https://github.com/Abdulhaadi123" }],
   creator: "Abdul Hadi",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Abdul Hadi — Full-Stack & AI Developer",
+    title: "Abdul Hadi — AI, Computer Vision & Full-Stack Developer",
     description,
     url: `${SITE_URL}/`,
     siteName: "Abdul Hadi Portfolio",
@@ -52,7 +57,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Abdul Hadi — Full-Stack & AI Developer",
+    title: "Abdul Hadi — AI, Computer Vision & Full-Stack Developer",
     description,
   },
 };
@@ -61,7 +66,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Abdul Hadi",
-  jobTitle: "Full-stack & AI developer",
+  jobTitle: "Full-stack, AI & computer vision developer",
   url: `${SITE_URL}/`,
   email: `mailto:${profile.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Multan", addressCountry: "PK" },
@@ -79,15 +84,14 @@ const websiteJsonLd = {
 const serviceJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: "Abdul Hadi: full-stack & AI development",
+  name: "Abdul Hadi: AI, computer vision & full-stack development",
   url: `${SITE_URL}/`,
   email: profile.email,
   sameAs: [profile.github, profile.linkedin],
-  telephone: profile.phone,
   founder: { "@type": "Person", name: profile.name },
   address: { "@type": "PostalAddress", addressLocality: "Multan", addressCountry: "PK" },
   areaServed: ["United Kingdom", "Saudi Arabia", "United Arab Emirates", "Australia"],
-  serviceType: ["SaaS and web app development", "AI-powered mobile app development", "AI integration", "API and backend development"],
+  serviceType: ["SaaS and web app development", "AI-powered mobile app development", "AI integration", "Computer vision and video analytics", "API and backend development"],
 };
 
 export default function RootLayout({ children }) {

@@ -15,7 +15,7 @@ export default function Footer() {
             <span className="font-display text-lg font-semibold tracking-[-0.02em]">{profile.name}</span>
           </div>
           <p className="mt-4 max-w-sm leading-relaxed text-white/60">
-            {profile.title} building web apps, mobile apps, APIs and AI features for startups, agencies and growing businesses.
+            {profile.title}. I build web apps, mobile apps, APIs, AI features and computer vision systems for startups, agencies and growing businesses.
           </p>
           <p className="mt-4 text-sm text-white/60">
             {profile.location} · Local time <LocalTime /> PKT
@@ -52,8 +52,7 @@ export default function Footer() {
           <p className="text-xs font-semibold uppercase tracking-[0.1em] text-white/60">Contact</p>
           <ul className="mt-4 space-y-2.5">
             <li><a href={`mailto:${profile.email}`} className={`break-all ${link}`}>{profile.email}</a></li>
-            <li><a href={profile.phoneHref} className={link}>{profile.phone}</a></li>
-            <li><a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" className={link}>WhatsApp</a></li>
+            <li><Link href="/consultation" className={link}>Free consultation</Link></li>
             <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className={link}>LinkedIn</a></li>
             <li><a href={profile.github} target="_blank" rel="noopener noreferrer" className={link}>GitHub</a></li>
           </ul>

@@ -145,12 +145,12 @@ export default function Work({ compact = false, showHeader = true }) {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link href="/contact" className="btn">
+            <Link href="/consultation" className="btn">
+              Book a free consultation
+            </Link>
+            <Link href="/contact" className="btn btn-ghost-dark">
               Start a project
             </Link>
-            <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark">
-              Message me on WhatsApp
-            </a>
           </div>
         </div>
 

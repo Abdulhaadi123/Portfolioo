@@ -22,16 +22,16 @@ const sections = [
   {
     title: "What I collect, and why",
     list: [
-      "The enquiry form: your name, email address, and anything else you choose to type, such as your company, phone number, project type, budget, timeline and message. I use it to reply to you and to discuss your project.",
+      "The enquiry form: your name, email address, and anything else you choose to type, such as your company, project type, budget, timeline, preferred meeting time and message. I use it to reply to you and to discuss your project.",
       "Where the enquiry came from: the page you were on, the site that referred you and any campaign tags in the link. This helps me understand which pages lead to conversations.",
-      "Direct messages: if you email, call or message me on WhatsApp or LinkedIn, I see the details your account shares with me and what you write.",
+      "Direct messages: if you email me or message me on LinkedIn, I see the details your account shares with me and what you write.",
       "Visit statistics: page views and which contact options are clicked, counted without identifying you personally (see below).",
     ],
   },
   {
     title: "How the enquiry form works",
     body: [
-      "When you send the form, it is passed to Web3Forms, a form-delivery service, which forwards it to my mailbox. I read it there and reply by email, phone or WhatsApp. I do not sell your details or use them for unrelated mailing lists.",
+      "When you send the form, it is passed to Web3Forms, a form-delivery service, which forwards it to my mailbox. I read it there and reply by email. I do not sell your details or use them for unrelated mailing lists.",
     ],
   },
   {
@@ -55,7 +55,7 @@ const sections = [
   {
     title: "Other websites",
     body: [
-      "This site links to client websites, app stores, LinkedIn, GitHub and WhatsApp. Those services have their own privacy practices, which I do not control.",
+      "This site links to client websites, app stores, LinkedIn and GitHub. Those services have their own privacy practices, which I do not control.",
     ],
   },
 ];

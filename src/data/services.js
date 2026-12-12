@@ -118,6 +118,45 @@ export const servicePages = {
     ],
   },
 
+  // EDIT: the tools named here are the standard computer-vision stack. Keep only what you use on real projects.
+  vision: {
+    metaTitle: "Computer vision and video analytics",
+    metaDescription:
+      "Your camera doesn't just capture footage. Computer vision that detects, counts, inspects and alerts from video, photos and scanned documents, delivered as a working system your team can use.",
+    h1: "Computer vision and video analytics.",
+    lead:
+      "Your camera doesn't just capture footage. It understands it. I build computer vision systems that turn video, photos and scanned documents into counts, checks and alerts your team can act on.",
+    bestFor: [
+      "Businesses with cameras or image data they do not fully use",
+      "Operations teams that inspect, count or check things by eye",
+      "Product teams adding image or video understanding to an app",
+    ],
+    problems: [
+      { title: "Footage nobody has time to watch", text: "Hours of video are recorded and only looked at after something has gone wrong." },
+      { title: "Manual inspection and counting", text: "People checking products, documents or sites by eye is slow, inconsistent and hard to scale." },
+      { title: "Data locked inside images", text: "Photos, scans and IDs hold information that someone then has to retype by hand." },
+      { title: "From demo to the real world", text: "Lighting, angles, weather and messy data break models that worked in a notebook. Reliability on real footage is the real job." },
+    ],
+    included: [
+      { title: "Detection, tracking and counting", text: "Find and follow people, vehicles, products or equipment in images and video, and count them over time." },
+      { title: "Inspection and quality checks", text: "Spot defects, damage, missing items or wrong placement automatically, with the image kept as a record." },
+      { title: "Safety and compliance monitoring", text: "Detect missing protective equipment or people in restricted areas, and raise an alert with a snapshot." },
+      { title: "Reading text and documents", text: "Extract data from IDs, forms, labels and plates with OCR, then check it before it reaches your system." },
+      { title: "Alerts and dashboards", text: "Results delivered where your team already works: notifications, reports and a web dashboard." },
+      { title: "Deployment that fits", text: "On your premises or in the cloud, chosen for privacy, speed and cost." },
+    ],
+    stack: ["Python", "OpenCV", "PyTorch", "OCR", "FastAPI", "React", "Node.js"],
+    work: [],
+    showExamples: true,
+    topic: "computer vision",
+    faqs: [
+      { q: "Can you use the cameras we already have?", a: "Usually. Most IP and CCTV cameras can stream video that software can analyse. We check your setup in the free consultation." },
+      { q: "Does our footage have to leave our premises?", a: "Not necessarily. The system can run on a server or device at your site so footage stays with you, or in the cloud when that suits you better. We decide together, based on privacy, speed and cost." },
+      { q: "How accurate will it be?", a: "It depends on the task, the footage and the lighting. I test on your real footage before launch and report the results honestly, so you know what to expect." },
+      { q: "Do you need a lot of data to begin?", a: "Often a modest sample of your own footage is enough to start, using established models, and the system improves as real data arrives." },
+    ],
+  },
+
   backend: {
     metaTitle: "API and backend development",
     metaDescription:
@@ -192,3 +231,37 @@ export const servicePages = {
     ],
   },
 };
+
+// Worked examples for the computer vision pages. These are NOT client projects: they show the kind of system I build,
+// so they carry no client names, screenshots or results. When a real vision project ships, add it to caseStudies in
+// portfolio.js with the same structure as the others.
+export const visionExamples = [
+  {
+    title: "Site safety monitoring",
+    sector: "Construction and industrial",
+    challenge: "Supervisors cannot watch every area at once, so missing helmets or vests are usually found after an incident.",
+    build: "Detect people and protective equipment from the cameras already on site, flag anyone missing a helmet or vest or entering a restricted zone, and send the supervisor a snapshot to their phone.",
+    gets: "Fewer unnoticed risks, a record of every alert and a weekly safety summary.",
+  },
+  {
+    title: "Quality inspection on the line",
+    sector: "Manufacturing and packaging",
+    challenge: "Checking every item by eye is slow and varies from person to person, so defects reach customers.",
+    build: "A camera above the line checks each item for defects, missing parts or wrong labels, shows pass or fail instantly and stores the image for traceability.",
+    gets: "Consistent checks on every item and an image history to investigate any complaint.",
+  },
+  {
+    title: "Footfall, queues and occupancy",
+    sector: "Retail and hospitality",
+    challenge: "Managers guess when to add staff, because nobody has counted who comes in or how long they wait.",
+    build: "Count visitors, measure queue length and dwell time from an entrance or till camera, and show the trend by hour and day on a simple dashboard.",
+    gets: "Staffing and opening decisions based on real numbers instead of impressions.",
+  },
+  {
+    title: "Documents and IDs to data",
+    sector: "Operations, finance and onboarding",
+    challenge: "Forms, invoices and ID photos are retyped by hand, which is slow and error-prone.",
+    build: "Read photos or scans with OCR, pull out the fields that matter, check them against simple rules and send clean data into your existing system.",
+    gets: "Less retyping, fewer mistakes and a faster turnaround for customers.",
+  },
+];

@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import { serviceExtra, services } from "@/data/portfolio";
+import { services } from "@/data/portfolio";
+import DetectionScene from "@/components/ui/DetectionScene";
 
 /* ------------------------------------------------------------------ */
 /* Card visuals, composed from real project screenshots                 */
@@ -59,6 +60,27 @@ const visuals = {
       </div>
     </>
   ),
+  vision: <DetectionScene compact className="absolute inset-x-[9%] top-[13%]" />,
+  existing: (
+    <div className="absolute inset-x-[9%] top-[13%] overflow-hidden rounded-xl bg-night shadow-[0_18px_40px_-18px_rgb(19_42_62/0.6)]">
+      <div className="flex items-center justify-between border-b border-white/10 px-3 py-2">
+        <span className="font-mono text-[10px] text-white/80">checkout.service.js</span>
+        <span className="rounded bg-green/20 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-green-3">Reviewed</span>
+      </div>
+      <pre className="px-3 py-2.5 font-mono text-[10px] leading-[1.6]">
+        <span className="block bg-red-500/15 text-red-200/90">- const orders = await db.find({`{}`});</span>
+        <span className="block bg-green/15 text-green-3">+ const orders = await db.find(filter).limit(50);</span>
+        <span className="block text-white/60">  return orders.map(toDto);</span>
+      </pre>
+      <div className="flex gap-1.5 border-t border-white/10 px-3 py-2">
+        {["Audit", "Fix", "Speed up", "Support"].map((t) => (
+          <span key={t} className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[9px] text-white/70">
+            {t}
+          </span>
+        ))}
+      </div>
+    </div>
+  ),
   backend: (
     <div className="absolute inset-x-[9%] top-[13%] overflow-hidden rounded-xl bg-night shadow-[0_18px_40px_-18px_rgb(19_42_62/0.6)]">
       <div className="flex items-center justify-between border-b border-white/10 px-3 py-2">
@@ -88,7 +110,7 @@ const visuals = {
 /* ------------------------------------------------------------------ */
 
 export default function Services() {
-  // only the four services with a card illustration appear here; the full list is on /services
+  // every service has a card illustration; the full detail for each is on /services/<key>
   const cards = services.filter((s) => visuals[s.key]);
   return (
     <section id="services" className="section bg-mist">
@@ -100,7 +122,7 @@ export default function Services() {
           </div>
           <div className="flex flex-col gap-5 lg:col-span-5 lg:items-end">
             <p className="lead max-w-md lg:text-right">
-              Web, mobile and AI, often in one engagement, delivered by one developer who owns the whole stack.
+              Web, mobile, AI and computer vision, often in one engagement, delivered by one developer who owns the whole stack.
             </p>
             <Link href="/services" className="link inline-flex items-center gap-1.5">
               View all services <ArrowRight size={16} />
@@ -108,7 +130,7 @@ export default function Services() {
           </div>
         </div>
 
-        <ul className="no-scrollbar relative -mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:mt-12 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:mt-14 lg:grid-cols-4">
+        <ul className="no-scrollbar relative -mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:mt-12 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:mt-14 lg:grid-cols-3">
           {cards.map((s) => (
             <li key={s.key} className="w-[84%] shrink-0 snap-start sm:w-auto">
               <article className="card card-hover group flex h-full flex-col overflow-hidden">
@@ -143,16 +165,6 @@ export default function Services() {
             </li>
           ))}
         </ul>
-
-        <div className="reveal mt-5 flex flex-col gap-5 rounded-2xl bg-navy px-7 py-6 text-white sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <div>
-            <p className="text-lg font-semibold">{serviceExtra.title}</p>
-            <p className="mt-1 max-w-2xl text-[15px] leading-relaxed text-white/70">{serviceExtra.text}</p>
-          </div>
-          <Link href="/services/existing" className="btn shrink-0">
-            Improve an existing product <ArrowRight size={17} />
-          </Link>
-        </div>
       </div>
     </section>
   );

@@ -3,19 +3,20 @@
 
 export const profile = {
   name: "Abdul Hadi",
-  title: "Full-stack & AI developer",
+  title: "Full-stack, AI & computer vision developer",
+  // Short form for tight spaces such as the header on a phone.
+  titleShort: "AI, vision & full-stack developer",
   location: "Multan, Pakistan",
   timeZone: "Asia/Karachi",
-  // The business mailbox on the abdulhaditech.com domain (hosted with Hostinger).
-  email: "hello@abdulhaditech.com",
+  // The public business address. info@ is an alias on the abdulhaditech.com domain (hosted with Hostinger).
+  email: "info@abdulhaditech.com",
   domain: "abdulhaditech.com",
-  phone: "+92 312 652 6771",
-  phoneHref: "tel:+923126526771",
-  whatsapp: "https://wa.me/923126526771?text=Hi%20Abdul%2C%20I%20have%20a%20project%20in%20mind.",
   github: "https://github.com/Abdulhaadi123",
   linkedin: "https://www.linkedin.com/in/abdul-hadi-6b2162247/",
-  cv: "/Abdul-Hadi-CV.pdf",
-  // EDIT: paste a Calendly / Cal.com link here to add a "Book a free call" button on the contact page and form.
+  // EDIT: the CV download is hidden while this is empty. The PDF in public/ still lists the old employers, the phone
+  // number and "3+ years", so replace it with an updated file first, then set this back to "/Abdul-Hadi-CV.pdf".
+  cv: "",
+  // EDIT: paste a Calendly / Cal.com link here to let visitors pick a time for the free consultation themselves.
   booking: "",
   replyTime: "within 24 hours",
 };
@@ -59,6 +60,15 @@ export const expertise = [
     focus: 1,
   },
   {
+    // EDIT: confirm the tools named here match what you use on vision projects.
+    key: "vision",
+    label: "Computer vision",
+    heading: "Your camera doesn't just capture footage.",
+    text: "It understands it. Computer vision turns video, photos and scanned documents into counts, checks and alerts, so your team acts on what the camera sees instead of reviewing it later.",
+    tools: ["Python", "OpenCV", "PyTorch", "OCR"],
+    focus: 0,
+  },
+  {
     key: "backend",
     label: "Backend & cloud",
     heading: "Built to carry the load",
@@ -93,6 +103,13 @@ export const services = [
     gets: ["Search and chat over your own data", "AI agents and voice assistants", "Speech-to-text and summaries"],
   },
   {
+    key: "vision",
+    tag: "Vision",
+    title: "Computer vision",
+    pitch: "Cameras and images that detect, count, inspect and alert, not just record.",
+    gets: ["Object detection, tracking and counting", "Inspection and safety monitoring", "Reading text and documents (OCR)"],
+  },
+  {
     key: "backend",
     tag: "Backend",
     title: "APIs & backends",
@@ -107,12 +124,6 @@ export const services = [
     gets: ["A short code review before any commitment", "Performance and reliability fixes", "New features without a costly rewrite"],
   },
 ];
-
-// Shown as a slim strip under the four service cards on the home page.
-export const serviceExtra = {
-  title: "Already have a product?",
-  text: "I also tune performance, refactor without costly rewrites and ship new features on existing MERN and Next.js apps.",
-};
 
 export const caseStudies = [
   {
@@ -631,10 +642,10 @@ export const apps = [
 // EDIT: these describe how you like to work. Adjust to match your real process.
 export const process = [
   {
-    title: "Discovery call",
-    time: "30 minutes, free",
-    text: "We discuss your goals, users and timeline. You leave with clear, practical recommendations.",
-    points: ["Your goals and the problem you want to solve", "Who the users are and what success looks like", "Constraints: budget, timeline and any existing systems"],
+    title: "Free consultation",
+    time: "1 hour, free",
+    text: "We look at how your business runs today and where technology could make it faster and easier. You leave with clear, practical recommendations and no obligation.",
+    points: ["Where time and effort are being lost today", "Who the users are and what success looks like", "Constraints: timeline, budget and any existing systems"],
   },
   {
     title: "Proposal",
@@ -646,7 +657,7 @@ export const process = [
     title: "Build & review",
     time: "Weekly",
     text: "Weekly progress demos on a staging environment, with the code in your repository from day one.",
-    points: ["A weekly demo of working software", "A staging site you can click through at any time", "Written updates, with WhatsApp or email for quick questions"],
+    points: ["A weekly demo of working software", "A staging site you can click through at any time", "Written updates, with email for quick questions"],
   },
   {
     title: "Launch & support",
@@ -697,19 +708,15 @@ export const toolboxGroups = [
   { group: "Front end", items: ["React", "Next.js", "TypeScript", "Tailwind CSS"] },
   { group: "Back end", items: ["Node.js", "Express", "Python (Flask, FastAPI)", "Socket.io"] },
   { group: "Data", items: ["MongoDB", "PostgreSQL", "MySQL", "Supabase"] },
-  { group: "AI & voice", items: ["OpenAI", "LangChain", "Qdrant", "Deepgram"] },
+  // EDIT: OpenCV and PyTorch are the standard computer-vision tools. Keep what you really use.
+  { group: "AI & vision", items: ["OpenAI", "LangChain", "Qdrant", "Deepgram", "OpenCV", "PyTorch"] },
   { group: "Services", items: ["Stripe", "Twilio", "Firebase"] },
-];
-
-export const experience = [
-  { period: "2025", company: "ClickTake Technologies", role: "Full Stack Developer" },
-  { period: "2024", company: "Softwise Solution", role: "Software Developer" },
 ];
 
 export const facts = [
   { term: "Based in", value: "Multan, Pakistan · PKT (UTC+5)" },
   { term: "Education", value: "BS Computer Science, PMAS Arid University" },
-  { term: "Experience", value: "3+ years, 35+ web and mobile products" },
+  { term: "Experience", value: "5+ years, 35+ web and mobile products" },
   { term: "Works with", value: "Founders, agencies and product teams" },
 ];
 
@@ -720,6 +727,10 @@ export const toolbox = [
 
 // EDIT: answers describe your terms. Change anything that doesn't match how you work.
 export const faqs = [
+  {
+    q: "Can I talk to you before committing to anything?",
+    a: "Yes. Every engagement starts with a free 1-hour consultation. We look at how your business runs today and where technology could make it faster and easier. It costs nothing and there is no obligation.",
+  },
   {
     q: "Do you work with clients outside Pakistan?",
     a: "Yes. Much of my work has been for clients in the UK, Saudi Arabia, the UAE and Australia. I work on Pakistan Standard Time (UTC+5), which overlaps with Gulf and UK business hours, and I schedule calls to suit clients in the US.",
@@ -741,11 +752,64 @@ export const faqs = [
     a: "Yes. I work from Figma designs when they are available; otherwise I build a clean, accessible interface on an established component system that can be refined later.",
   },
   {
+    q: "Can you work with the cameras we already have?",
+    a: "Usually. Most IP and CCTV cameras can stream video that software can analyse. We check your setup in the consultation and decide whether the processing should run on your premises, so footage stays with you, or in the cloud.",
+  },
+  {
     q: "How quickly do you respond?",
-    a: "Within 24 hours on working days. WhatsApp is the fastest way to reach me.",
+    a: "Within 24 hours on working days. Email is the best way to reach me, or request a free consultation and I will confirm a time.",
   },
 ];
 
-export const projectTypes = ["Web app / SaaS", "Mobile app", "AI integration", "API / backend", "Improve an existing app", "Other"];
+export const projectTypes = ["Web app / SaaS", "Mobile app", "AI integration", "Computer vision", "API / backend", "Improve an existing app", "Other"];
 export const budgets = ["Under $1,000", "$1,000 – $3,000", "$3,000 – $7,000", "$7,000+", "Not sure yet"];
 export const timelines = ["As soon as possible", "Within a month", "1 – 3 months", "Exploring options"];
+
+// The free 1-hour consultation: the main call to action across the site. Written for business owners, not engineers.
+// EDIT: adjust the wording if the way you run the meeting differs.
+export const consultation = {
+  title: "Free 1-hour consultation",
+  short: "Free consultation",
+  duration: "1 hour",
+  topics: [
+    { title: "How your business runs today", text: "We walk through a normal week: the people, tools and handovers involved. I ask the questions that show where work really piles up." },
+    { title: "Where time and money are lost", text: "Repeated manual tasks, spreadsheets doing the job of software, slow approvals, and leads or customers that slip through the gaps." },
+    { title: "What to automate, and what to leave alone", text: "Workflows, AI assistants, voice agents and document processing: where each one pays off, and where it is not worth the effort." },
+    { title: "What your cameras and images could do", text: "If you record video or collect photos and scans, computer vision can turn them into counts, checks and alerts, instead of footage nobody has time to watch." },
+    { title: "Your product or idea", text: "Planning something new? We test the scope, decide what the first release should include and identify the risks early." },
+    { title: "What to do first", text: "A sensible order of work, a realistic sense of the effort involved and the likely options, so you can decide with confidence." },
+  ],
+  audience: [
+    { title: "Business owners and operators", text: "Clinics, retailers, contractors, logistics and service businesses whose teams spend too much time on repetitive work." },
+    { title: "Founders and product leads", text: "People with an idea or an early product who want a second opinion before committing a budget." },
+    { title: "Teams with an existing system", text: "Software that has become slow, fragile or hard to change, and a decision to make about what to do with it." },
+  ],
+  prepare: [
+    "A few sentences about your business and the problem you would like solved",
+    "The tools and systems you use today, even if they are only spreadsheets",
+    "What a good result would look like in the next six to twelve months",
+  ],
+  steps: [
+    { title: "Request a time", text: "Send the short form with a day and time that suit you, and your time zone." },
+    { title: "I confirm by email", text: `Within 24 hours, with a confirmed time and a link to the video call.` },
+    { title: "We meet for one hour", text: "A focused conversation about your business, with practical ideas as we go." },
+    { title: "You decide what is next", text: "You leave with clear recommendations. If you would like to go further, I send a written proposal." },
+  ],
+  takeaway: "Whether or not we work together, you leave with a clearer view of where technology can help your business, what it would take and what to do first.",
+  faqs: [
+    { q: "Is the consultation really free?", a: "Yes. It costs nothing and there is no obligation to hire me. If it makes sense to work together I will send a written proposal; if not, you still leave with clear recommendations." },
+    { q: "Do I need a technical background?", a: "No. Bring the business problem and I will explain the options in plain English." },
+    { q: "How does the meeting take place?", a: "On an online video call. After you send the form I confirm a time and email you the link. I work on Pakistan Standard Time (UTC+5), which overlaps with Gulf and UK hours, and I schedule calls around clients in Australia and the US." },
+    { q: "What if I only have an idea?", a: "That is a good time to talk. We can shape the idea, decide what the first version should include and what to leave for later." },
+  ],
+};
+
+// "What would you like to discuss?" options on the consultation form.
+export const discussOptions = [
+  "Speeding up a manual process",
+  "Automating with AI",
+  "Computer vision",
+  "A new web or mobile app",
+  "Improving an existing product",
+  "Not sure yet",
+];

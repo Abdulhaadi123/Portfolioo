@@ -7,15 +7,14 @@ import { track } from "@vercel/analytics";
 // site, so no component needs to know about analytics. Page views are always counted; custom events show up in
 // Vercel Analytics on plans that include them (Pro and above) and are ignored otherwise.
 const EVENTS = [
-  ["whatsapp_click", (a) => a.href.startsWith("https://wa.me/")],
   ["email_click", (a) => a.protocol === "mailto:"],
-  ["phone_click", (a) => a.protocol === "tel:"],
   ["booking_click", (a) => a.dataset.track === "booking"],
   ["cv_download", (a) => a.hasAttribute("download")],
   ["linkedin_click", (a) => a.hostname.endsWith("linkedin.com")],
   ["github_click", (a) => a.hostname === "github.com"],
   ["case_study_open", (a) => a.origin === location.origin && a.pathname.startsWith("/work/")],
   ["service_page_open", (a) => a.origin === location.origin && a.pathname.startsWith("/services/")],
+  ["consultation_click", (a) => a.origin === location.origin && (a.pathname === "/consultation" || a.hash === "#contact" && location.pathname === "/consultation")],
   ["start_project_click", (a) => a.origin === location.origin && (a.hash === "#contact" || a.pathname === "/contact")],
 ];
 

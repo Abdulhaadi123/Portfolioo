@@ -7,6 +7,7 @@ import Work from "@/components/Work";
 import Library from "@/components/Library";
 import Apps from "@/components/Apps";
 import CtaBand from "@/components/CtaBand";
+import VisionExamples from "@/components/VisionExamples";
 
 export const metadata = pageMetadata({
   title: "Work: case studies and products",
@@ -27,10 +28,10 @@ export default function WorkPage() {
         crumbs={[{ name: "Work", path: "/work" }]}
         eyebrow="Work"
         title="Case studies and products I have built."
-        lead="Live websites, SaaS platforms, AI voice agents and mobile apps for clients in healthcare, sales, retail, construction, finance, travel and education."
+        lead="Live websites, SaaS platforms, AI voice agents and mobile apps for clients in healthcare, sales, retail, construction, finance, travel and education, plus example computer vision solutions."
         actions={
-          <Link href="/contact" className="btn group">
-            Start a project <ArrowRight size={17} className="transition-transform group-hover:translate-x-0.5" />
+          <Link href="/consultation" className="btn group">
+            Book a free consultation <ArrowRight size={17} className="transition-transform group-hover:translate-x-0.5" />
           </Link>
         }
         aside={
@@ -47,6 +48,7 @@ export default function WorkPage() {
       <Work showHeader={false} />
       <Library />
       <Apps />
+      <VisionExamples showLink />
       <CtaBand />
     </main>
   );

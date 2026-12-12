@@ -9,6 +9,8 @@ import PageHero from "@/components/ui/PageHero";
 import SectionHeader from "@/components/ui/SectionHeader";
 import BrowserShot from "@/components/ui/BrowserShot";
 import Faq from "@/components/Faq";
+import VisionExamples from "@/components/VisionExamples";
+import DetectionScene from "@/components/ui/DetectionScene";
 import Contact from "@/components/Contact";
 
 // Only the services listed in src/data/portfolio.js exist; anything else is a 404.
@@ -20,6 +22,7 @@ const projectType = {
   web: "Web app / SaaS",
   mobile: "Mobile app",
   ai: "AI integration",
+  vision: "Computer vision",
   backend: "API / backend",
   existing: "Improve an existing app",
 };
@@ -52,27 +55,38 @@ export default async function ServicePage({ params }) {
         lead={p.lead}
         actions={
           <>
-            <a href="#contact" className="btn group">
-              Discuss your project <ArrowRight size={17} className="transition-transform group-hover:translate-x-0.5" />
-            </a>
-            {(related.length > 0 || p.showApps) && (
+            <Link href="/consultation" className="btn group">
+              Book a free consultation <ArrowRight size={17} className="transition-transform group-hover:translate-x-0.5" />
+            </Link>
+            {p.showExamples ? (
+              <a href="#vision-examples" className="btn btn-outline">
+                See example solutions
+              </a>
+            ) : related.length > 0 || p.showApps ? (
               <a href="#related-work" className="btn btn-outline">
                 See related work
+              </a>
+            ) : (
+              <a href="#contact" className="btn btn-outline">
+                Discuss your project
               </a>
             )}
           </>
         }
         aside={
-          <div className="card bg-mist p-7 sm:p-8">
-            <p className="label">Best for</p>
-            <ul className="mt-4 space-y-3.5">
-              {p.bestFor.map((b) => (
-                <li key={b} className="flex gap-2.5 leading-relaxed text-ink-2">
-                  <Check size={18} strokeWidth={2.4} className="mt-1 shrink-0 text-green-2" />
-                  {b}
-                </li>
-              ))}
-            </ul>
+          <div className="space-y-5">
+            {p.showExamples && <DetectionScene className="w-full" />}
+            <div className="card bg-mist p-7 sm:p-8">
+              <p className="label">Best for</p>
+              <ul className="mt-4 space-y-3.5">
+                {p.bestFor.map((b) => (
+                  <li key={b} className="flex gap-2.5 leading-relaxed text-ink-2">
+                    <Check size={18} strokeWidth={2.4} className="mt-1 shrink-0 text-green-2" />
+                    {b}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         }
       />
@@ -122,6 +136,8 @@ export default async function ServicePage({ params }) {
           </div>
         </div>
       </section>
+
+      {p.showExamples && <VisionExamples id="vision-examples" bg="bg-mist" />}
 
       {related.length > 0 && (
         <section id="related-work" aria-labelledby="related-h" className="section bg-mist">
@@ -202,7 +218,7 @@ export default async function ServicePage({ params }) {
       <section aria-labelledby="others-h" className="section bg-mist !py-16 lg:!py-20">
         <div className="container-x">
           <h2 id="others-h" className="font-display text-2xl font-semibold tracking-[-0.025em] sm:text-3xl">Other services</h2>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {others.map((o) => (
               <li key={o.key}>
                 <Link href={`/services/${o.key}`} className="card card-hover group flex h-full flex-col bg-white p-6">

@@ -8,9 +8,9 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import CtaBand from "@/components/CtaBand";
 
 export const metadata = pageMetadata({
-  title: "Services: web, mobile and AI development",
+  title: "Services: web, mobile, AI and computer vision development",
   description:
-    "SaaS and web apps, AI-powered iOS and Android apps, AI integration, APIs and backends, and improvements to existing products. One full-stack developer, fixed-price milestones, and you own the code.",
+    "SaaS and web apps, AI-powered iOS and Android apps, AI integration, computer vision and video analytics, APIs and backends, and improvements to existing products. One developer, a free 1-hour consultation, and you own the code.",
   path: "/services",
 });
 
@@ -21,19 +21,17 @@ const audiences = [
 ];
 
 export default function ServicesPage() {
-  const main = services.filter((s) => s.key !== "existing");
-  const existing = services.find((s) => s.key === "existing");
   return (
     <main id="main">
       <PageHero
         crumbs={[{ name: "Services", path: "/services" }]}
         eyebrow="Services"
-        title="Web, mobile and AI development for growing businesses."
-        lead="Five ways I can help, often combined in one engagement: a product built from scratch, AI added to what you have, or an existing codebase put back on track."
+        title="Web, mobile, AI and computer vision development for growing businesses."
+        lead="Six ways I can help, often combined in one engagement: a product built from scratch, AI or camera intelligence added to what you have, or an existing codebase put back on track."
         actions={
           <>
-            <Link href="/contact" className="btn group">
-              Start a project <ArrowRight size={17} className="transition-transform group-hover:translate-x-0.5" />
+            <Link href="/consultation" className="btn group">
+              Book a free consultation <ArrowRight size={17} className="transition-transform group-hover:translate-x-0.5" />
             </Link>
             <Link href="/work" className="btn btn-outline">
               See the work
@@ -46,7 +44,7 @@ export default function ServicesPage() {
         <div className="container-x">
           <h2 id="all-services-h" className="sr-only">All services</h2>
           <ul className="grid gap-6 lg:grid-cols-2">
-            {main.map((s, i) => (
+            {services.map((s, i) => (
               <li key={s.key}>
                 <article className="card card-hover group flex h-full flex-col p-7 sm:p-9">
                   <div className="flex items-center justify-between">
@@ -79,19 +77,6 @@ export default function ServicesPage() {
               </li>
             ))}
           </ul>
-
-          <div className="mt-6 flex flex-col gap-6 rounded-2xl bg-navy px-7 py-8 text-white sm:px-10 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.1em] text-green-3">{existing.tag}</p>
-              <p className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em]">{existing.title}</p>
-              <p className="mt-2 leading-relaxed text-white/70">
-                Already have a product? I begin with a short code review, then tune performance, refactor without costly rewrites and ship new features.
-              </p>
-            </div>
-            <Link href="/services/existing" className="btn shrink-0">
-              Learn more <ArrowRight size={17} />
-            </Link>
-          </div>
         </div>
       </section>
 
@@ -125,7 +110,7 @@ export default function ServicesPage() {
           <SectionHeader
             eyebrow="Ways to work together"
             title={<span id="engage-h">Choose the arrangement that fits the project.</span>}
-            intro="Every engagement starts with a free 30-minute call, and the code is yours from day one."
+            intro="Every engagement starts with a free one-hour consultation, and the code is yours from day one."
             action={
               <Link href="/process" className="link inline-flex items-center gap-1.5">
                 How a project runs <ArrowRight size={16} />

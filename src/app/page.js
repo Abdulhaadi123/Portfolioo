@@ -1,5 +1,6 @@
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
+import VisionBand from "@/components/VisionBand";
 import Work from "@/components/Work";
 import Why from "@/components/Why";
 import Process from "@/components/Process";
@@ -11,6 +12,7 @@ export default function Home() {
     <main id="main">
       <Hero />
       <Services />
+      <VisionBand />
       <Work compact />
       <Why bg="bg-mist" />
       <Process />

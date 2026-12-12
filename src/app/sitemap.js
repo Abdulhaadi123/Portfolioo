@@ -12,6 +12,7 @@ export default function sitemap() {
     ...caseStudies.map((c) => page(`/work/${c.id}`, 0.7, "yearly")),
     page("/process", 0.7),
     page("/about", 0.7),
+    page("/consultation", 0.9),
     page("/contact", 0.8),
     page("/privacy", 0.2, "yearly"),
   ];

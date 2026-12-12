@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { clientNeeds, engagement, profile } from "@/data/portfolio";
+import { clientNeeds, engagement } from "@/data/portfolio";
 import { pageMetadata } from "@/lib/seo";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeader from "@/components/ui/SectionHeader";
@@ -12,7 +12,7 @@ import CtaBand from "@/components/CtaBand";
 export const metadata = pageMetadata({
   title: "Process, pricing models and FAQ",
   description:
-    "How a project runs from the first 30-minute call to launch: written proposal, fixed-price milestones or weekly billing, weekly demos on staging, and you own the code from day one.",
+    "How a project runs from the free 1-hour consultation to launch: written proposal, fixed-price milestones or weekly billing, weekly demos on staging, and you own the code from day one.",
   path: "/process",
 });
 
@@ -26,8 +26,8 @@ export default function ProcessPage() {
         lead="No surprises. You know what is being built, what it costs and when it ships, and you see working software every week."
         actions={
           <>
-            <Link href="/contact" className="btn group">
-              Book the first call <ArrowRight size={17} className="transition-transform group-hover:translate-x-0.5" />
+            <Link href="/consultation" className="btn group">
+              Book a free consultation <ArrowRight size={17} className="transition-transform group-hover:translate-x-0.5" />
             </Link>
             <a href="#faq" className="btn btn-outline">
               Read the FAQ
@@ -43,7 +43,7 @@ export default function ProcessPage() {
           <SectionHeader
             eyebrow="Ways to work together"
             title={<span id="models-h">Pricing that fits the shape of the work.</span>}
-            intro="Which one suits you is something we settle on the first call."
+            intro="Which one suits you is something we settle in the free consultation."
           />
           <ul className="mt-12 grid gap-5 md:grid-cols-3 lg:mt-14">
             {engagement.map((e, i) => (
@@ -79,7 +79,7 @@ export default function ProcessPage() {
       </section>
 
       <Faq schema />
-      <CtaBand text={`Book the free 30-minute call, or send a few details now. I reply ${profile.replyTime} on working days.`} />
+      <CtaBand />
     </main>
   );
 }

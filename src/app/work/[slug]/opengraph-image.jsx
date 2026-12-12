@@ -28,7 +28,7 @@ export default async function OpengraphImage({ params }) {
               {headline.length > 130 ? `${headline.slice(0, 127).trimEnd()}…` : headline}
             </div>
           </div>
-          <div style={{ display: "flex", fontSize: 24, color: "#3a3d42" }}>Abdul Hadi · Full-stack & AI developer</div>
+          <div style={{ display: "flex", fontSize: 24, color: "#3a3d42" }}>Abdul Hadi · AI, vision & full-stack developer</div>
         </div>
         <div style={{ display: "flex", flex: 1, background: "#22425f", alignItems: "center", justifyContent: "center" }}>
           <div

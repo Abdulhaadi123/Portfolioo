@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ChevronDown, Mail, MessageCircle } from "lucide-react";
+import { ArrowRight, ChevronDown, Mail, Video } from "lucide-react";
 import { faqs, profile } from "@/data/portfolio";
 
 /**
@@ -15,6 +15,7 @@ export default function Faq({
   intro = "Answers to what clients usually ask before we start.",
   moreHref,
   bg = "bg-mist",
+  cta = { href: "/consultation", label: "Book a free consultation" },
 }) {
   const list = limit ? items.slice(0, limit) : items;
   const jsonLd = {
@@ -36,9 +37,15 @@ export default function Faq({
               <p className="font-semibold">Still have a question?</p>
               <p className="mt-1 text-sm text-muted">I reply {profile.replyTime} on working days.</p>
               <div className="mt-5 flex flex-col gap-2.5">
-                <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-dark">
-                  <MessageCircle size={17} /> Ask on WhatsApp
-                </a>
+                {cta.href.startsWith("#") ? (
+                  <a href={cta.href} className="btn btn-dark">
+                    <Video size={17} /> {cta.label}
+                  </a>
+                ) : (
+                  <Link href={cta.href} className="btn btn-dark">
+                    <Video size={17} /> {cta.label}
+                  </Link>
+                )}
                 <a href={`mailto:${profile.email}`} className="btn btn-outline">
                   <Mail size={17} /> Send an email
                 </a>

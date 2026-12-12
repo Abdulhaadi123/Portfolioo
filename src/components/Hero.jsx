@@ -5,11 +5,12 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { expertise, proof } from "@/data/portfolio";
 import DeviceShowcase from "@/components/DeviceShowcase";
+import DetectionScene from "@/components/ui/DetectionScene";
 
 const DURATION = 6000; // ms each phase stays on screen
-const assurances = ["Reply within 24 hours", "Fixed-price milestones", "You own the code"];
+const assurances = ["Free 1-hour consultation", "Reply within 24 hours", "You own the code"];
 const stats = [
-  { value: "3+", label: "Years building production software" },
+  { value: "5+", label: "Years building production software" },
   { value: "35+", label: "Web and mobile products shipped" },
   { value: "10", label: "AI-powered apps live in the stores" },
 ];
@@ -87,6 +88,15 @@ export default function Hero() {
           <div className="hero-stage-mask absolute inset-0">
             <DeviceShowcase focus={PHASES[phase].focus} />
           </div>
+          {/* shown during the computer vision phase: what a camera sees once it understands the scene */}
+          <div
+            aria-hidden
+            className={`pointer-events-none absolute inset-0 grid place-items-center px-6 transition-all duration-700 ease-out ${
+              PHASES[phase].key === "vision" ? "scale-100 opacity-100" : "scale-95 opacity-0"
+            }`}
+          >
+            <DetectionScene compact className="w-[min(420px,86%)] ring-1 ring-white/20" />
+          </div>
         </div>
 
         {/* ---------- copy ---------- */}
@@ -94,7 +104,7 @@ export default function Hero() {
           <div className="grid pb-6 pt-6 lg:w-[40%] lg:pb-16 lg:pt-0">
             {/* intro */}
             <div className={`[grid-area:1/1] transition-all duration-700 ease-out ${state(0)}`} aria-hidden={phase !== 0} inert={phase !== 0}>
-              <p className="eyebrow">AI, web &amp; mobile development</p>
+              <p className="eyebrow">AI, computer vision, web &amp; mobile</p>
               <h1 className="mt-6 text-[clamp(2.4rem,4.2vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.04em]">
                 AI-powered web and mobile apps,{" "}
                 <span className="relative whitespace-nowrap text-navy">
@@ -103,13 +113,13 @@ export default function Hero() {
                 </span>
               </h1>
               <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted">
-                I&apos;m Abdul Hadi, a full-stack developer partnering with founders and agencies in the UK, Saudi
-                Arabia, the UAE and Australia. I design and build SaaS platforms, iOS and Android apps, and the AI
-                features inside them.
+                I&apos;m Abdul Hadi, a full-stack, AI and computer vision developer partnering with founders and agencies
+                in the UK, Saudi Arabia, the UAE and Australia. I build SaaS platforms, iOS and Android apps, and the AI
+                and camera intelligence inside them.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/contact" className="btn group">
-                  Start a project <ArrowRight size={17} className="transition-transform group-hover:translate-x-0.5" />
+                <Link href="/consultation" className="btn group">
+                  Book a free consultation <ArrowRight size={17} className="transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <Link href="/work" className="btn btn-outline">
                   View case studies

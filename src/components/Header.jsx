@@ -50,7 +50,7 @@ export default function Header() {
           </span>
           <span className="leading-tight">
             <span className="block font-display text-[17px] font-semibold tracking-[-0.02em]">Abdul Hadi</span>
-            <span className="block text-[12px] text-muted">{profile.title}</span>
+            <span className="block text-[12px] text-muted">{profile.titleShort}</span>
           </span>
         </Link>
 
@@ -81,8 +81,8 @@ export default function Header() {
           </li>
         </ul>
 
-        <Link href="/contact" className="btn hidden !h-11 sm:inline-flex">
-          Start a project
+        <Link href="/consultation" className="btn hidden !h-11 sm:inline-flex">
+          Free consultation
         </Link>
 
         <button
@@ -118,12 +118,12 @@ export default function Header() {
           ))}
         </ul>
         <div className="container-x flex flex-col gap-3 pb-10 pt-8">
-          <Link href="/contact" className="btn">
+          <Link href="/consultation" className="btn">
+            Book a free consultation
+          </Link>
+          <Link href="/contact" className="btn btn-outline">
             Start a project
           </Link>
-          <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
-            WhatsApp
-          </a>
           <a href={`mailto:${profile.email}`} className="py-2 text-center text-[15px] text-muted">
             {profile.email}
           </a>

@@ -1,8 +1,9 @@
+import Link from "next/link";
 import { Download } from "lucide-react";
-import { experience, facts, industries, principles, profile, proof, toolboxGroups } from "@/data/portfolio";
+import { facts, industries, principles, profile, proof, toolboxGroups } from "@/data/portfolio";
 import SectionHeader from "@/components/ui/SectionHeader";
 
-/** Facts and experience, shown beside the About page introduction. */
+/** Key facts, shown beside the About page introduction. */
 export function AboutCard() {
   return (
     <aside className="card p-7 sm:p-8">
@@ -14,21 +15,15 @@ export function AboutCard() {
           </div>
         ))}
       </dl>
-      <p className="label mt-8">Experience</p>
-      <ol className="mt-4 space-y-4 border-l-2 border-rule pl-5">
-        {experience.map((e) => (
-          <li key={e.company} className="relative">
-            <span aria-hidden className="absolute -left-[27px] top-1.5 size-3 rounded-full border-2 border-white bg-green" />
-            <p className="font-semibold">{e.company}</p>
-            <p className="text-sm text-muted">
-              {e.role} · {e.period}
-            </p>
-          </li>
-        ))}
-      </ol>
-      <a href={profile.cv} download className="btn btn-outline mt-8 w-full">
-        <Download size={17} /> Download CV
-      </a>
+      {profile.cv ? (
+        <a href={profile.cv} download className="btn btn-outline mt-8 w-full">
+          <Download size={17} /> Download CV
+        </a>
+      ) : (
+        <Link href="/consultation" className="btn btn-outline mt-8 w-full">
+          Book a free consultation
+        </Link>
+      )}
     </aside>
   );
 }
@@ -43,9 +38,9 @@ export function Story() {
         </div>
         <div className="space-y-5 text-lg leading-relaxed text-ink-2 lg:col-span-8">
           <p>
-            I&apos;m Abdul Hadi, a full-stack developer based in Multan, Pakistan, with more than three years of experience
-            delivering production software. I take ownership of features end to end: the interface, the API, the data model
-            and the AI integration.
+            I&apos;m Abdul Hadi, a full-stack, AI and computer vision developer based in Multan, Pakistan, with more than five
+            years of experience delivering production software. I take ownership of features end to end: the interface, the
+            API, the data model, the AI integration and the camera pipeline behind it.
           </p>
           <p>
             Working with one engineer across the whole stack means fewer hand-offs, faster decisions and a product that

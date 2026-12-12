@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { ArrowRight, Mail, MessageCircle } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import { profile } from "@/data/portfolio";
 
 /** Closing call to action for pages that do not carry the full enquiry form. */
 export default function CtaBand({
-  title = "Have a project in mind?",
-  text = `Tell me what you are building. I reply ${profile.replyTime} with questions, a proposed approach and next steps.`,
+  title = "Not sure where to start?",
+  text = "Book a free one-hour consultation. We look at how your business runs and where technology could make it faster and easier. No obligation, no sales pitch.",
   className = "",
 }) {
   return (
@@ -19,12 +19,12 @@ export default function CtaBand({
               <p className="mt-4 max-w-xl text-lg leading-relaxed text-white/70">{text}</p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:col-span-5 lg:justify-end">
-              <Link href="/contact" className="btn group">
-                Start a project <ArrowRight size={17} className="transition-transform group-hover:translate-x-0.5" />
+              <Link href="/consultation" className="btn group">
+                Book a free consultation <ArrowRight size={17} className="transition-transform group-hover:translate-x-0.5" />
               </Link>
-              <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark">
-                <MessageCircle size={17} /> WhatsApp
-              </a>
+              <Link href="/contact" className="btn btn-ghost-dark">
+                Start a project
+              </Link>
               <a href={`mailto:${profile.email}`} className="btn btn-ghost-dark">
                 <Mail size={17} /> Email
               </a>
