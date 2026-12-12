@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, Check, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { library } from "@/data/portfolio";
 import SectionHeader from "@/components/ui/SectionHeader";
@@ -197,9 +198,9 @@ export default function Library() {
                   </ul>
                   <div className="mt-7 flex flex-col gap-3 rounded-2xl bg-mist p-5 sm:flex-row sm:items-center sm:justify-between">
                     <p className="font-medium">Need something similar?</p>
-                    <a href="#contact" onClick={() => dialogRef.current.close()} className="btn shrink-0">
+                    <Link href="/contact" onClick={() => dialogRef.current?.close()} className="btn shrink-0">
                       Start a project
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </div>

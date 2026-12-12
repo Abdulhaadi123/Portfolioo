@@ -18,7 +18,7 @@ function Hero({ c }) {
   return (
     <section id="top" className="bg-white pt-[72px]">
       <div className="container-x pb-10 pt-8 lg:pb-14 lg:pt-12">
-        <Link href="/#work" className="inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-navy">
+        <Link href="/work" className="inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-navy">
           <ArrowLeft size={15} /> All case studies
         </Link>
 
@@ -196,7 +196,7 @@ function Related({ current }) {
           eyebrow="More work"
           title={<span id="related-h">Explore other case studies</span>}
           action={
-            <Link href="/#work" className="link inline-flex items-center gap-1.5">
+            <Link href="/work" className="link inline-flex items-center gap-1.5">
               View all case studies <ArrowRight size={16} />
             </Link>
           }
@@ -211,7 +211,7 @@ function Related({ current }) {
                 <p className="mt-2 line-clamp-3 leading-relaxed text-muted">{c.headline}</p>
                 <Link
                   href={`/work/${c.id}`}
-                  aria-label={`Read the ${c.title} case study`}
+                  aria-label={`Read the case study: ${c.title}`}
                   className="link mt-auto inline-flex items-center gap-1.5 self-start pt-5"
                 >
                   Read the case study <ArrowRight size={16} />

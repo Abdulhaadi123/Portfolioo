@@ -6,24 +6,26 @@ export const profile = {
   title: "Full-stack & AI developer",
   location: "Multan, Pakistan",
   timeZone: "Asia/Karachi",
-  email: "abdulhadi86411@gmail.com",
+  // The business mailbox on the abdulhaditech.com domain (hosted with Hostinger).
+  email: "hello@abdulhaditech.com",
+  domain: "abdulhaditech.com",
   phone: "+92 312 652 6771",
   phoneHref: "tel:+923126526771",
   whatsapp: "https://wa.me/923126526771?text=Hi%20Abdul%2C%20I%20have%20a%20project%20in%20mind.",
   github: "https://github.com/Abdulhaadi123",
   linkedin: "https://www.linkedin.com/in/abdul-hadi-6b2162247/",
   cv: "/Abdul-Hadi-CV.pdf",
-  // EDIT: paste a Calendly / Cal.com link here to add a "Book a free call" button to the contact section.
+  // EDIT: paste a Calendly / Cal.com link here to add a "Book a free call" button on the contact page and form.
   booking: "",
   replyTime: "within 24 hours",
 };
 
+// Main navigation. Contact is the call-to-action button, so it is not listed here.
 export const navLinks = [
-  { label: "Services", href: "#services" },
-  { label: "Case studies", href: "#work" },
-  { label: "Projects", href: "#projects" },
-  { label: "About", href: "#about" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Services", href: "/services" },
+  { label: "Work", href: "/work" },
+  { label: "Process", href: "/process" },
+  { label: "About", href: "/about" },
 ];
 
 // Products I've built, shown as plain wordmarks under the hero.
@@ -67,6 +69,7 @@ export const expertise = [
 ];
 
 
+// key doubles as the page slug: /services/<key>. The long-form page content lives in src/data/services.js.
 export const services = [
   {
     key: "web",
@@ -96,9 +99,16 @@ export const services = [
     pitch: "Secure, documented backends that scale with your web and mobile apps.",
     gets: ["REST APIs and real-time events", "Email OTP, Google and Apple sign-in", "Scheduled jobs and integrations"],
   },
+  {
+    key: "existing",
+    tag: "Existing apps",
+    title: "Improve an existing product",
+    pitch: "Performance tuning, refactoring and new features on a codebase you already have.",
+    gets: ["A short code review before any commitment", "Performance and reliability fixes", "New features without a costly rewrite"],
+  },
 ];
 
-// Shown as a slim strip under the service cards.
+// Shown as a slim strip under the four service cards on the home page.
 export const serviceExtra = {
   title: "Already have a product?",
   text: "I also tune performance, refactor without costly rewrites and ship new features on existing MERN and Next.js apps.",
@@ -620,10 +630,75 @@ export const apps = [
 
 // EDIT: these describe how you like to work. Adjust to match your real process.
 export const process = [
-  { title: "Discovery call", time: "30 minutes, free", text: "We discuss your goals, users and timeline. You leave with clear, practical recommendations." },
-  { title: "Proposal", time: "Within a few days", text: "A written proposal covering scope, milestones, deliverables and pricing." },
-  { title: "Build & review", time: "Weekly", text: "Weekly progress demos on a staging environment, with the code in your repository from day one." },
-  { title: "Launch & support", time: "After go-live", text: "Production deployment, handover documentation and post-launch support." },
+  {
+    title: "Discovery call",
+    time: "30 minutes, free",
+    text: "We discuss your goals, users and timeline. You leave with clear, practical recommendations.",
+    points: ["Your goals and the problem you want to solve", "Who the users are and what success looks like", "Constraints: budget, timeline and any existing systems"],
+  },
+  {
+    title: "Proposal",
+    time: "Within a few days",
+    text: "A written proposal covering scope, milestones, deliverables and pricing.",
+    points: ["What is in scope, and what is not", "Milestones, each with a clear deliverable", "A fixed price per milestone, or a weekly rate for open-ended work"],
+  },
+  {
+    title: "Build & review",
+    time: "Weekly",
+    text: "Weekly progress demos on a staging environment, with the code in your repository from day one.",
+    points: ["A weekly demo of working software", "A staging site you can click through at any time", "Written updates, with WhatsApp or email for quick questions"],
+  },
+  {
+    title: "Launch & support",
+    time: "After go-live",
+    text: "Production deployment, handover documentation and post-launch support.",
+    points: ["Deployment with separate staging and production", "Handover documentation for you and your team", "Post-launch support, then a plan for what comes next"],
+  },
+];
+
+// EDIT: the ways you are happy to be hired. These follow the answers in the FAQ below.
+export const engagement = [
+  { title: "Fixed-price milestones", text: "For well-defined projects. The scope is agreed up front and each milestone has a fixed price, so you know the cost before the work starts." },
+  { title: "Weekly billing", text: "For ongoing or open-ended work, such as a product that keeps evolving. Billed weekly, with progress visible in a weekly demo." },
+  { title: "Review first", text: "For an existing codebase. A short code review comes first to identify risks and priorities, then we agree a plan." },
+];
+
+// What a client can count on, whichever way we work. Used on the home and process pages.
+export const whyMe = [
+  { title: "One accountable developer", text: "The interface, the API, the data model and the AI integration are handled by one person: fewer hand-offs, faster decisions and a product that stays consistent as it grows." },
+  { title: "Fixed-price milestones", text: "Scope and price are agreed per milestone before the work starts, so there are no surprises on the invoice." },
+  { title: "You own the code", text: "All code, accounts and infrastructure belong to you from day one, and your repository holds the work from the first commit." },
+  { title: "Hours that overlap with yours", text: "I work on Pakistan Standard Time (UTC+5), which overlaps with Gulf and UK business hours, and I schedule calls around US clients." },
+];
+
+// What I ask of a client in return.
+export const clientNeeds = [
+  { title: "A clear goal", text: "It can be rough. Working out the details together is what the discovery call is for." },
+  { title: "One decision-maker", text: "Someone who can review the weekly demo and give feedback, so work keeps moving." },
+  { title: "Access to what exists", text: "Designs, brand assets, and any existing code, accounts or documentation the project builds on." },
+];
+
+// Sectors the work has covered, taken from the case studies and the project library.
+export const industries = [
+  "Healthcare", "Sales & voice AI", "E-commerce & retail", "Construction", "Collectibles", "Education",
+  "FinTech", "Travel & hospitality", "Legal tech", "Recruitment", "Logistics", "Wellbeing",
+];
+
+// How the day-to-day work feels. Shown on the About page.
+export const principles = [
+  { title: "Ownership, end to end", text: "I take a feature from the database to the screen, including authentication, background jobs and infrastructure, not only the parts users see." },
+  { title: "Plain-English communication", text: "Clear written updates and candid technical advice, so you can make decisions without needing to read code." },
+  { title: "Built to be handed over", text: "Documented, in your repository and on your accounts, so your team or another developer can carry on without me." },
+  { title: "Honest recommendations", text: "A rewrite is recommended only when it is genuinely the more cost-effective option, and a smaller scope when that serves you better." },
+];
+
+// The toolbox, grouped for the About page.
+export const toolboxGroups = [
+  { group: "Front end", items: ["React", "Next.js", "TypeScript", "Tailwind CSS"] },
+  { group: "Back end", items: ["Node.js", "Express", "Python (Flask, FastAPI)", "Socket.io"] },
+  { group: "Data", items: ["MongoDB", "PostgreSQL", "MySQL", "Supabase"] },
+  { group: "AI & voice", items: ["OpenAI", "LangChain", "Qdrant", "Deepgram"] },
+  { group: "Services", items: ["Stripe", "Twilio", "Firebase"] },
 ];
 
 export const experience = [

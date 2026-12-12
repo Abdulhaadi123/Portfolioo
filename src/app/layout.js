@@ -3,6 +3,9 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { Analytics } from "@vercel/analytics/next";
 import LeadTracking from "@/components/LeadTracking";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import MobileCta from "@/components/MobileCta";
 import { SITE_URL } from "@/lib/site";
 import { profile } from "@/data/portfolio";
 
@@ -20,7 +23,7 @@ export const viewport = {
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Abdul Hadi — Full-Stack & AI Developer",
+  title: { default: "Abdul Hadi — Full-Stack & AI Developer", template: "%s | Abdul Hadi" },
   description,
   robots: { index: true, follow: true },
   keywords: [
@@ -60,9 +63,16 @@ const personJsonLd = {
   name: "Abdul Hadi",
   jobTitle: "Full-stack & AI developer",
   url: `${SITE_URL}/`,
-  email: "mailto:abdulhadi86411@gmail.com",
+  email: `mailto:${profile.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Multan", addressCountry: "PK" },
   sameAs: ["https://github.com/Abdulhaadi123", "https://www.linkedin.com/in/abdul-hadi-6b2162247/"],
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Abdul Hadi",
+  url: `${SITE_URL}/`,
 };
 
 // The markets and services named in the hero copy, so search engines can match "AI developer for hire" style queries.
@@ -72,6 +82,7 @@ const serviceJsonLd = {
   name: "Abdul Hadi: full-stack & AI development",
   url: `${SITE_URL}/`,
   email: profile.email,
+  sameAs: [profile.github, profile.linkedin],
   telephone: profile.phone,
   founder: { "@type": "Person", name: profile.name },
   address: { "@type": "PostalAddress", addressLocality: "Multan", addressCountry: "PK" },
@@ -97,7 +108,14 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
+        <Header />
         {children}
+        <Footer />
+        <MobileCta />
         <Toaster position="top-right" />
         <Analytics />
         <LeadTracking />

@@ -20,7 +20,7 @@ function Did({ items }) {
 /** Primary action is the full case study; the live site stays one click away. */
 const Links = ({ c, className = "" }) => (
   <div className={`flex flex-wrap items-center gap-x-6 gap-y-2 ${className}`}>
-    <Link href={`/work/${c.id}`} aria-label={`Read the ${c.title} case study`} className="link inline-flex items-center gap-1.5">
+    <Link href={`/work/${c.id}`} aria-label={`Read the case study: ${c.title}`} className="link inline-flex items-center gap-1.5">
       Read the case study <ArrowRight size={16} />
     </Link>
     <a href={c.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[15px] font-medium text-muted transition-colors hover:text-navy">
@@ -37,7 +37,42 @@ const Meta = ({ c }) => (
   </p>
 );
 
-export default function Work() {
+/** Compact three-card version for the home page. */
+function Featured() {
+  const picks = caseStudies.slice(0, 3);
+  return (
+    <section id="work" aria-labelledby="work-h" className="section bg-white">
+      <div className="container-x">
+        <SectionHeader
+          eyebrow="Case studies"
+          title={<span id="work-h">Products in production, built for real clients.</span>}
+          intro="Live work across healthcare, sales, collectibles, e-commerce and construction."
+          action={
+            <Link href="/work" className="link inline-flex items-center gap-1.5">
+              View all work <ArrowRight size={16} />
+            </Link>
+          }
+        />
+        <div className="mt-12 grid gap-6 md:grid-cols-3 lg:mt-14">
+          {picks.map((c) => (
+            <article key={c.id} className="card card-hover reveal flex flex-col p-5">
+              <BrowserShot c={c} href={`/work/${c.id}`} sizes="(min-width: 1024px) 360px, (min-width: 768px) 30vw, 100vw" />
+              <div className="flex flex-1 flex-col px-1 pt-6">
+                <Meta c={c} />
+                <h3 className="mt-3 text-2xl font-semibold tracking-[-0.02em]">{c.title}</h3>
+                <p className="mt-3 line-clamp-4 leading-relaxed text-muted">{c.headline}</p>
+                <Links c={c} className="mt-auto pt-6" />
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function Work({ compact = false, showHeader = true }) {
+  if (compact) return <Featured />;
   const featured = caseStudies.slice(0, 2);
   const rest = caseStudies.slice(2);
   // Three across when the cards fill complete rows; otherwise two across, so no card is left alone on the last row.
@@ -48,17 +83,20 @@ export default function Work() {
     : "(min-width: 1280px) 560px, (min-width: 768px) 45vw, 100vw";
 
   return (
-    <section id="work" className="section bg-mist">
+    <section id="work" aria-labelledby={showHeader ? "work-h" : undefined} aria-label={showHeader ? undefined : "Case studies"} className={`section bg-mist ${showHeader ? "" : "!pt-14 lg:!pt-20"}`}>
       <div className="container-x">
-        <SectionHeader
-          eyebrow="Case studies"
-          title="Products in production, built for real clients."
-          intro="A selection of live work across healthcare, sales, collectibles, e-commerce and construction."
-        />
+        {showHeader && (
+          <SectionHeader
+            eyebrow="Case studies"
+            title={<span id="work-h">Products in production, built for real clients.</span>}
+            intro="A selection of live work across healthcare, sales, collectibles, e-commerce and construction."
+          />
+        )}
 
-        <div className="mt-14 space-y-6 lg:mt-16">
+        {!showHeader && <h2 className="sr-only">Case studies</h2>}
+        <div className={`space-y-6 ${showHeader ? "mt-14 lg:mt-16" : ""}`}>
           {featured.map((c, i) => (
-            <article key={c.id} className="card reveal grid gap-8 p-5 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-12 lg:p-10">
+            <article key={c.id} className={`card grid gap-8 p-5 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-12 lg:p-10 ${i === 0 && !showHeader ? "" : "reveal"}`}>
               <div className={`lg:col-span-5 ${i % 2 ? "lg:order-2" : ""}`}>
                 <Meta c={c} />
                 <h3 className="mt-4 text-3xl font-semibold tracking-[-0.025em] sm:text-[2.25rem] sm:leading-[1.1]">{c.title}</h3>
@@ -107,9 +145,9 @@ export default function Work() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <a href="#contact" className="btn">
+            <Link href="/contact" className="btn">
               Start a project
-            </a>
+            </Link>
             <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark">
               Message me on WhatsApp
             </a>

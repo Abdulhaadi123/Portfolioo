@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { serviceExtra, services } from "@/data/portfolio";
 
@@ -87,6 +88,8 @@ const visuals = {
 /* ------------------------------------------------------------------ */
 
 export default function Services() {
+  // only the four services with a card illustration appear here; the full list is on /services
+  const cards = services.filter((s) => visuals[s.key]);
   return (
     <section id="services" className="section bg-mist">
       <div className="container-x">
@@ -95,13 +98,18 @@ export default function Services() {
             <p className="eyebrow">Services</p>
             <h2 className="h2 mt-4">What I can build for you.</h2>
           </div>
-          <p className="lead max-w-md lg:col-span-5 lg:justify-self-end lg:text-right">
-            Web, mobile and AI, often in one engagement, delivered by one developer who owns the whole stack.
-          </p>
+          <div className="flex flex-col gap-5 lg:col-span-5 lg:items-end">
+            <p className="lead max-w-md lg:text-right">
+              Web, mobile and AI, often in one engagement, delivered by one developer who owns the whole stack.
+            </p>
+            <Link href="/services" className="link inline-flex items-center gap-1.5">
+              View all services <ArrowRight size={16} />
+            </Link>
+          </div>
         </div>
 
         <ul className="no-scrollbar relative -mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:mt-12 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:mt-14 lg:grid-cols-4">
-          {services.map((s) => (
+          {cards.map((s) => (
             <li key={s.key} className="w-[84%] shrink-0 snap-start sm:w-auto">
               <article className="card card-hover group flex h-full flex-col overflow-hidden">
                 <div
@@ -126,10 +134,10 @@ export default function Services() {
                       </li>
                     ))}
                   </ul>
-                  <a href="#contact" className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-navy hover:text-green-ink">
-                    Discuss this <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
-                    <span className="sr-only"> — {s.title}</span>
-                  </a>
+                  <Link href={`/services/${s.key}`} className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-navy hover:text-green-ink">
+                    Learn more <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
+                    <span className="sr-only"> about {s.title}</span>
+                  </Link>
                 </div>
               </article>
             </li>
@@ -141,9 +149,9 @@ export default function Services() {
             <p className="text-lg font-semibold">{serviceExtra.title}</p>
             <p className="mt-1 max-w-2xl text-[15px] leading-relaxed text-white/70">{serviceExtra.text}</p>
           </div>
-          <a href="#contact" className="btn shrink-0">
-            Discuss your project <ArrowRight size={17} />
-          </a>
+          <Link href="/services/existing" className="btn shrink-0">
+            Improve an existing product <ArrowRight size={17} />
+          </Link>
         </div>
       </div>
     </section>

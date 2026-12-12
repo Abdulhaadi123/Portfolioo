@@ -15,7 +15,8 @@ const EVENTS = [
   ["linkedin_click", (a) => a.hostname.endsWith("linkedin.com")],
   ["github_click", (a) => a.hostname === "github.com"],
   ["case_study_open", (a) => a.origin === location.origin && a.pathname.startsWith("/work/")],
-  ["start_project_click", (a) => a.origin === location.origin && a.hash === "#contact"],
+  ["service_page_open", (a) => a.origin === location.origin && a.pathname.startsWith("/services/")],
+  ["start_project_click", (a) => a.origin === location.origin && (a.hash === "#contact" || a.pathname === "/contact")],
 ];
 
 export default function LeadTracking() {

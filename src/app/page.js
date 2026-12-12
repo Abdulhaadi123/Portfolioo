@@ -1,33 +1,21 @@
-import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import Work from "@/components/Work";
-import Library from "@/components/Library";
-import Apps from "@/components/Apps";
+import Why from "@/components/Why";
 import Process from "@/components/Process";
-import About from "@/components/About";
 import Faq from "@/components/Faq";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import MobileCta from "@/components/MobileCta";
+import CtaBand from "@/components/CtaBand";
 
 export default function Home() {
   return (
-    <>
-      <Header />
-      <main id="main">
-        <Hero />
-        <Services />
-        <Work />
-        <Library />
-        <Apps />
-        <Process />
-        <About />
-        <Faq />
-        <Contact />
-      </main>
-      <Footer />
-      <MobileCta />
-    </>
+    <main id="main">
+      <Hero />
+      <Services />
+      <Work compact />
+      <Why bg="bg-mist" />
+      <Process />
+      <Faq limit={4} bg="bg-white" moreHref="/process#faq" />
+      <CtaBand />
+    </main>
   );
 }

@@ -24,8 +24,14 @@ function Select({ name, label, options }) {
   );
 }
 
-/** `topic` is the case study the visitor came from, so the enquiry says what they were looking at. */
-export default function Contact({ topic }) {
+/**
+ * Enquiry form with the other ways to reach me beside it.
+ * `topic` is the case study or service the visitor came from (`kind` says which), so the enquiry says what they were looking at.
+ * `defaultType` pre-selects one of the "What do you need?" options.
+ * `asPage` makes it the main content of /contact: an h1 and room for the fixed header.
+ */
+export default function Contact({ topic, kind = "case study", defaultType, asPage = false }) {
+  const Heading = asPage ? "h1" : "h2";
   const [status, setStatus] = useState("idle"); // idle | sending | sent
   const [copied, setCopied] = useState(false);
   const started = useRef(false);
@@ -63,7 +69,7 @@ export default function Contact({ topic }) {
           timeline: data.timeline || "—",
           message: data.message,
           // where the lead came from, so follow-up can start from what they were looking at
-          interested_in: topic || "—",
+          interested_in: topic ? `${kind === "service" ? "Service" : "Case study"}: ${topic}` : "—",
           page_url: window.location.href,
           referrer: document.referrer || "direct",
           utm: ["utm_source", "utm_medium", "utm_campaign"].map((k) => new URLSearchParams(window.location.search).get(k)).filter(Boolean).join(" / ") || "—",
@@ -91,11 +97,13 @@ export default function Contact({ topic }) {
   ];
 
   return (
-    <section id="contact" className="section bg-navy-2 text-white">
+    <section id="contact" aria-labelledby="contact-h" className={`bg-navy-2 text-white ${asPage ? "pb-20 pt-[calc(72px+3.5rem)] lg:pb-28 lg:pt-[calc(72px+5rem)]" : "section"}`}>
       <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <p className="eyebrow eyebrow-dark">Contact</p>
-          <h2 className="h2 mt-4">Let&apos;s talk about your project.</h2>
+          <Heading id="contact-h" className={asPage ? "mt-4 font-display text-[clamp(2.4rem,5vw,3.6rem)] font-semibold leading-[1.05] tracking-[-0.035em]" : "h2 mt-4"}>
+            Let&apos;s talk about your project.
+          </Heading>
           <p className="lead mt-5 max-w-md !text-white/70">
             Share a few details and I&apos;ll respond {profile.replyTime} with initial questions, a proposed approach and
             next steps.
@@ -192,7 +200,7 @@ export default function Contact({ topic }) {
                 <div className="mt-1 flex flex-wrap gap-2">
                   {projectTypes.map((o) => (
                     <label key={o} className="choice relative">
-                      <input type="radio" name="type" value={o} />
+                      <input type="radio" name="type" value={o} defaultChecked={o === defaultType} />
                       <span>{o}</span>
                     </label>
                   ))}
@@ -206,7 +214,13 @@ export default function Contact({ topic }) {
 
               <label className="mt-6 block">
                 <span className="field-label">Project details *</span>
-                <textarea name="message" required rows={5} className="field resize-y" placeholder={topic ? `What are you building, and how is it similar to ${topic}?` : "What are you building, and where do you need help?"} />
+                <textarea name="message" required rows={5} className="field resize-y" placeholder={
+                    topic && kind === "service"
+                      ? "What are you building, and where do you need help?"
+                      : topic
+                        ? `What are you building, and how is it similar to ${topic}?`
+                        : "What are you building, and where do you need help?"
+                  } />
               </label>
 
               <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

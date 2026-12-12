@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { expertise, proof } from "@/data/portfolio";
 import DeviceShowcase from "@/components/DeviceShowcase";
@@ -107,12 +108,12 @@ export default function Hero() {
                 features inside them.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <a href="#contact" className="btn group">
+                <Link href="/contact" className="btn group">
                   Start a project <ArrowRight size={17} className="transition-transform group-hover:translate-x-0.5" />
-                </a>
-                <a href="#work" className="btn btn-outline">
+                </Link>
+                <Link href="/work" className="btn btn-outline">
                   View case studies
-                </a>
+                </Link>
               </div>
               <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-ink-2">
                 {assurances.map((a) => (
@@ -139,9 +140,9 @@ export default function Hero() {
                 <p className="mt-5 max-w-md text-lg leading-relaxed text-muted">{s.text}</p>
                 <p className="mt-5 text-[15px] font-medium text-ink-2">{s.tools.join("  ·  ")}</p>
                 <div className="mt-8">
-                  <a href="#contact" className="btn btn-outline">
-                    Discuss a project like this
-                  </a>
+                  <Link href={`/services/${s.key}`} className="btn btn-outline">
+                    Explore this service
+                  </Link>
                 </div>
               </div>
             ))}
