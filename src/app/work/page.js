@@ -8,6 +8,7 @@ import Library from "@/components/Library";
 import Apps from "@/components/Apps";
 import CtaBand from "@/components/CtaBand";
 import VisionExamples from "@/components/VisionExamples";
+import Testimonials from "@/components/Testimonials";
 
 export const metadata = pageMetadata({
   title: "Work: case studies and products",
@@ -49,6 +50,7 @@ export default function WorkPage() {
       <Library />
       <Apps />
       <VisionExamples showLink />
+      <Testimonials />
       <CtaBand />
     </main>
   );

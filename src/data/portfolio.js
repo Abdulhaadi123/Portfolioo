@@ -1,6 +1,6 @@
 // All site content lives here. Components only render it.
 // Anything marked "EDIT" is a business detail worth double-checking before you share the site.
-import { showDrafts } from "@/lib/drafts";
+import { assertFinished, published } from "@/lib/drafts";
 
 export const profile = {
   name: "Abdul Hadi",
@@ -452,14 +452,9 @@ const allCaseStudies = [
 ];
 
 // Drafts stay off the public site: no page, no card, no sitemap entry. Build with NEXT_PUBLIC_SHOW_DRAFTS=1 to preview them.
-export const caseStudies = allCaseStudies.filter((c) => showDrafts || !c.draft);
-
+export const caseStudies = published(allCaseStudies);
 // A published case study must not carry unfinished "EDIT:" placeholders.
-for (const c of caseStudies) {
-  if (!c.draft && JSON.stringify(c).includes("EDIT:")) {
-    throw new Error(`Case study "${c.id}" still has "EDIT:" placeholders. Fill them in with real values, or keep draft: true.`);
-  }
-}
+assertFinished("Case study", caseStudies);
 
 // Product library: work shown without public links (client products, internal tools and apps).
 // type: "web" | "mobile". Images live in public/library/.
@@ -688,6 +683,47 @@ export const apps = [
   { title: "ERP Pack", note: "Attendance", image: "/projects/erp-pack.webp", w: 375, h: 812, platforms: "Android",
     href: "https://play.google.com/store/apps/details?id=com.codility.erp_pack" },
 ];
+
+// ---- Client testimonials -------------------------------------------------------------------------------------
+// Real quotes from real clients only. Nothing shows on the site until at least one entry is finished.
+// To add one: copy the template below, replace every "EDIT:" with the client's own words and details (with their
+// permission), and delete the `draft: true` line. `project` is optional: a case study id such as "cordial".
+// Preview the layout with NEXT_PUBLIC_SHOW_DRAFTS=1. The build fails if "EDIT:" text is left in a published entry.
+const allTestimonials = [
+  {
+    id: "template-1",
+    draft: true,
+    quote: "EDIT: one or two sentences from a real client, in their own words. Say what changed for their business.",
+    name: "EDIT: Client name",
+    role: "EDIT: Their job title",
+    company: "EDIT: Company",
+    project: "",
+  },
+];
+export const testimonials = published(allTestimonials);
+assertFinished("Testimonial", testimonials);
+
+// ---- Starting prices -------------------------------------------------------------------------------------------
+// One entry per service (`key` matches `services` above). Nothing shows until at least one entry is finished.
+// To publish a price: replace every "EDIT:" with your real number, scope and timeline, and delete `draft: true`.
+// Delete the entries for services you would rather not price. Preview with NEXT_PUBLIC_SHOW_DRAFTS=1.
+// The build fails if "EDIT:" text is left in a published entry.
+const allPricing = [
+  { id: "web", key: "web", draft: true, from: "EDIT: $0,000", timeline: "EDIT: 0 to 0 weeks",
+    covers: ["EDIT: what the starting price includes", "EDIT: second included item", "EDIT: third included item"] },
+  { id: "mobile", key: "mobile", draft: true, from: "EDIT: $0,000", timeline: "EDIT: 0 to 0 weeks",
+    covers: ["EDIT: what the starting price includes", "EDIT: second included item", "EDIT: third included item"] },
+  { id: "ai", key: "ai", draft: true, from: "EDIT: $0,000", timeline: "EDIT: 0 to 0 weeks",
+    covers: ["EDIT: what the starting price includes", "EDIT: second included item", "EDIT: third included item"] },
+  { id: "vision", key: "vision", draft: true, from: "EDIT: $0,000", timeline: "EDIT: 0 to 0 weeks",
+    covers: ["EDIT: what the starting price includes", "EDIT: second included item", "EDIT: third included item"] },
+  { id: "backend", key: "backend", draft: true, from: "EDIT: $0,000", timeline: "EDIT: 0 to 0 weeks",
+    covers: ["EDIT: what the starting price includes", "EDIT: second included item", "EDIT: third included item"] },
+  { id: "existing", key: "existing", draft: true, from: "EDIT: $000", timeline: "EDIT: 0 to 0 days",
+    covers: ["EDIT: what the starting price includes", "EDIT: second included item", "EDIT: third included item"] },
+];
+export const pricing = published(allPricing);
+assertFinished("Pricing entry", pricing);
 
 // EDIT: these describe how you like to work. Adjust to match your real process.
 export const process = [

@@ -2,11 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import { apps } from "@/data/portfolio";
 import SectionHeader from "@/components/ui/SectionHeader";
 
 const INTERVAL = 3200;
+
+/** Which store a listing link points to, so each card can say so. */
+const storeOf = (href) => (href.includes("apps.apple.com") ? "App Store" : href.includes("play.google.com") ? "Google Play" : "store");
 
 export default function Apps() {
   const trackRef = useRef(null);
@@ -132,7 +135,7 @@ export default function Apps() {
       >
         {apps.map((a) => (
           <li key={a.title} className="w-[260px] shrink-0 snap-start sm:w-[280px]">
-            <a href={a.href} target="_blank" rel="noopener noreferrer" className="card card-hover group block overflow-hidden">
+            <a href={a.href} target="_blank" rel="noopener noreferrer" className="card card-hover group relative flex h-full flex-col overflow-hidden">
               <div className="flex h-[360px] items-end justify-center bg-mist px-8 pt-8">
                 <Image
                   src={a.image}
@@ -143,12 +146,19 @@ export default function Apps() {
                   className="h-[330px] w-auto rounded-t-[24px] border-[6px] border-b-0 border-ink object-cover object-top transition-transform duration-500 ease-out group-hover:-translate-y-1.5"
                 />
               </div>
-              <div className="flex items-start justify-between gap-4 p-5">
+              <div className="flex flex-1 items-start justify-between gap-4 p-5">
                 <div>
                   <p className="font-semibold">{a.title}</p>
                   <p className="mt-0.5 text-sm text-muted">{a.note}</p>
                 </div>
                 <span className="mt-0.5 shrink-0 text-xs font-medium text-faint">{a.platforms}</span>
+              </div>
+              <div className="border-t border-rule px-5 py-3.5">
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy">
+                  View on {storeOf(a.href) === "store" ? "the store" : storeOf(a.href)}
+                  <ArrowUpRight size={15} aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </span>
               </div>
             </a>
           </li>

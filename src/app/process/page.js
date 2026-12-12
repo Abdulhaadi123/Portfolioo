@@ -6,6 +6,7 @@ import PageHero from "@/components/ui/PageHero";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Process from "@/components/Process";
 import Why from "@/components/Why";
+import Pricing from "@/components/Pricing";
 import Faq from "@/components/Faq";
 import CtaBand from "@/components/CtaBand";
 
@@ -37,6 +38,8 @@ export default function ProcessPage() {
       />
 
       <Process detailed />
+
+      <Pricing />
 
       <section aria-labelledby="models-h" className="section bg-white">
         <div className="container-x">
