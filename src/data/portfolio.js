@@ -596,16 +596,6 @@ export const library = [
     ],
     image: "/library/care-compass.webp", w: 1050, h: 788,
   },
-  {
-    id: "compano", title: "Compano", type: "mobile", industry: "Elderly care · Voice AI",
-    summary: "A voice-first AI companion that keeps seniors company through friendly conversation.",
-    highlights: [
-      "Hands-free voice chat designed for older users.",
-      "Simple, high-contrast interface with large controls.",
-      "Helps reduce loneliness and supports wellbeing.",
-    ],
-    image: "/library/compano.webp", w: 1260, h: 615,
-  },
 ];
 
 export const apps = [
