@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { expertise, proof } from "@/data/portfolio";
 import DeviceShowcase from "@/components/DeviceShowcase";
-import DetectionScene from "@/components/ui/DetectionScene";
+import VisionImage from "@/components/ui/VisionImage";
 
 const DURATION = 6000; // ms each phase stays on screen
 const assurances = ["Free 1-hour consultation", "Reply within 24 hours", "You own the code"];
@@ -30,6 +30,12 @@ export default function Hero() {
   const jumpRef = useRef(() => {});
   const [phase, setPhase] = useState(0);
   const N = PHASES.length;
+  // the vision illustration loads just before its slide comes up, so it never competes with the first paint
+  const visionAt = PHASES.findIndex((p) => p.key === "vision");
+  const [loadVision, setLoadVision] = useState(false);
+  useEffect(() => {
+    if (phase >= visionAt - 1) setLoadVision(true);
+  }, [phase, visionAt]);
 
   // timer + progress fill, driven by one rAF loop that only counts time while the hero is visible
   useEffect(() => {
@@ -95,7 +101,11 @@ export default function Hero() {
               PHASES[phase].key === "vision" ? "scale-100 opacity-100" : "scale-95 opacity-0"
             }`}
           >
-            <DetectionScene compact className="w-[min(420px,86%)] ring-1 ring-white/20" />
+            {loadVision && (
+              <div className="w-[min(460px,88%)]">
+                <VisionImage sizes="460px" className="shadow-[0_24px_60px_-18px_rgb(0_0_0/0.55)] ring-1 ring-white/20" />
+              </div>
+            )}
           </div>
         </div>
 

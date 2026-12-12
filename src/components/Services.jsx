@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { services } from "@/data/portfolio";
-import DetectionScene from "@/components/ui/DetectionScene";
 
 /* ------------------------------------------------------------------ */
 /* Card visuals, composed from real project screenshots                 */
@@ -60,7 +59,7 @@ const visuals = {
       </div>
     </>
   ),
-  vision: <DetectionScene compact className="absolute inset-x-[9%] top-[13%]" />,
+  vision: <Image src="/vision/computer-vision.webp" alt="" fill sizes="(min-width: 1024px) 400px, 84vw" className="object-cover object-[50%_58%]" />,
   existing: (
     <div className="absolute inset-x-[9%] top-[13%] overflow-hidden rounded-xl bg-night shadow-[0_18px_40px_-18px_rgb(19_42_62/0.6)]">
       <div className="flex items-center justify-between border-b border-white/10 px-3 py-2">

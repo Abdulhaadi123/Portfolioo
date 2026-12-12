@@ -10,7 +10,7 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import BrowserShot from "@/components/ui/BrowserShot";
 import Faq from "@/components/Faq";
 import VisionExamples from "@/components/VisionExamples";
-import DetectionScene from "@/components/ui/DetectionScene";
+import VisionImage from "@/components/ui/VisionImage";
 import Contact from "@/components/Contact";
 
 // Only the services listed in src/data/portfolio.js exist; anything else is a 404.
@@ -75,7 +75,7 @@ export default async function ServicePage({ params }) {
         }
         aside={
           <div className="space-y-5">
-            {p.showExamples && <DetectionScene className="w-full" />}
+            {p.showExamples && <VisionImage priority className="shadow-[0_24px_50px_-20px_rgb(19_42_62/0.55)] ring-1 ring-black/10" />}
             <div className="card bg-mist p-7 sm:p-8">
               <p className="label">Best for</p>
               <ul className="mt-4 space-y-3.5">

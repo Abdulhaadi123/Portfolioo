@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import DetectionScene from "@/components/ui/DetectionScene";
+import VisionImage from "@/components/ui/VisionImage";
 
 const points = [
   "Detect, count and track people, vehicles and products",
@@ -11,7 +11,7 @@ const points = [
 /** Home-page feature band for computer vision, carrying the tagline. */
 export default function VisionBand() {
   return (
-    <section aria-labelledby="vision-h" className="bg-night py-20 text-white lg:py-28">
+    <section aria-labelledby="vision-h" className="overflow-hidden bg-night py-20 text-white lg:py-28">
       <div className="container-x grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
         <div className="lg:col-span-6">
           <p className="eyebrow eyebrow-dark">Computer vision</p>
@@ -41,7 +41,10 @@ export default function VisionBand() {
           </div>
         </div>
         <div className="lg:col-span-6">
-          <DetectionScene className="mx-auto w-full max-w-[560px] ring-1 ring-white/10" />
+          <div className="relative">
+            <span aria-hidden className="absolute -inset-6 rounded-[2rem] bg-green/15 blur-3xl" />
+            <VisionImage className="relative shadow-[0_30px_70px_-20px_rgb(0_0_0/0.7)] ring-1 ring-white/15" sizes="(min-width: 1024px) 600px, 100vw" />
+          </div>
         </div>
       </div>
     </section>
