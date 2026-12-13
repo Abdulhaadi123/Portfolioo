@@ -13,7 +13,7 @@ const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], displa
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], display: "swap", weight: ["400"] });
 
 const description =
-  "Abdul Hadi is a full-stack, AI and computer vision developer. He builds AI-powered web and mobile apps, SaaS platforms and camera-based vision systems for startups and businesses. Book a free 1-hour consultation.";
+  "Abdul Hadi and team: full-stack, AI and computer vision developers building AI-powered web and mobile apps, SaaS platforms and camera-based vision systems for startups and businesses. Book a free 1-hour consultation.";
 
 export const viewport = {
   themeColor: "#ffffff",
@@ -23,14 +23,14 @@ export const viewport = {
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Abdul Hadi — AI, Computer Vision & Full-Stack Developer", template: "%s | Abdul Hadi" },
+  title: { default: "Abdul Hadi — AI, Computer Vision & Full-Stack Development Team", template: "%s | Abdul Hadi" },
   description,
   robots: { index: true, follow: true },
   keywords: [
     "Abdul Hadi",
-    "hire full-stack developer",
-    "freelance Next.js developer",
-    "AI developer for hire",
+    "hire full-stack development team",
+    "Next.js development team",
+    "AI development team for hire",
     "MERN stack developer",
     "React developer",
     "Node.js developer",
@@ -48,7 +48,7 @@ export const metadata = {
   creator: "Abdul Hadi",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Abdul Hadi — AI, Computer Vision & Full-Stack Developer",
+    title: "Abdul Hadi — AI, Computer Vision & Full-Stack Development Team",
     description,
     url: `${SITE_URL}/`,
     siteName: "Abdul Hadi Portfolio",
@@ -57,7 +57,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Abdul Hadi — AI, Computer Vision & Full-Stack Developer",
+    title: "Abdul Hadi — AI, Computer Vision & Full-Stack Development Team",
     description,
   },
 };
@@ -66,7 +66,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Abdul Hadi",
-  jobTitle: "Full-stack, AI & computer vision developer",
+  jobTitle: "Founder, full-stack, AI & computer vision development team",
   url: `${SITE_URL}/`,
   email: `mailto:${profile.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Multan", addressCountry: "PK" },
@@ -80,7 +80,7 @@ const websiteJsonLd = {
   url: `${SITE_URL}/`,
 };
 
-// The markets and services named in the hero copy, so search engines can match "AI developer for hire" style queries.
+// The markets and services named in the hero copy, so search engines can match "AI development team for hire" style queries.
 const serviceJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",

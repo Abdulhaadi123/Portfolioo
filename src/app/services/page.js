@@ -10,12 +10,12 @@ import CtaBand from "@/components/CtaBand";
 export const metadata = pageMetadata({
   title: "Services: web, mobile, AI and computer vision development",
   description:
-    "SaaS and web apps, AI-powered iOS and Android apps, AI integration, computer vision and video analytics, APIs and backends, and improvements to existing products. One developer, a free 1-hour consultation, and you own the code.",
+    "SaaS and web apps, AI-powered iOS and Android apps, AI integration, computer vision and video analytics, APIs and backends, and improvements to existing products. One team, a free 1-hour consultation, and you own the code.",
   path: "/services",
 });
 
 const audiences = [
-  { title: "Founders and startups", text: "Turn an idea into a launched product with one developer who can take on the whole stack, from the database to the AI." },
+  { title: "Founders and startups", text: "Turn an idea into a launched product with one team that can take on the whole stack, from the database to the AI." },
   { title: "Agencies", text: "A dependable full-stack partner for client builds, working to your timeline and reporting in plain English." },
   { title: "Product teams and growing businesses", text: "Add AI features, a mobile app or a new module to a product that is already running, without disrupting it." },
 ];
@@ -27,7 +27,7 @@ export default function ServicesPage() {
         crumbs={[{ name: "Services", path: "/services" }]}
         eyebrow="Services"
         title="Web, mobile, AI and computer vision development for growing businesses."
-        lead="Six ways I can help, often combined in one engagement: a product built from scratch, AI or camera intelligence added to what you have, or an existing codebase put back on track."
+        lead="Six ways we can help, often combined in one engagement: a product built from scratch, AI or camera intelligence added to what you have, or an existing codebase put back on track."
         actions={
           <>
             <Link href="/consultation" className="btn group">
@@ -83,7 +83,7 @@ export default function ServicesPage() {
       <section aria-labelledby="who-h" className="section bg-white">
         <div className="container-x">
           <SectionHeader
-            eyebrow="Who I work with"
+            eyebrow="Who we work with"
             title={<span id="who-h">Built for people who need software delivered, not just discussed.</span>}
           />
           <ul className="mt-12 grid gap-5 md:grid-cols-3 lg:mt-14">
@@ -95,7 +95,7 @@ export default function ServicesPage() {
             ))}
           </ul>
           <div className="mt-12">
-            <p className="label">Sectors I have worked in</p>
+            <p className="label">Sectors we have worked in</p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {industries.map((i) => (
                 <li key={i} className="chip">{i}</li>

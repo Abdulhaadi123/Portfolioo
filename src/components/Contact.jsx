@@ -109,13 +109,13 @@ export default function Contact({ variant = "project", topic, kind = "case study
     ...(profile.booking ? [{ Icon: CalendarCheck, label: "Book a call", value: "Pick a time that suits you", href: profile.booking, track: "booking" }] : []),
     { Icon: Mail, label: "Email", value: profile.email, href: `mailto:${profile.email}` },
     ...(isMeeting ? [] : [{ Icon: Video, label: "Free consultation", value: "One hour, no obligation", href: "/consultation" }]),
-    { Icon: Linkedin, label: "LinkedIn", value: "Abdul Hadi", href: profile.linkedin },
+    { Icon: Linkedin, label: "LinkedIn", value: "Abdul Hadi, founder", href: profile.linkedin },
   ];
 
   const heading = isMeeting ? "Request your free consultation." : "Let’s talk about your project.";
   const lead = isMeeting
-    ? `Tell me a little about your business and when suits you. I confirm a time ${profile.replyTime}, with a link to the video call.`
-    : `Share a few details and I’ll respond ${profile.replyTime} with initial questions, a proposed approach and next steps.`;
+    ? `Tell us a little about your business and when suits you. We confirm a time ${profile.replyTime}, with a link to the video call.`
+    : `Share a few details and we’ll respond ${profile.replyTime} with initial questions, a proposed approach and next steps.`;
 
   return (
     <section id="contact" aria-labelledby="contact-h" className={`bg-navy-2 text-white ${asPage ? "pb-20 pt-[calc(72px+3.5rem)] lg:pb-28 lg:pt-[calc(72px+5rem)]" : "section"}`}>
@@ -178,13 +178,13 @@ export default function Contact({ variant = "project", topic, kind = "case study
               </p>
               <p className="mt-3 max-w-md text-lg leading-relaxed text-muted">
                 {isMeeting
-                  ? `I'll email you ${profile.replyTime} to confirm a time and send the video call link.`
-                  : `I'll respond ${profile.replyTime}. If you'd like to talk it through, you can also request a free one-hour consultation.`}
+                  ? `We'll email you ${profile.replyTime} to confirm a time and send the video call link.`
+                  : `We'll respond ${profile.replyTime}. If you'd like to talk it through, you can also request a free one-hour consultation.`}
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 {isMeeting ? (
                   <Link href="/work" className="btn btn-dark">
-                    See my work <ArrowRight size={17} />
+                    See our work <ArrowRight size={17} />
                   </Link>
                 ) : (
                   <Link href="/consultation" className="btn btn-dark">
@@ -266,7 +266,7 @@ export default function Contact({ variant = "project", topic, kind = "case study
               )}
 
               <label className="mt-6 block">
-                <span className="field-label">{isMeeting ? "Tell me about your business *" : "Project details *"}</span>
+                <span className="field-label">{isMeeting ? "Tell us about your business *" : "Project details *"}</span>
                 <textarea
                   name="message"
                   required

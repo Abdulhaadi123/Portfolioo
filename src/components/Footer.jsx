@@ -15,7 +15,7 @@ export default function Footer() {
             <span className="font-display text-lg font-semibold tracking-[-0.02em]">{profile.name}</span>
           </div>
           <p className="mt-4 max-w-sm leading-relaxed text-white/60">
-            {profile.title}. I build web apps, mobile apps, APIs, AI features and computer vision systems for startups, agencies and growing businesses.
+            {profile.title}. We build web apps, mobile apps, APIs, AI features and computer vision systems for startups, agencies and growing businesses.
           </p>
           <p className="mt-4 text-sm text-white/60">
             {profile.location} · Local time <LocalTime /> PKT

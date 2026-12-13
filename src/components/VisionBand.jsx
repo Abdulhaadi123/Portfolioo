@@ -20,7 +20,7 @@ export default function VisionBand() {
             <span className="text-green-3">It understands it.</span>
           </h2>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
-            Most cameras record everything and explain nothing. I build computer vision systems that turn video, photos and
+            Most cameras record everything and explain nothing. We build computer vision systems that turn video, photos and
             documents into counts, checks and alerts, so your team acts on what the camera sees.
           </p>
           <ul className="mt-8 space-y-3">

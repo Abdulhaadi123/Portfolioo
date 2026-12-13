@@ -26,22 +26,22 @@ export function Story() {
     <section aria-labelledby="story-h" className="section bg-mist !pt-14 lg:!pt-20">
       <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-4">
-          <p className="eyebrow">My approach</p>
-          <h2 id="story-h" className="h2 mt-4">One person accountable for the whole result.</h2>
+          <p className="eyebrow">Our approach</p>
+          <h2 id="story-h" className="h2 mt-4">One team accountable for the whole result.</h2>
         </div>
         <div className="space-y-5 text-lg leading-relaxed text-ink-2 lg:col-span-8">
           <p>
-            I&apos;m Abdul Hadi, a full-stack, AI and computer vision developer based in Multan, Pakistan, with more than five
-            years of experience delivering production software. I take ownership of features end to end: the interface, the
-            API, the data model, the AI integration and the camera pipeline behind it.
+            We&apos;re a team of full-stack, AI and computer vision developers based in Multan, Pakistan, led by founder Abdul
+            Hadi, with more than five years of experience delivering production software. We take ownership of features end to
+            end: the interface, the API, the data model, the AI integration and the camera pipeline behind it.
           </p>
           <p>
-            Working with one engineer across the whole stack means fewer hand-offs, faster decisions and a product that
+            Working with one team across the whole stack means fewer hand-offs, faster decisions and a product that
             stays consistent as it grows. You can expect clear written updates, candid technical advice, and the same care
             for authentication, background jobs and infrastructure as for the features your users see.
           </p>
           <p>
-            I work with founders, agencies and product teams, and most of my clients are in the UK, Saudi Arabia, the UAE
+            We work with founders, agencies and product teams, and most of our clients are in the UK, Saudi Arabia, the UAE
             and Australia.
           </p>
         </div>
@@ -54,7 +54,7 @@ export function Principles() {
   return (
     <section aria-labelledby="principles-h" className="section bg-white">
       <div className="container-x">
-        <SectionHeader eyebrow="How I work" title={<span id="principles-h">What you can expect day to day.</span>} />
+        <SectionHeader eyebrow="How we work" title={<span id="principles-h">What you can expect day to day.</span>} />
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-14">
           {principles.map((p, i) => (
             <li key={p.title} className="card reveal p-7 sm:p-8">
@@ -76,7 +76,7 @@ export function Toolbox() {
         <SectionHeader
           eyebrow="Toolbox"
           title={<span id="toolbox-h">The tools behind the work.</span>}
-          intro="Chosen for each project. These are the ones I use most."
+          intro="Chosen for each project. These are the ones we use most."
         />
         <dl className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-5">
           {toolboxGroups.map((g) => (
@@ -105,7 +105,7 @@ export function Reach() {
           <p className="eyebrow">Working with clients abroad</p>
           <h2 id="reach-h" className="h2 mt-4">Based in Pakistan, working to your hours.</h2>
           <p className="lead mt-5 max-w-lg">
-            I work on Pakistan Standard Time (UTC+5), which overlaps with Gulf and UK business hours, and I schedule calls
+            We work on Pakistan Standard Time (UTC+5), which overlaps with Gulf and UK business hours, and we schedule calls
             around clients in the US and Australia.
           </p>
           <ul className="mt-8 flex flex-wrap gap-2">
@@ -115,7 +115,7 @@ export function Reach() {
           </ul>
         </div>
         <div className="lg:col-span-6">
-          <p className="label">Sectors I have worked in</p>
+          <p className="label">Sectors we have worked in</p>
           <ul className="mt-4 flex flex-wrap gap-2">
             {industries.map((i) => (
               <li key={i} className="chip">{i}</li>

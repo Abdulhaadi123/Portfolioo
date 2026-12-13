@@ -65,7 +65,7 @@ export default function ProcessPage() {
       <section aria-labelledby="needs-h" className="section bg-white">
         <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
-            <p className="eyebrow">What I ask of you</p>
+            <p className="eyebrow">What we ask of you</p>
             <h2 id="needs-h" className="h2 mt-4">A good project takes two people.</h2>
             <p className="lead mt-5">Three things that keep the work moving.</p>
           </div>

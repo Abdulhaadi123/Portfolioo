@@ -143,7 +143,7 @@ export default function Work({ compact = false, showHeader = true }) {
           <div className="max-w-xl">
             <p className="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-[1.7rem]">Building something like this?</p>
             <p className="mt-2 leading-relaxed text-white/70">
-              Tell me what you have in mind. I reply {profile.replyTime} with questions, a proposed approach and next steps.
+              Tell us what you have in mind. We reply {profile.replyTime} with questions, a proposed approach and next steps.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

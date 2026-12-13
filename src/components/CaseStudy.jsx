@@ -7,7 +7,7 @@ import BrowserShot, { hostOf } from "@/components/ui/BrowserShot";
 const sections = [
   { id: "overview", label: "Overview" },
   { id: "problem", label: "The problem" },
-  { id: "solution", label: "What I built" },
+  { id: "solution", label: "What we built" },
   { id: "outcomes", label: "Outcomes" },
 ];
 
@@ -154,7 +154,7 @@ function Body({ c }) {
 
           {/* Solution */}
           <section id="solution" aria-labelledby="solution-h">
-            <Heading eyebrow="The solution" title="What I built" id="solution-h" />
+            <Heading eyebrow="The solution" title="What we built" id="solution-h" />
             <ol className="mt-8 divide-y divide-rule-2 border-y border-rule-2">
               {c.solutions.map((x, i) => (
                 <li key={x.title} className="grid gap-3 py-7 sm:grid-cols-12 sm:gap-8">

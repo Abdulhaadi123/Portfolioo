@@ -6,13 +6,13 @@ import { breadcrumbLd } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Contact: start a project",
-  description: `Tell me about your project. I reply ${profile.replyTime} on working days with questions, a proposed approach and next steps. Email ${profile.email}, or book a free one-hour consultation.`,
+  description: `Tell us about your project. We reply ${profile.replyTime} on working days with questions, a proposed approach and next steps. Email ${profile.email}, or book a free one-hour consultation.`,
   path: "/contact",
 });
 
 const next = [
   { title: "You send the details", text: "A few lines about what you are building is enough. The form takes about two minutes." },
-  { title: `I reply ${profile.replyTime}`, text: "With initial questions, a proposed approach and next steps. Email is the best way to reach me." },
+  { title: `We reply ${profile.replyTime}`, text: "With initial questions, a proposed approach and next steps. Email is the best way to reach us." },
   { title: "We talk, then you get a proposal", text: "We have a free one-hour consultation to look at your business and your options. A written proposal follows, covering scope, milestones and pricing." },
 ];
 

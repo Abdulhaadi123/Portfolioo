@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Abdul Hadi — AI, Computer Vision & Full-Stack Developer";
+export const alt = "Abdul Hadi — AI, Computer Vision & Full-Stack Development Team";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

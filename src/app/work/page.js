@@ -28,7 +28,7 @@ export default function WorkPage() {
       <PageHero
         crumbs={[{ name: "Work", path: "/work" }]}
         eyebrow="Work"
-        title="Case studies and products I have built."
+        title="Case studies and products we have built."
         lead="Live websites, SaaS platforms, AI voice agents and mobile apps for clients in healthcare, sales, retail, construction, finance, travel and education, plus example computer vision solutions."
         actions={
           <Link href="/consultation" className="btn group">

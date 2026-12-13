@@ -36,7 +36,7 @@ export const servicePages = {
     topic: "SaaS & web app",
     faqs: [
       { q: "How long does a SaaS product take to build?", a: "It depends on scope. After the discovery call you receive a written proposal with milestones, so you can see what ships and when, and what each stage costs." },
-      { q: "Do I need designs before we start?", a: "No. I work from Figma designs when they are available; otherwise I build a clean, accessible interface on an established component system that can be refined later." },
+      { q: "Do I need designs before we start?", a: "No. We work from Figma designs when they are available; otherwise we build a clean, accessible interface on an established component system that can be refined later." },
       { q: "Where will it be hosted?", a: "Wherever suits the project. Vercel and Netlify are common for the front end, with separate staging and production environments. The accounts are yours." },
       { q: "Can you add features to a product that already exists?", a: "Yes. That is a separate service with its own starting point, a short code review. See Improve an existing product." },
     ],
@@ -52,7 +52,7 @@ export const servicePages = {
     bestFor: [
       "Startups building a consumer or business app around AI chat, voice or recommendations",
       "Companies extending an existing web product to mobile",
-      "Teams that want one person to handle the build and the store submission",
+      "Teams that want one team to handle the build and the store submission",
     ],
     problems: [
       { title: "One idea, two platforms", text: "Users expect the app on both iPhone and Android, with the same quality on each." },
@@ -74,8 +74,8 @@ export const servicePages = {
     showApps: true,
     topic: "mobile app",
     faqs: [
-      { q: "Do you publish the app to the App Store and Google Play?", a: "Yes. I prepare the listing, handle submission and review, and ship the release. Several of the apps shown on this site are live on the App Store and Google Play." },
-      { q: "Can the app use my existing backend?", a: "Yes. If you already have an API, I connect to it. If not, I build one as part of the project." },
+      { q: "Do you publish the app to the App Store and Google Play?", a: "Yes. We prepare the listing, handle submission and review, and ship the release. Several of the apps shown on this site are live on the App Store and Google Play." },
+      { q: "Can the app use my existing backend?", a: "Yes. If you already have an API, we connect to it. If not, we build one as part of the project." },
       { q: "Can you add AI features to an app that already exists?", a: "Yes. See AI integration, which covers chat, voice and search over your own data." },
       { q: "Who owns the app and the store accounts?", a: "You do. The code, the developer accounts and the infrastructure belong to you from day one." },
     ],
@@ -113,8 +113,8 @@ export const servicePages = {
     faqs: [
       { q: "How do you stop the AI giving wrong answers?", a: "By grounding answers in your own documents through retrieval, showing where an answer came from, and keeping a person in the loop for decisions that matter. No system is perfect, so we test against real examples before launch." },
       { q: "Which AI models do you use?", a: "OpenAI most often, alongside Deepgram for speech. The right choice depends on the task, the cost and your privacy requirements." },
-      { q: "What happens to our data?", a: "We decide that together before anything is built. I explain how each service handles data so you can choose with the facts in front of you, and I design the system to send only what it needs." },
-      { q: "Can you add AI to a product we already have?", a: "Yes, and that is the most common starting point. I fit it to your existing stack rather than asking you to rebuild." },
+      { q: "What happens to our data?", a: "We decide that together before anything is built. We explain how each service handles data so you can choose with the facts in front of you, and we design the system to send only what it needs." },
+      { q: "Can you add AI to a product we already have?", a: "Yes, and that is the most common starting point. We fit it to your existing stack rather than asking you to rebuild." },
     ],
   },
 
@@ -125,7 +125,7 @@ export const servicePages = {
       "Your camera doesn't just capture footage. Computer vision that detects, counts, inspects and alerts from video, photos and scanned documents, delivered as a working system your team can use.",
     h1: "Computer vision and video analytics.",
     lead:
-      "Your camera doesn't just capture footage. It understands it. I build computer vision systems that turn video, photos and scanned documents into counts, checks and alerts your team can act on.",
+      "Your camera doesn't just capture footage. It understands it. We build computer vision systems that turn video, photos and scanned documents into counts, checks and alerts your team can act on.",
     bestFor: [
       "Businesses with cameras or image data they do not fully use",
       "Operations teams that inspect, count or check things by eye",
@@ -152,7 +152,7 @@ export const servicePages = {
     faqs: [
       { q: "Can you use the cameras we already have?", a: "Usually. Most IP and CCTV cameras can stream video that software can analyse. We check your setup in the free consultation." },
       { q: "Does our footage have to leave our premises?", a: "Not necessarily. The system can run on a server or device at your site so footage stays with you, or in the cloud when that suits you better. We decide together, based on privacy, speed and cost." },
-      { q: "How accurate will it be?", a: "It depends on the task, the footage and the lighting. I test on your real footage before launch and report the results honestly, so you know what to expect." },
+      { q: "How accurate will it be?", a: "It depends on the task, the footage and the lighting. We test on your real footage before launch and report the results honestly, so you know what to expect." },
       { q: "Do you need a lot of data to begin?", a: "Often a modest sample of your own footage is enough to start, using established models, and the system improves as real data arrives." },
     ],
   },
@@ -187,8 +187,8 @@ export const servicePages = {
     work: ["precision", "voice", "cordial"],
     topic: "API & backend",
     faqs: [
-      { q: "Do you document the APIs you build?", a: "Yes. Documented endpoints are part of the work, so your team can build on them without needing me." },
-      { q: "Can you work with our existing database?", a: "Yes. I begin by reviewing what is there, then agree what to keep, change or migrate." },
+      { q: "Do you document the APIs you build?", a: "Yes. Documented endpoints are part of the work, so your team can build on them without needing us." },
+      { q: "Can you work with our existing database?", a: "Yes. We begin by reviewing what is there, then agree what to keep, change or migrate." },
       { q: "Do you set up staging and production?", a: "Yes. Separate environments are standard, so every release is reviewed before it reaches users." },
     ],
   },
@@ -199,7 +199,7 @@ export const servicePages = {
       "Performance tuning, refactoring and new features on an existing MERN or Next.js app. It starts with a short code review, and a rewrite is only recommended when it is the more cost-effective option.",
     h1: "Improve an existing product",
     lead:
-      "Already have a product? I tune performance, refactor without costly rewrites and ship new features on existing MERN and Next.js apps, starting with a short code review so we agree priorities before any work begins.",
+      "Already have a product? We tune performance, refactor without costly rewrites and ship new features on existing MERN and Next.js apps, starting with a short code review so we agree priorities before any work begins.",
     bestFor: [
       "Teams whose previous developer has moved on",
       "Products that have become slow, fragile or hard to change",
@@ -223,8 +223,8 @@ export const servicePages = {
     work: [],
     topic: "existing product",
     faqs: [
-      { q: "Can you take over an existing codebase?", a: "Yes. I begin with a short code review to identify risks and priorities, then we agree on a plan. A rewrite is recommended only when it is genuinely the more cost-effective option." },
-      { q: "Will you tell me to rewrite everything?", a: "Only if that is genuinely the more cost-effective route. Where I can, I fix problems in smaller steps while the product keeps running, so you are not paying for a rebuild you do not need." },
+      { q: "Can you take over an existing codebase?", a: "Yes. We begin with a short code review to identify risks and priorities, then we agree on a plan. A rewrite is recommended only when it is genuinely the more cost-effective option." },
+      { q: "Will you tell me to rewrite everything?", a: "Only if that is genuinely the more cost-effective route. Where we can, we fix problems in smaller steps while the product keeps running, so you are not paying for a rebuild you do not need." },
       { q: "Who owns the code afterwards?", a: "You do. All code, accounts and infrastructure belong to you from day one." },
       { q: "Can we keep working together after the first fix?", a: "Yes. Ongoing work is billed weekly, with a weekly demo so you can see what has changed." },
     ],

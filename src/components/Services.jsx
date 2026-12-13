@@ -117,11 +117,11 @@ export default function Services() {
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
           <div className="lg:col-span-7">
             <p className="eyebrow">Services</p>
-            <h2 className="h2 mt-4">What I can build for you.</h2>
+            <h2 className="h2 mt-4">What we can build for you.</h2>
           </div>
           <div className="flex flex-col gap-5 lg:col-span-5 lg:items-end">
             <p className="lead max-w-md lg:text-right">
-              Web, mobile, AI and computer vision, often in one engagement, delivered by one developer who owns the whole stack.
+              Web, mobile, AI and computer vision, often in one engagement, delivered by one team that owns the whole stack.
             </p>
             <Link href="/services" className="link inline-flex items-center gap-1.5">
               View all services <ArrowRight size={16} />

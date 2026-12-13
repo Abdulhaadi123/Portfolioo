@@ -53,7 +53,7 @@ export default function MobileCta() {
           Free 1-hour consultation
         </Link>
       )}
-      <a href={`mailto:${profile.email}`} className="btn btn-dark !px-4" aria-label="Email me">
+      <a href={`mailto:${profile.email}`} className="btn btn-dark !px-4" aria-label="Email us">
         <Mail size={18} />
       </a>
     </div>

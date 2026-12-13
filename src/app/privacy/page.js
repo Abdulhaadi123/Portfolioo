@@ -16,46 +16,46 @@ const sections = [
   {
     title: "Who is responsible",
     body: [
-      `This website, ${profile.domain}, is run by ${profile.name}, a freelance developer based in ${profile.location}. You can reach me at ${profile.email}.`,
+      `This website, ${profile.domain}, is run by a software development team led by ${profile.name}, based in ${profile.location}. You can reach us at ${profile.email}.`,
     ],
   },
   {
-    title: "What I collect, and why",
+    title: "What we collect, and why",
     list: [
-      "The enquiry form: your name, email address, and anything else you choose to type, such as your company, project type, budget, timeline, preferred meeting time and message. I use it to reply to you and to discuss your project.",
-      "Where the enquiry came from: the page you were on, the site that referred you and any campaign tags in the link. This helps me understand which pages lead to conversations.",
-      "Direct messages: if you email me or message me on LinkedIn, I see the details your account shares with me and what you write.",
+      "The enquiry form: your name, email address, and anything else you choose to type, such as your company, project type, budget, timeline, preferred meeting time and message. We use it to reply to you and to discuss your project.",
+      "Where the enquiry came from: the page you were on, the site that referred you and any campaign tags in the link. This helps us understand which pages lead to conversations.",
+      "Direct messages: if you email us or message us on LinkedIn, we see the details your account shares with us and what you write.",
       "Visit statistics: page views and which contact options are clicked, counted without identifying you personally (see below).",
     ],
   },
   {
     title: "How the enquiry form works",
     body: [
-      "When you send the form, it is passed to Web3Forms, a form-delivery service, which forwards it to my mailbox. I read it there and reply by email. I do not sell your details or use them for unrelated mailing lists.",
+      "When you send the form, it is passed to Web3Forms, a form-delivery service, which forwards it to our mailbox. We read it there and reply by email. We do not sell your details or use them for unrelated mailing lists.",
     ],
   },
   {
     title: "Analytics and cookies",
     body: [
-      "I use Vercel Web Analytics to count visits and clicks on contact links. It does not use advertising cookies or follow you across other websites. The site is hosted on Vercel, and fonts are served from the site itself rather than from Google.",
+      "We use Vercel Web Analytics to count visits and clicks on contact links. It does not use advertising cookies or follow you across other websites. The site is hosted on Vercel, and fonts are served from the site itself rather than from Google.",
     ],
   },
   {
-    title: "How long I keep things",
+    title: "How long we keep things",
     body: [
-      "I keep enquiries and the emails that follow for as long as they are useful for the conversation and for my business records. You can ask me to delete them at any time.",
+      "We keep enquiries and the emails that follow for as long as they are useful for the conversation and for our business records. You can ask us to delete them at any time.",
     ],
   },
   {
     title: "Your choices",
     body: [
-      `You can ask me what I hold about you, have it corrected or have it deleted by emailing ${profile.email}. I will reply ${profile.replyTime} on working days.`,
+      `You can ask us what we hold about you, have it corrected or have it deleted by emailing ${profile.email}. We will reply ${profile.replyTime} on working days.`,
     ],
   },
   {
     title: "Other websites",
     body: [
-      "This site links to client websites, app stores and LinkedIn. Those services have their own privacy practices, which I do not control.",
+      "This site links to client websites, app stores and LinkedIn. Those services have their own privacy practices, which we do not control.",
     ],
   },
 ];
@@ -67,7 +67,7 @@ export default function PrivacyPage() {
         crumbs={[{ name: "Privacy", path: "/privacy" }]}
         eyebrow="Privacy"
         title="Privacy notice."
-        lead={`What this website collects, why, and how to ask me to remove it. Last updated ${UPDATED}.`}
+        lead={`What this website collects, why, and how to ask us to remove it. Last updated ${UPDATED}.`}
       />
       <section className="section bg-mist !pt-14 lg:!pt-20">
         <div className="container-x">

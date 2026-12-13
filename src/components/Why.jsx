@@ -10,7 +10,7 @@ export default function Why({ bg = "bg-white" }) {
     <section aria-labelledby="why-h" className={`section ${bg}`}>
       <div className="container-x">
         <SectionHeader
-          eyebrow="Why work with me"
+          eyebrow="Why work with us"
           title={<span id="why-h">A straightforward way to get software built.</span>}
           intro="What you can count on from the first call to launch, however large the project."
         />

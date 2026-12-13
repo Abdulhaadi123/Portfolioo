@@ -28,7 +28,7 @@ export default function ConsultationPage() {
         crumbs={[{ name: "Free consultation", path: "/consultation" }]}
         eyebrow="Free consultation"
         title="One hour to find out how your business could run faster and easier."
-        lead={`Sixty minutes to look at how your business runs today, where time and effort are being lost, and which technology (AI, automation, computer vision, a web or mobile app) would help most. It is free, and there is no obligation to work with me.`}
+        lead={`Sixty minutes to look at how your business runs today, where time and effort are being lost, and which technology (AI, automation, computer vision, a web or mobile app) would help most. It is free, and there is no obligation to work with us.`}
         actions={
           <>
             <a href="#contact" className="btn group">

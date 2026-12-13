@@ -35,7 +35,7 @@ export default function Faq({
 
             <div className="card mt-8 bg-white p-6">
               <p className="font-semibold">Still have a question?</p>
-              <p className="mt-1 text-sm text-muted">I reply {profile.replyTime} on working days.</p>
+              <p className="mt-1 text-sm text-muted">We reply {profile.replyTime} on working days.</p>
               <div className="mt-5 flex flex-col gap-2.5">
                 {cta.href.startsWith("#") ? (
                   <a href={cta.href} className="btn btn-dark">

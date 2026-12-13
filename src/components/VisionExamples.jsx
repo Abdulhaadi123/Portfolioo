@@ -14,7 +14,7 @@ export default function VisionExamples({ id = "vision-examples", bg = "bg-mist",
         <SectionHeader
           eyebrow="Computer vision"
           title={<span id={`${id}-h`}>Example solutions: what a camera can do for your business.</span>}
-          intro="Worked examples of the systems I build. They are illustrations of the approach, not client projects."
+          intro="Worked examples of the systems we build. They are illustrations of the approach, not client projects."
           action={
             showLink && (
               <Link href="/services/vision" className="link inline-flex items-center gap-1.5">
@@ -38,7 +38,7 @@ export default function VisionExamples({ id = "vision-examples", bg = "bg-mist",
                     <dd className="mt-1.5 text-ink-2">{x.challenge}</dd>
                   </div>
                   <div>
-                    <dt className="label">What I would build</dt>
+                    <dt className="label">What we would build</dt>
                     <dd className="mt-1.5 text-ink-2">{x.build}</dd>
                   </div>
                   <div>

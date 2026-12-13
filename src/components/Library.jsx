@@ -76,7 +76,7 @@ export default function Library() {
       <div className="container-x">
         <SectionHeader
           eyebrow="Project library"
-          title="More products I've built."
+          title="More products we've built."
           intro="AI platforms and mobile apps for clients in healthcare, finance, travel, education and more. Most are private client products, so they appear here without public links."
         />
 

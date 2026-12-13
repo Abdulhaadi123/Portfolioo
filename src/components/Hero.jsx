@@ -123,9 +123,9 @@ export default function Hero() {
                 </span>
               </h1>
               <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted">
-                I&apos;m Abdul Hadi, a full-stack, AI and computer vision developer partnering with founders and agencies
-                in the UK, Saudi Arabia, the UAE and Australia. I build SaaS platforms, iOS and Android apps, and the AI
-                and camera intelligence inside them.
+                We&apos;re a team of full-stack, AI and computer vision developers, led by Abdul Hadi, partnering with founders
+                and agencies in the UK, Saudi Arabia, the UAE and Australia. We build SaaS platforms, iOS and Android apps,
+                and the AI and camera intelligence inside them.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link href="/consultation" className="btn group">

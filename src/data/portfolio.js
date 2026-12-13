@@ -4,9 +4,9 @@ import { assertFinished, published } from "@/lib/drafts";
 
 export const profile = {
   name: "Abdul Hadi",
-  title: "Full-stack, AI & computer vision developer",
+  title: "Full-stack, AI & computer vision development team",
   // Short form for tight spaces such as the header on a phone.
-  titleShort: "AI, vision & full-stack developer",
+  titleShort: "AI, vision & full-stack team",
   location: "Multan, Pakistan",
   timeZone: "Asia/Karachi",
   // The public business address. info@ is an alias on the abdulhaditech.com domain (hosted with Hostinger).
@@ -762,10 +762,10 @@ export const engagement = [
 
 // What a client can count on, whichever way we work. Used on the home and process pages.
 export const whyMe = [
-  { title: "One accountable developer", text: "The interface, the API, the data model and the AI integration are handled by one person: fewer hand-offs, faster decisions and a product that stays consistent as it grows." },
+  { title: "One accountable team", text: "The interface, the API, the data model and the AI integration are handled by one team that works together on your product: fewer hand-offs, faster decisions and a product that stays consistent as it grows." },
   { title: "Fixed-price milestones", text: "Scope and price are agreed per milestone before the work starts, so there are no surprises on the invoice." },
   { title: "You own the code", text: "All code, accounts and infrastructure belong to you from day one, and your repository holds the work from the first commit." },
-  { title: "Hours that overlap with yours", text: "I work on Pakistan Standard Time (UTC+5), which overlaps with Gulf and UK business hours, and I schedule calls around US clients." },
+  { title: "Hours that overlap with yours", text: "We work on Pakistan Standard Time (UTC+5), which overlaps with Gulf and UK business hours, and we schedule calls around US clients." },
 ];
 
 // What I ask of a client in return.
@@ -783,9 +783,9 @@ export const industries = [
 
 // How the day-to-day work feels. Shown on the About page.
 export const principles = [
-  { title: "Ownership, end to end", text: "I take a feature from the database to the screen, including authentication, background jobs and infrastructure, not only the parts users see." },
+  { title: "Ownership, end to end", text: "We take a feature from the database to the screen, including authentication, background jobs and infrastructure, not only the parts users see." },
   { title: "Plain-English communication", text: "Clear written updates and candid technical advice, so you can make decisions without needing to read code." },
-  { title: "Built to be handed over", text: "Documented, in your repository and on your accounts, so your team or another developer can carry on without me." },
+  { title: "Built to be handed over", text: "Documented, in your repository and on your accounts, so your team or another developer can carry on without us." },
   { title: "Honest recommendations", text: "A rewrite is recommended only when it is genuinely the more cost-effective option, and a smaller scope when that serves you better." },
 ];
 
@@ -801,7 +801,7 @@ export const toolboxGroups = [
 
 export const facts = [
   { term: "Based in", value: "Multan, Pakistan · PKT (UTC+5)" },
-  { term: "Education", value: "BS Computer Science, PMAS Arid University" },
+  { term: "Founder", value: "Abdul Hadi, BS Computer Science, PMAS Arid University" },
   { term: "Experience", value: "5+ years, 35+ web and mobile products" },
   { term: "Works with", value: "Founders, agencies and product teams" },
 ];
@@ -819,7 +819,7 @@ export const faqs = [
   },
   {
     q: "Do you work with clients outside Pakistan?",
-    a: "Yes. Much of my work has been for clients in the UK, Saudi Arabia, the UAE and Australia. I work on Pakistan Standard Time (UTC+5), which overlaps with Gulf and UK business hours, and I schedule calls to suit clients in the US.",
+    a: "Yes. Much of our work has been for clients in the UK, Saudi Arabia, the UAE and Australia. We work on Pakistan Standard Time (UTC+5), which overlaps with Gulf and UK business hours, and we schedule calls to suit clients in the US.",
   },
   {
     q: "Fixed price or hourly?",
@@ -827,7 +827,7 @@ export const faqs = [
   },
   {
     q: "Can you take over an existing codebase?",
-    a: "Yes. I begin with a short code review to identify risks and priorities, then we agree on a plan. A rewrite is recommended only when it is genuinely the more cost-effective option.",
+    a: "Yes. We begin with a short code review to identify risks and priorities, then we agree on a plan. A rewrite is recommended only when it is genuinely the more cost-effective option.",
   },
   {
     q: "Who owns the code?",
@@ -835,7 +835,7 @@ export const faqs = [
   },
   {
     q: "Can you start without finished designs?",
-    a: "Yes. I work from Figma designs when they are available; otherwise I build a clean, accessible interface on an established component system that can be refined later.",
+    a: "Yes. We work from Figma designs when they are available; otherwise we build a clean, accessible interface on an established component system that can be refined later.",
   },
   {
     q: "Can you work with the cameras we already have?",
@@ -843,7 +843,7 @@ export const faqs = [
   },
   {
     q: "How quickly do you respond?",
-    a: "Within 24 hours on working days. Email is the best way to reach me, or request a free consultation and I will confirm a time.",
+    a: "Within 24 hours on working days. Email is the best way to reach us, or request a free consultation and we will confirm a time.",
   },
 ];
 
@@ -858,7 +858,7 @@ export const consultation = {
   short: "Free consultation",
   duration: "1 hour",
   topics: [
-    { title: "How your business runs today", text: "We walk through a normal week: the people, tools and handovers involved. I ask the questions that show where work really piles up." },
+    { title: "How your business runs today", text: "We walk through a normal week: the people, tools and handovers involved. We ask the questions that show where work really piles up." },
     { title: "Where time and money are lost", text: "Repeated manual tasks, spreadsheets doing the job of software, slow approvals, and leads or customers that slip through the gaps." },
     { title: "What to automate, and what to leave alone", text: "Workflows, AI assistants, voice agents and document processing: where each one pays off, and where it is not worth the effort." },
     { title: "What your cameras and images could do", text: "If you record video or collect photos and scans, computer vision can turn them into counts, checks and alerts, instead of footage nobody has time to watch." },
@@ -877,15 +877,15 @@ export const consultation = {
   ],
   steps: [
     { title: "Request a time", text: "Send the short form with a day and time that suit you, and your time zone." },
-    { title: "I confirm by email", text: `Within 24 hours, with a confirmed time and a link to the video call.` },
+    { title: "We confirm by email", text: `Within 24 hours, with a confirmed time and a link to the video call.` },
     { title: "We meet for one hour", text: "A focused conversation about your business, with practical ideas as we go." },
-    { title: "You decide what is next", text: "You leave with clear recommendations. If you would like to go further, I send a written proposal." },
+    { title: "You decide what is next", text: "You leave with clear recommendations. If you would like to go further, we send a written proposal." },
   ],
   takeaway: "Whether or not we work together, you leave with a clearer view of where technology can help your business, what it would take and what to do first.",
   faqs: [
-    { q: "Is the consultation really free?", a: "Yes. It costs nothing and there is no obligation to hire me. If it makes sense to work together I will send a written proposal; if not, you still leave with clear recommendations." },
-    { q: "Do I need a technical background?", a: "No. Bring the business problem and I will explain the options in plain English." },
-    { q: "How does the meeting take place?", a: "On an online video call. After you send the form I confirm a time and email you the link. I work on Pakistan Standard Time (UTC+5), which overlaps with Gulf and UK hours, and I schedule calls around clients in Australia and the US." },
+    { q: "Is the consultation really free?", a: "Yes. It costs nothing and there is no obligation to hire us. If it makes sense to work together we will send a written proposal; if not, you still leave with clear recommendations." },
+    { q: "Do I need a technical background?", a: "No. Bring the business problem and we will explain the options in plain English." },
+    { q: "How does the meeting take place?", a: "On an online video call. After you send the form we confirm a time and email you the link. We work on Pakistan Standard Time (UTC+5), which overlaps with Gulf and UK hours, and we schedule calls around clients in Australia and the US." },
     { q: "What if I only have an idea?", a: "That is a good time to talk. We can shape the idea, decide what the first version should include and what to leave for later." },
   ],
 };
